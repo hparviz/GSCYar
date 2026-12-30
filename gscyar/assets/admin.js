@@ -74,28 +74,31 @@
 		return ! pane || pane.offsetHeight > 80;
 	}
 
-	var paneBefore = 0;
-
-	// Collapses the box and gives the meta box area its earlier height back.
+	// Block editor: shrinks the meta box area down to its handle, like dragging it down.
+	// Classic editor and older WordPress: collapses the box.
 	function hidePanel() {
 		var box = document.getElementById( 'scyar-panel' );
 		if ( ! box ) {
 			return;
 		}
-		if ( ! box.classList.contains( 'closed' ) ) {
+		var pane = box.closest( '.edit-post-meta-boxes-main' );
+		var data = window.wp && window.wp.data;
+		if ( pane && pane.classList.contains( 'is-resizable' ) ) {
+			var handle = pane.querySelector( '.edit-post-meta-boxes-main__presenter, [role="separator"]' );
+			var h = handle ? Math.max( 24, handle.offsetHeight ) : 40;
+			pane.style.height = h + 'px';
+			try {
+				data.dispatch( 'core/preferences' ).set( 'core/edit-post', 'metaBoxesMainOpenHeight', h );
+			} catch ( err ) {}
+		} else if ( pane && data ) {
+			try {
+				data.dispatch( 'core/preferences' ).set( 'core/edit-post', 'metaBoxesMainIsOpen', false );
+			} catch ( err ) {}
+		} else if ( ! box.classList.contains( 'closed' ) ) {
 			var t = box.querySelector( '.handlediv' );
 			if ( t ) {
 				t.click();
 			}
-		}
-		var pane = box.closest( '.edit-post-meta-boxes-main' );
-		var data = window.wp && window.wp.data;
-		if ( pane && paneBefore ) {
-			pane.style.height = paneBefore + 'px';
-			try {
-				data.dispatch( 'core/preferences' ).set( 'core/edit-post', 'metaBoxesMainOpenHeight', paneBefore );
-			} catch ( err ) {}
-			paneBefore = 0;
 		}
 		var canvas = document.querySelector( '.interface-interface-skeleton__content' );
 		if ( canvas ) {
@@ -139,7 +142,6 @@
 			clearInterval( timer );
 			var pane = box.closest( '.edit-post-meta-boxes-main' );
 			if ( pane && pane.classList.contains( 'is-resizable' ) && pane.offsetHeight < 320 ) {
-				paneBefore = pane.offsetHeight;
 				var h = Math.round( window.innerHeight * 0.6 );
 				pane.style.height = h + 'px';
 				try {
