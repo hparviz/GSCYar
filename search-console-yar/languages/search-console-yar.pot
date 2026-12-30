@@ -507,6 +507,9 @@ msgstr ""
 msgid "Sections"
 msgstr ""
 
+msgid "See them, highest first"
+msgstr ""
+
 msgid "Send me a sample"
 msgstr ""
 
@@ -553,6 +556,12 @@ msgid "The anchor text was not found in the text (outside existing links). Copy 
 msgstr ""
 
 msgid "The email could not be sent. Check that this site can send email."
+msgstr ""
+
+msgid "The number in the middle is all open tasks. High means a big effect on clicks or an urgent problem: do these first. Medium comes next, and low can wait."
+msgstr ""
+
+msgid "The pages that bring the most visitors from Google. Keep them up to date."
 msgstr ""
 
 msgid "The sheet analyses Search Console"
@@ -630,7 +639,13 @@ msgstr ""
 msgid "Weekly email to authors"
 msgstr ""
 
+msgid "What kind of work the sheet suggests: each bar is the number of open tasks of that kind across the site."
+msgstr ""
+
 msgid "What the plugin shows"
+msgstr ""
+
+msgid "Which kind of content gets the clicks: posts, pages, products, categories and the rest."
 msgstr ""
 
 msgid "Whole site, from the sheet. Point at the chart to see each day."
@@ -661,6 +676,12 @@ msgid "exact"
 msgstr ""
 
 msgid "missing"
+msgstr ""
+
+msgid "open tasks"
+msgstr ""
+
+msgid "pages"
 msgstr ""
 
 msgid "pos."

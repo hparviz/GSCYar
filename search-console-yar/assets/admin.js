@@ -62,26 +62,63 @@
 		}
 	} );
 
-	// "N open tasks" in the post list links to the editor with #scyar-panel. The block editor draws
-	// meta boxes late, at the bottom: wait for the panel, open it if collapsed and scroll to it.
-	if ( window.location.hash === '#scyar-panel' ) {
+	// Brings the full panel into view in the block editor: turns the panel on if it was hidden in
+	// Preferences, opens and enlarges the meta box area at the bottom when it is closed or small,
+	// expands the box, scrolls to it and flashes it. Also used by the sidebar button.
+	function goToPanel() {
+		var data = window.wp && window.wp.data;
+		if ( data ) {
+			try {
+				var ed = data.select( 'core/editor' );
+				if ( ed && ed.isEditorPanelEnabled && ! ed.isEditorPanelEnabled( 'meta-box-scyar-panel' ) ) {
+					data.dispatch( 'core/editor' ).toggleEditorPanelEnabled( 'meta-box-scyar-panel' );
+				}
+			} catch ( err ) {}
+			try {
+				var prefs = data.dispatch( 'core/preferences' );
+				prefs.set( 'core/edit-post', 'metaBoxesMainIsOpen', true );
+			} catch ( err ) {}
+		}
 		var tries = 0;
 		var timer = setInterval( function () {
 			var box = document.getElementById( 'scyar-panel' );
-			if ( ++tries > 40 || ( box && box.offsetParent ) ) {
+			if ( ++tries > 30 ) {
 				clearInterval( timer );
+				return;
 			}
 			if ( ! box || ! box.offsetParent ) {
 				return;
 			}
+			clearInterval( timer );
+			var pane = box.closest( '.edit-post-meta-boxes-main' );
+			if ( pane && pane.classList.contains( 'is-resizable' ) && pane.offsetHeight < 320 ) {
+				var h = Math.round( window.innerHeight * 0.6 );
+				pane.style.height = h + 'px';
+				try {
+					data.dispatch( 'core/preferences' ).set( 'core/edit-post', 'metaBoxesMainOpenHeight', h );
+				} catch ( err ) {}
+			}
 			if ( box.classList.contains( 'closed' ) ) {
-				var h = box.querySelector( '.handlediv' );
-				if ( h ) {
-					h.click();
+				var t = box.querySelector( '.handlediv' );
+				if ( t ) {
+					t.click();
 				}
 			}
-			box.scrollIntoView( { behavior: 'smooth', block: 'start' } );
-		}, 500 );
+			setTimeout( function () {
+				box.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+				box.classList.add( 'scyar-flash' );
+				setTimeout( function () {
+					box.classList.remove( 'scyar-flash' );
+				}, 1600 );
+			}, 150 );
+		}, 300 );
+	}
+	window.scyarGoToPanel = goToPanel;
+
+	// "N open tasks" in the post list links to the editor with #scyar-panel. The block editor draws
+	// meta boxes late, so goToPanel() waits for the panel.
+	if ( window.location.hash === '#scyar-panel' ) {
+		setTimeout( goToPanel, 800 );
 	}
 
 	// ---- Cannibalization check before publishing ------------------------------------------------

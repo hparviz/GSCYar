@@ -171,9 +171,10 @@ function scyar_bars( $items, $color = '' ) {
 /**
  * Donut made with a CSS conic gradient, with its legend.
  *
- * @param array $parts List of [label, value, color].
+ * @param array  $parts List of [label, value, color].
+ * @param string $unit  Word under the total, e.g. "tasks".
  */
-function scyar_donut( $parts ) {
+function scyar_donut( $parts, $unit = '' ) {
 	$tot = array_sum( wp_list_pluck( $parts, 1 ) );
 	if ( ! $tot ) {
 		echo '<p class="scyar-muted">' . esc_html__( 'No data.', 'search-console-yar' ) . '</p>';
@@ -186,7 +187,7 @@ function scyar_donut( $parts ) {
 		$stop[] = $p[2] . ' ' . round( $at, 2 ) . '% ' . round( $to, 2 ) . '%';
 		$at     = $to;
 	}
-	echo '<div class="scyar-donut-wrap"><div class="scyar-donut" style="background:conic-gradient(' . esc_attr( implode( ',', $stop ) ) . ')"><span>' . esc_html( number_format_i18n( $tot ) ) . '</span></div><ul class="scyar-legend">';
+	echo '<div class="scyar-donut-wrap"><div class="scyar-donut" style="background:conic-gradient(' . esc_attr( implode( ',', $stop ) ) . ')"><span>' . esc_html( number_format_i18n( $tot ) ) . ( $unit ? '<small>' . esc_html( $unit ) . '</small>' : '' ) . '</span></div><ul class="scyar-legend">';
 	foreach ( $parts as $p ) {
 		echo '<li><i style="background:' . esc_attr( $p[2] ) . '"></i>' . esc_html( $p[0] ) . ' <b>' . esc_html( number_format_i18n( $p[1] ) ) . '</b> <small>' . esc_html( number_format_i18n( 100 * $p[1] / $tot ) ) . '%</small></li>';
 	}
@@ -310,7 +311,8 @@ function scyar_page_overview() {
 					array( __( 'Growing', 'search-console-yar' ), $s['move'][0], '#22c55e' ),
 					array( __( 'Steady', 'search-console-yar' ), $s['move'][1], '#cbd5e1' ),
 					array( __( 'Dropping', 'search-console-yar' ), $s['move'][2], '#ef4444' ),
-				)
+				),
+				__( 'pages', 'search-console-yar' )
 			);
 			?>
 		</div>
@@ -318,7 +320,7 @@ function scyar_page_overview() {
 
 	<div class="scyar-grid2" id="scyar-work">
 		<div class="scyar-card">
-			<?php scyar_card_head( 'dashicons-yes-alt', __( 'Open tasks by type', 'search-console-yar' ) ); ?>
+			<?php scyar_card_head( 'dashicons-yes-alt', __( 'Open tasks by type', 'search-console-yar' ), __( 'What kind of work the sheet suggests: each bar is the number of open tasks of that kind across the site.', 'search-console-yar' ) ); ?>
 			<?php
 			$items = array();
 			foreach ( array_slice( $s['types'], 0, 8, true ) as $ty => $n ) {
@@ -333,22 +335,24 @@ function scyar_page_overview() {
 			<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=scyar-tasks' ) ); ?>"><?php esc_html_e( 'All open tasks', 'search-console-yar' ); ?></a></p>
 		</div>
 		<div class="scyar-card">
-			<?php scyar_card_head( 'dashicons-flag', __( 'Open tasks by priority', 'search-console-yar' ) ); ?>
+			<?php scyar_card_head( 'dashicons-flag', __( 'Open tasks by priority', 'search-console-yar' ), __( 'The number in the middle is all open tasks. High means a big effect on clicks or an urgent problem: do these first. Medium comes next, and low can wait.', 'search-console-yar' ) ); ?>
 			<?php
 			scyar_donut(
 				array(
 					array( __( 'High', 'search-console-yar' ), isset( $s['level']['high'] ) ? $s['level']['high'] : 0, '#ef4444' ),
 					array( __( 'Medium', 'search-console-yar' ), isset( $s['level']['mid'] ) ? $s['level']['mid'] : 0, '#f59e0b' ),
 					array( __( 'Low', 'search-console-yar' ), isset( $s['level']['low'] ) ? $s['level']['low'] : 0, '#eab308' ),
-				)
+				),
+				__( 'open tasks', 'search-console-yar' )
 			);
 			?>
+			<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=scyar-tasks' ) ); ?>"><?php esc_html_e( 'See them, highest first', 'search-console-yar' ); ?></a></p>
 		</div>
 	</div>
 
 	<div class="scyar-grid2" id="scyar-top">
 		<div class="scyar-card">
-			<?php scyar_card_head( 'dashicons-star-filled', __( 'Top 10 pages by clicks', 'search-console-yar' ) ); ?>
+			<?php scyar_card_head( 'dashicons-star-filled', __( 'Top 10 pages by clicks', 'search-console-yar' ), __( 'The pages that bring the most visitors from Google. Keep them up to date.', 'search-console-yar' ) ); ?>
 			<?php
 			$items = array();
 			foreach ( $s['top'] as $t ) {
@@ -367,7 +371,7 @@ function scyar_page_overview() {
 			?>
 		</div>
 		<div class="scyar-card">
-			<?php scyar_card_head( 'dashicons-category', __( 'Clicks by content type', 'search-console-yar' ) ); ?>
+			<?php scyar_card_head( 'dashicons-category', __( 'Clicks by content type', 'search-console-yar' ), __( 'Which kind of content gets the clicks: posts, pages, products, categories and the rest.', 'search-console-yar' ) ); ?>
 			<?php
 			$items = array();
 			foreach ( array_slice( $s['kinds'], 0, 6, true ) as $kind => $n ) {

@@ -508,6 +508,9 @@ msgstr "کلیک جستجو"
 msgid "Sections"
 msgstr "بخش‌ها"
 
+msgid "See them, highest first"
+msgstr "دیدن کارها، از مهم‌ترین"
+
 msgid "Send me a sample"
 msgstr "یک نمونه برای من بفرست"
 
@@ -555,6 +558,12 @@ msgstr "متن انکر در متن نوشته (بیرون از لینک‌ها�
 
 msgid "The email could not be sent. Check that this site can send email."
 msgstr "ایمیل فرستاده نشد. بررسی کنید سایت بتواند ایمیل بفرستد."
+
+msgid "The number in the middle is all open tasks. High means a big effect on clicks or an urgent problem: do these first. Medium comes next, and low can wait."
+msgstr "عدد وسط، تعداد همه‌ی کارهای باز است. «بالا» یعنی اثر زیاد روی کلیک یا مشکلی فوری، و اول باید سراغ این‌ها رفت. بعد «متوسط» است و «پایین» می‌تواند صبر کند."
+
+msgid "The pages that bring the most visitors from Google. Keep them up to date."
+msgstr "صفحه‌هایی که بیشترین بازدیدکننده را از گوگل می‌آورند. این‌ها را به‌روز نگه دارید."
 
 msgid "The sheet analyses Search Console"
 msgstr "شیت، سرچ کنسول را تحلیل می‌کند"
@@ -631,8 +640,14 @@ msgstr "ایمیل هفتگی"
 msgid "Weekly email to authors"
 msgstr "ایمیل هفتگی به نویسنده‌ها"
 
+msgid "What kind of work the sheet suggests: each bar is the number of open tasks of that kind across the site."
+msgstr "چه نوع کاری پیشنهاد شده است: هر نوار تعداد کارهای باز آن نوع در کل سایت است."
+
 msgid "What the plugin shows"
 msgstr "افزونه چه نشان می‌دهد"
+
+msgid "Which kind of content gets the clicks: posts, pages, products, categories and the rest."
+msgstr "کلیک‌ها سهم کدام نوع محتواست: نوشته، برگه، محصول، دسته و بقیه."
 
 msgid "Whole site, from the sheet. Point at the chart to see each day."
 msgstr "کل سایت، از شیت. نشانگر را روی نمودار ببرید تا عدد هر روز را ببینید."
@@ -663,6 +678,12 @@ msgstr "دقیق"
 
 msgid "missing"
 msgstr "نیست"
+
+msgid "open tasks"
+msgstr "کار باز"
+
+msgid "pages"
+msgstr "صفحه"
 
 msgid "pos."
 msgstr "جایگاه"

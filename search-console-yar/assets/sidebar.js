@@ -13,17 +13,14 @@
 	var T = D.t || {};
 
 	function goToPanel() {
-		var box = document.getElementById( 'scyar-panel' );
-		if ( ! box ) {
+		if ( window.scyarGoToPanel ) {
+			window.scyarGoToPanel();
 			return;
 		}
-		if ( box.classList.contains( 'closed' ) ) {
-			var h = box.querySelector( '.handlediv' );
-			if ( h ) {
-				h.click();
-			}
+		var box = document.getElementById( 'scyar-panel' );
+		if ( box ) {
+			box.scrollIntoView( { behavior: 'smooth', block: 'start' } );
 		}
-		box.scrollIntoView( { behavior: 'smooth', block: 'start' } );
 	}
 
 	// Same as scyar_delta() in PHP: positive is better, for positions too.
