@@ -394,6 +394,9 @@ msgstr "ایمیل هفتگی فرستاده شود"
 msgid "Sent by the Search Console Yar plugin. An administrator can turn this email off in Search Console Yar > Connection."
 msgstr "این ایمیل را افزونه‌ی سرچ کنسول‌یار فرستاده است. مدیر سایت می‌تواند آن را از سرچ کنسول‌یار ← اتصال خاموش کند."
 
+msgid "Setup guide"
+msgstr "راهنمای راه‌اندازی"
+
 msgid "Show the full panel"
 msgstr "نمایش پنل کامل"
 

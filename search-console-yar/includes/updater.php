@@ -211,7 +211,7 @@ function scyar_updater_info( $result, $action, $args ) {
 		'name'          => 'Search Console Yar',
 		'slug'          => 'search-console-yar',
 		'version'       => $rel['version'],
-		'author'        => '<a href="https://hparviz.ir/">HamiD ParviZ</a>',
+		'author'        => '<a href="https://hparviz.ir/">' . esc_html__( 'Hamid Parviz', 'search-console-yar' ) . '</a>',
 		'homepage'      => 'https://github.com/' . scyar_updater_repo(),
 		'last_updated'  => $rel['date'],
 		'download_link' => $rel['package'],

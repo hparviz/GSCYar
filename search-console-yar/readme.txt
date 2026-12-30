@@ -4,7 +4,7 @@ Tags: search console, seo, internal links, cannibalization, keywords
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,9 @@ All public post types, including WooCommerce products. Developers can change the
 Its table and settings are removed.
 
 == Changelog ==
+
+= 1.4.1 =
+* Plugins page: author name is translated, and the links are GitHub, Telegram, Instagram, LinkedIn and Setup guide (Connection and About sit beside Deactivate).
 
 = 1.4.0 =
 * New About page: what Search Console Yar is, how the sheet and the plugin work together, and the author's site and social links.

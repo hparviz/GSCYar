@@ -37,22 +37,28 @@ function scyar_row_meta( $meta, $file ) {
 	if ( plugin_basename( SCYAR_FILE ) !== $file ) {
 		return $meta;
 	}
-	$meta[] = '<a href="' . esc_url( admin_url( 'admin.php?page=scyar-about' ) ) . '">' . esc_html__( 'About', 'search-console-yar' ) . '</a>';
+	$meta[] = '<a href="' . esc_url( 'https://github.com/' . SCYAR_GITHUB_REPO ) . '" target="_blank" rel="noopener">GitHub</a>';
 	$meta[] = '<a href="https://t.me/hparvizir" target="_blank" rel="noopener">' . esc_html__( 'Telegram channel', 'search-console-yar' ) . '</a>';
 	$meta[] = '<a href="https://www.instagram.com/hparvizir/" target="_blank" rel="noopener">' . esc_html__( 'Instagram', 'search-console-yar' ) . '</a>';
+	$meta[] = '<a href="https://www.linkedin.com/in/hparviz/" target="_blank" rel="noopener">LinkedIn</a>';
+	$meta[] = '<a href="' . esc_url( 'https://github.com/' . SCYAR_GITHUB_REPO . '#install' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Setup guide', 'search-console-yar' ) . '</a>';
 	return $meta;
 }
 
 add_filter( 'plugin_action_links_' . plugin_basename( SCYAR_FILE ), 'scyar_action_links' );
 
 /**
- * Settings link beside Deactivate.
+ * Connection and About links beside Deactivate.
  *
  * @param string[] $links Links.
  * @return string[]
  */
 function scyar_action_links( $links ) {
-	array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=scyar-settings' ) ) . '">' . esc_html__( 'Connection', 'search-console-yar' ) . '</a>' );
+	array_unshift(
+		$links,
+		'<a href="' . esc_url( admin_url( 'admin.php?page=scyar-settings' ) ) . '">' . esc_html__( 'Connection', 'search-console-yar' ) . '</a>',
+		'<a href="' . esc_url( admin_url( 'admin.php?page=scyar-about' ) ) . '">' . esc_html__( 'About', 'search-console-yar' ) . '</a>'
+	);
 	return $links;
 }
 

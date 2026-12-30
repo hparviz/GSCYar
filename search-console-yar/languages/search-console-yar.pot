@@ -393,6 +393,9 @@ msgstr ""
 msgid "Sent by the Search Console Yar plugin. An administrator can turn this email off in Search Console Yar > Connection."
 msgstr ""
 
+msgid "Setup guide"
+msgstr ""
+
 msgid "Show the full panel"
 msgstr ""
 

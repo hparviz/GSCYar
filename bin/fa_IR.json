@@ -128,6 +128,7 @@
  "Send me a sample": "یک نمونه برای من بفرست",
  "Send the weekly email": "ایمیل هفتگی فرستاده شود",
  "Sent by the Search Console Yar plugin. An administrator can turn this email off in Search Console Yar > Connection.": "این ایمیل را افزونه‌ی سرچ کنسول‌یار فرستاده است. مدیر سایت می‌تواند آن را از سرچ کنسول‌یار ← اتصال خاموش کند.",
+ "Setup guide": "راهنمای راه‌اندازی",
  "Show the full panel": "نمایش پنل کامل",
  "Shows Search Console data and SEO tasks from the Search Console Yar sheet next to each post, page and product: clicks, rankings, queries missing from the content, cannibalization, internal link ideas and open tasks with a \"done\" button that syncs back to the sheet.": "داده‌ی سرچ کنسول و کارهای سئوی شیت سرچ کنسول‌یار را کنار هر نوشته، برگه و محصول نشان می‌دهد: کلیک، رتبه، کلماتی که در متن نیامده‌اند، کنیبالیزیشن، پیشنهاد لینک داخلی و کارهای باز با دکمه‌ی «انجام شد» که به شیت برمی‌گردد.",
  "Shows pages of your site that Google already shows for this keyword. Writing a new page for it can split the clicks (cannibalization); updating the existing page is often better.": "صفحه‌هایی از سایت را نشان می‌دهد که گوگل همین حالا برای این کلمه نمایش می‌دهد. نوشتن صفحه‌ی تازه برای آن ممکن است کلیک‌ها را تقسیم کند (کنیبالیزیشن)؛ اغلب به‌روز کردن همان صفحه بهتر است.",
