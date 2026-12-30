@@ -1,0 +1,352 @@
+<?php
+/**
+ * Admin pages: open tasks overview, connection settings, manual import, AJAX "done".
+ *
+ * @package SearchConsoleYar
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+add_action( 'admin_menu', 'scyar_admin_menu' );
+
+/**
+ * Menu entries.
+ */
+function scyar_admin_menu() {
+	add_menu_page(
+		__( 'Search Console Yar', 'search-console-yar' ),
+		__( 'Search Console Yar', 'search-console-yar' ),
+		'edit_posts',
+		'scyar',
+		'scyar_page_tasks',
+		'dashicons-chart-line',
+		58
+	);
+	add_submenu_page( 'scyar', __( 'Open SEO tasks', 'search-console-yar' ), __( 'Open tasks', 'search-console-yar' ), 'edit_posts', 'scyar', 'scyar_page_tasks' );
+	add_submenu_page( 'scyar', __( 'Connection and settings', 'search-console-yar' ), __( 'Connection', 'search-console-yar' ), 'manage_options', 'scyar-settings', 'scyar_page_settings' );
+}
+
+add_action( 'admin_enqueue_scripts', 'scyar_admin_assets' );
+
+/**
+ * CSS and JS on our pages, the editor and post lists.
+ *
+ * @param string $hook Current admin page.
+ */
+function scyar_admin_assets( $hook ) {
+	$ours = in_array( $hook, array( 'post.php', 'post-new.php', 'edit.php' ), true ) || false !== strpos( $hook, 'scyar' );
+	if ( ! $ours ) {
+		return;
+	}
+	wp_enqueue_style( 'scyar-admin', SCYAR_URL . 'assets/admin.css', array(), SCYAR_VERSION );
+	wp_enqueue_script( 'scyar-admin', SCYAR_URL . 'assets/admin.js', array(), SCYAR_VERSION, true );
+	wp_localize_script(
+		'scyar-admin',
+		'scyarL10n',
+		array(
+			'ajax'    => admin_url( 'admin-ajax.php' ),
+			'nonce'   => wp_create_nonce( 'scyar_done' ),
+			'done'    => __( 'Done', 'search-console-yar' ),
+			'undo'    => __( 'Undo', 'search-console-yar' ),
+			'marked'  => __( 'Marked done. It will be recorded in the sheet on the next sync.', 'search-console-yar' ),
+			'copied'  => __( 'Copied', 'search-console-yar' ),
+			'error'   => __( 'Could not save. Please reload the page and try again.', 'search-console-yar' ),
+			'confirm' => __( 'Create a new key? The sheet will stop connecting until you enter the new key there.', 'search-console-yar' ),
+		)
+	);
+}
+
+add_action( 'wp_ajax_scyar_done', 'scyar_ajax_done' );
+
+/**
+ * Marks a task done (or undoes it) from the editor or the tasks page.
+ */
+function scyar_ajax_done() {
+	check_ajax_referer( 'scyar_done', 'nonce' );
+	$key     = isset( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
+	$path    = isset( $_POST['path'] ) ? scyar_norm_path( sanitize_text_field( wp_unslash( $_POST['path'] ) ) ) : '';
+	$post_id = isset( $_POST['post'] ) ? absint( $_POST['post'] ) : 0;
+	$undo    = ! empty( $_POST['undo'] );
+	$ok      = $post_id ? current_user_can( 'edit_post', $post_id ) : current_user_can( 'edit_others_posts' );
+	if ( ! $ok || '' === $key ) {
+		wp_send_json_error( null, 403 );
+	}
+	scyar_set_done( $key, $path, $undo );
+	wp_send_json_success();
+}
+
+/**
+ * Human "time ago" for the last sync.
+ *
+ * @return string
+ */
+function scyar_sync_text() {
+	$meta = scyar_meta();
+	if ( empty( $meta['synced'] ) ) {
+		return __( 'No data received yet.', 'search-console-yar' );
+	}
+	/* translators: 1: time ago, 2: number of pages */
+	$s = sprintf( __( 'Last update %1$s ago, %2$s pages.', 'search-console-yar' ), human_time_diff( (int) $meta['synced'] ), number_format_i18n( (int) $meta['pages'] ) );
+	if ( ! empty( $meta['days'] ) ) {
+		/* translators: %s: number of days */
+		$s .= ' ' . sprintf( __( 'Figures cover the last %s days of Search Console.', 'search-console-yar' ), number_format_i18n( (int) $meta['days'] ) );
+	}
+	return $s;
+}
+
+/**
+ * Connection and settings page.
+ */
+function scyar_page_settings() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$notice = '';
+	if ( isset( $_POST['scyar_action'] ) ) {
+		check_admin_referer( 'scyar_settings' );
+		$action = sanitize_key( wp_unslash( $_POST['scyar_action'] ) );
+		if ( 'newkey' === $action ) {
+			update_option( 'scyar_key', scyar_new_key(), false );
+			$notice = __( 'New key created. Enter it in the sheet again.', 'search-console-yar' );
+		} elseif ( 'import' === $action ) {
+			$notice = scyar_handle_import();
+		} elseif ( 'clear' === $action ) {
+			global $wpdb;
+			$table = scyar_table();
+			$wpdb->query( "TRUNCATE TABLE {$table}" ); // phpcs:ignore WordPress.DB
+			delete_option( 'scyar_meta' );
+			$notice = __( 'All data was removed from this site.', 'search-console-yar' );
+		}
+	}
+	$meta = scyar_meta();
+	?>
+	<div class="wrap scyar-wrap">
+		<h1><?php esc_html_e( 'Search Console Yar: connection', 'search-console-yar' ); ?></h1>
+		<?php if ( $notice ) : ?>
+			<div class="notice notice-info"><p><?php echo esc_html( $notice ); ?></p></div>
+		<?php endif; ?>
+
+		<div class="scyar-card">
+			<h2><?php esc_html_e( 'Status', 'search-console-yar' ); ?></h2>
+			<p><?php echo esc_html( scyar_sync_text() ); ?></p>
+			<?php if ( ! empty( $meta['via'] ) ) : ?>
+				<p class="description"><?php echo esc_html( 'file' === $meta['via'] ? __( 'Last data came from a file you uploaded.', 'search-console-yar' ) : __( 'Last data was sent by the sheet.', 'search-console-yar' ) ); ?></p>
+			<?php endif; ?>
+			<?php $pending = count( scyar_done_marks() ); ?>
+			<?php if ( $pending ) : ?>
+				<p>
+				<?php
+				/* translators: %s: number of tasks */
+				echo esc_html( sprintf( __( '%s tasks marked done here are waiting for the next sync to reach the sheet.', 'search-console-yar' ), number_format_i18n( $pending ) ) );
+				?>
+				</p>
+			<?php endif; ?>
+		</div>
+
+		<div class="scyar-card">
+			<h2><?php esc_html_e( 'Connect the sheet', 'search-console-yar' ); ?></h2>
+			<ol>
+				<li><?php esc_html_e( 'In the Search Console Yar sheet, open the menu and choose "WordPress plugin", then "Connect to WordPress".', 'search-console-yar' ); ?></li>
+				<li><?php esc_html_e( 'Enter this site address and the key below.', 'search-console-yar' ); ?></li>
+				<li><?php esc_html_e( 'After that, every full run of the sheet sends fresh data here and picks up the tasks you marked done.', 'search-console-yar' ); ?></li>
+			</ol>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Site address', 'search-console-yar' ); ?></th>
+					<td><code class="scyar-copy-src"><?php echo esc_html( home_url( '/' ) ); ?></code> <button type="button" class="button scyar-copy"><?php esc_html_e( 'Copy', 'search-console-yar' ); ?></button></td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Connection key', 'search-console-yar' ); ?></th>
+					<td><code class="scyar-copy-src"><?php echo esc_html( scyar_get_key() ); ?></code> <button type="button" class="button scyar-copy"><?php esc_html_e( 'Copy', 'search-console-yar' ); ?></button>
+						<p class="description"><?php esc_html_e( 'Keep this key private. Anyone with it can replace the data shown in this plugin.', 'search-console-yar' ); ?></p>
+					</td>
+				</tr>
+			</table>
+			<form method="post" class="scyar-inline">
+				<?php wp_nonce_field( 'scyar_settings' ); ?>
+				<input type="hidden" name="scyar_action" value="newkey">
+				<button type="submit" class="button scyar-confirm"><?php esc_html_e( 'Create a new key', 'search-console-yar' ); ?></button>
+			</form>
+			<p class="description"><?php esc_html_e( 'If the sheet says the site cannot be reached, your host or firewall may block requests from Google servers. Allow requests to /wp-json/scyar/ or use the file upload below.', 'search-console-yar' ); ?></p>
+		</div>
+
+		<div class="scyar-card">
+			<h2><?php esc_html_e( 'Upload a data file instead', 'search-console-yar' ); ?></h2>
+			<p><?php esc_html_e( 'In the sheet choose "WordPress plugin", then "File for manual upload". Upload the JSON file it makes here. With file uploads, tasks marked done here do not go back to the sheet automatically.', 'search-console-yar' ); ?></p>
+			<form method="post" enctype="multipart/form-data">
+				<?php wp_nonce_field( 'scyar_settings' ); ?>
+				<input type="hidden" name="scyar_action" value="import">
+				<input type="file" name="scyar_file" accept=".json,application/json" required>
+				<button type="submit" class="button button-primary"><?php esc_html_e( 'Upload', 'search-console-yar' ); ?></button>
+			</form>
+		</div>
+
+		<div class="scyar-card">
+			<h2><?php esc_html_e( 'Remove data', 'search-console-yar' ); ?></h2>
+			<form method="post" class="scyar-inline">
+				<?php wp_nonce_field( 'scyar_settings' ); ?>
+				<input type="hidden" name="scyar_action" value="clear">
+				<button type="submit" class="button scyar-confirm" data-confirm="<?php esc_attr_e( 'Remove all Search Console Yar data from this site?', 'search-console-yar' ); ?>"><?php esc_html_e( 'Remove all data from this site', 'search-console-yar' ); ?></button>
+			</form>
+			<p class="description"><?php esc_html_e( 'Deleting the plugin also removes its table and settings.', 'search-console-yar' ); ?></p>
+		</div>
+	</div>
+	<?php
+}
+
+/**
+ * Handles the JSON file upload.
+ *
+ * @return string Notice.
+ */
+function scyar_handle_import() {
+	// Nonce is checked by the caller.
+	if ( empty( $_FILES['scyar_file']['tmp_name'] ) || ! is_uploaded_file( $_FILES['scyar_file']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security
+		return __( 'No file was uploaded.', 'search-console-yar' );
+	}
+	$raw  = file_get_contents( $_FILES['scyar_file']['tmp_name'] ); // phpcs:ignore WordPress.Security, WordPress.WP.AlternativeFunctions
+	$json = json_decode( (string) $raw, true );
+	if ( ! is_array( $json ) || ! isset( $json['format'] ) || 'scyar-1' !== $json['format'] || empty( $json['pages'] ) || ! is_array( $json['pages'] ) ) {
+		return __( 'This is not a Search Console Yar data file.', 'search-console-yar' );
+	}
+	$batch = 'f' . wp_generate_password( 20, false, false );
+	foreach ( array_chunk( $json['pages'], 200 ) as $chunk ) {
+		scyar_import_pages( $batch, $chunk );
+	}
+	scyar_finish_batch( $batch, isset( $json['site'] ) ? $json['site'] : array(), 'file' );
+	/* translators: %s: number of pages */
+	return sprintf( __( 'Data for %s pages was imported.', 'search-console-yar' ), number_format_i18n( count( $json['pages'] ) ) );
+}
+
+/**
+ * Edit link or public link for a data row.
+ *
+ * @param object $row Row.
+ * @return string HTML.
+ */
+function scyar_page_link( $row ) {
+	$label = rawurldecode( $row->path );
+	if ( $row->post_id && current_user_can( 'edit_post', $row->post_id ) ) {
+		$title = get_the_title( $row->post_id );
+		return '<a href="' . esc_url( get_edit_post_link( $row->post_id ) ) . '"><strong>' . esc_html( $title ? $title : $label ) . '</strong></a><br><span class="scyar-path">' . esc_html( $label ) . '</span>';
+	}
+	return '<a href="' . esc_url( $row->url ? $row->url : home_url( $row->path ) ) . '" target="_blank" rel="noopener"><span class="scyar-path">' . esc_html( $label ) . '</span></a>';
+}
+
+/**
+ * Open tasks across the site, and dropping pages.
+ */
+function scyar_page_tasks() {
+	global $wpdb;
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+	$meta  = scyar_meta();
+	$table = scyar_table();
+	echo '<div class="wrap scyar-wrap"><h1>' . esc_html__( 'Open SEO tasks', 'search-console-yar' ) . '</h1>';
+	echo '<p>' . esc_html( scyar_sync_text() ) . '</p>';
+	if ( empty( $meta['batch'] ) ) {
+		if ( current_user_can( 'manage_options' ) ) {
+			echo '<p><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=scyar-settings' ) ) . '">' . esc_html__( 'Connect the sheet', 'search-console-yar' ) . '</a></p>';
+		}
+		echo '</div>';
+		return;
+	}
+	$marks = scyar_done_marks();
+	$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE batch = %s AND open_tasks > 0 ORDER BY task_gain DESC LIMIT 100", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
+	$drops = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE batch = %s AND is_drop = 1 ORDER BY d_clicks ASC LIMIT 25", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
+
+	echo '<div class="scyar-card"><h2>' . esc_html__( 'Pages with open tasks', 'search-console-yar' ) . '</h2>';
+	echo '<p class="description">' . esc_html__( 'Sorted by estimated extra clicks per month. Marking a task done here records it in the sheet on the next sync.', 'search-console-yar' ) . '</p>';
+	if ( ! $rows ) {
+		echo '<p>' . esc_html__( 'No open tasks.', 'search-console-yar' ) . '</p>';
+	}
+	foreach ( (array) $rows as $row ) {
+		$p = json_decode( $row->data, true );
+		echo '<div class="scyar-taskpage"><div class="scyar-taskpage-head">' . scyar_page_link( $row ) . ' <span class="scyar-muted">' . // phpcs:ignore WordPress.Security.EscapeOutput
+			esc_html(
+				/* translators: %s: number of clicks */
+				sprintf( __( '+%s clicks/month possible', 'search-console-yar' ), number_format_i18n( $row->task_gain ) )
+			) . '</span></div>';
+		scyar_render_tasks( isset( $p['t'] ) ? $p['t'] : array(), $row->path, (int) $row->post_id, $marks, true );
+		echo '</div>';
+	}
+	echo '</div>';
+
+	echo '<div class="scyar-card"><h2>' . esc_html__( 'Dropping pages', 'search-console-yar' ) . '</h2>';
+	if ( ! $drops ) {
+		echo '<p>' . esc_html__( 'No page is dropping right now.', 'search-console-yar' ) . '</p>';
+	} else {
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Page', 'search-console-yar' ) . '</th><th>' . esc_html__( 'Clicks', 'search-console-yar' ) . '</th><th>' . esc_html__( 'Change per month', 'search-console-yar' ) . '</th><th>' . esc_html__( 'Position', 'search-console-yar' ) . '</th></tr></thead><tbody>';
+		foreach ( $drops as $row ) {
+			echo '<tr><td>' . scyar_page_link( $row ) . '</td><td>' . esc_html( number_format_i18n( $row->clicks ) ) . '</td><td>' . scyar_delta( $row->d_clicks, false ) . '</td><td>' . esc_html( number_format_i18n( $row->position, 1 ) ) . ' ' . scyar_delta( $row->d_pos, true ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+		echo '</tbody></table>';
+	}
+	echo '</div></div>';
+}
+
+/**
+ * Colored +/- number.
+ *
+ * @param float $v   Value.
+ * @param bool  $pos True for position change (positive = better), one decimal.
+ * @return string HTML.
+ */
+function scyar_delta( $v, $pos ) {
+	$v = (float) $v;
+	if ( abs( $v ) < ( $pos ? 0.1 : 1 ) ) {
+		return '';
+	}
+	$cls = $v > 0 ? 'scyar-up' : 'scyar-down';
+	$txt = ( $v > 0 ? '+' : '−' ) . number_format_i18n( abs( $v ), $pos ? 1 : 0 );
+	return '<span class="' . esc_attr( $cls ) . '">' . esc_html( $txt ) . '</span>';
+}
+
+/**
+ * Task list with done buttons.
+ *
+ * @param array  $tasks   Tasks from the sheet.
+ * @param string $path    Page path.
+ * @param int    $post_id Post id (0 if unknown).
+ * @param array  $marks   Pending done marks.
+ * @param bool   $open    Only open tasks.
+ */
+function scyar_render_tasks( $tasks, $path, $post_id, $marks, $open ) {
+	$can = $post_id ? current_user_can( 'edit_post', $post_id ) : current_user_can( 'edit_others_posts' );
+	echo '<ul class="scyar-tasks">';
+	$shown = 0;
+	foreach ( (array) $tasks as $t ) {
+		$key    = isset( $t['k'] ) ? (string) $t['k'] : '';
+		$status = isset( $t['s'] ) ? (string) $t['s'] : '';
+		if ( $open && scyar_is_closed( $status ) ) {
+			continue;
+		}
+		$is_marked = isset( $marks[ $key ] );
+		++$shown;
+		echo '<li class="scyar-task' . ( $is_marked ? ' is-done' : '' ) . '">';
+		echo '<div class="scyar-task-main"><span class="scyar-level">' . esc_html( isset( $t['lv'] ) ? $t['lv'] : '' ) . '</span> <strong>' . esc_html( isset( $t['ty'] ) ? $t['ty'] : '' ) . '</strong>';
+		if ( ! empty( $t['q'] ) ) {
+			echo ' <span class="scyar-q">' . esc_html( $t['q'] ) . '</span>';
+		}
+		if ( ! empty( $t['g'] ) && (float) $t['g'] > 0 ) {
+			/* translators: %s: number of clicks */
+			echo ' <span class="scyar-muted">' . esc_html( sprintf( __( '+%s clicks/month', 'search-console-yar' ), number_format_i18n( (float) $t['g'], 0 ) ) ) . '</span>';
+		}
+		echo '<div class="scyar-desc">' . esc_html( isset( $t['d'] ) ? $t['d'] : '' ) . '</div>';
+		if ( $status && 0 !== strpos( $status, '⏳' ) ) {
+			echo '<div class="scyar-muted">' . esc_html( $status ) . '</div>';
+		}
+		echo '</div>';
+		if ( $can && $key && ! scyar_is_closed( $status ) ) {
+			echo '<button type="button" class="button scyar-done" data-key="' . esc_attr( $key ) . '" data-path="' . esc_attr( $path ) . '" data-post="' . esc_attr( (string) $post_id ) . '" data-state="' . ( $is_marked ? '1' : '0' ) . '">' . esc_html( $is_marked ? __( 'Undo', 'search-console-yar' ) : __( 'Done', 'search-console-yar' ) ) . '</button>';
+		}
+		echo '</li>';
+	}
+	if ( ! $shown ) {
+		echo '<li class="scyar-muted">' . esc_html__( 'No open tasks for this page.', 'search-console-yar' ) . '</li>';
+	}
+	echo '</ul>';
+}

@@ -1,0 +1,35 @@
+.scyar-wrap .scyar-card{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:12px 18px;margin:14px 0;max-width:1100px}
+.scyar-muted{color:#757575;font-size:12px}
+.scyar-path{direction:ltr;unicode-bidi:embed;color:#50575e;font-size:12px}
+.scyar-up{color:#1a7f37;font-weight:600;font-size:12px}
+.scyar-down{color:#c62828;font-weight:600;font-size:12px}
+.scyar-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.scyar-kpi{background:#f6f7f7;border:1px solid #e0e0e0;border-radius:8px;padding:8px;text-align:center}
+.scyar-kpi b{font-size:18px}
+.scyar-kpi span:last-child{display:block;color:#757575;font-size:12px}
+.scyar-panel h3{margin:16px 0 6px;font-size:14px}
+.scyar-tasks{margin:0}
+.scyar-task{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border:1px solid #e0e0e0;border-radius:8px;padding:8px 10px;margin-bottom:6px;background:#fff}
+.scyar-task.is-done{opacity:.55}
+.scyar-task.is-done .scyar-task-main{text-decoration:line-through}
+.scyar-task-main{flex:1}
+.scyar-desc{margin-top:3px;line-height:1.7}
+.scyar-q{background:#eef4ff;border-radius:4px;padding:0 6px}
+.scyar-taskpage{border-top:1px solid #eee;padding:10px 0}
+.scyar-taskpage-head{margin-bottom:6px}
+.scyar-box{border-radius:8px;padding:6px 12px;margin:12px 0;border:1px solid #e0e0e0}
+.scyar-box h3{margin-top:6px}
+.scyar-bad{border-inline-start:4px solid #c62828;background:#fff7f7}
+.scyar-warn{border-inline-start:4px solid #ef6c00;background:#fffaf3}
+.scyar-chip{display:inline-block;background:#fff;border:1px solid #f0c48a;border-radius:12px;padding:1px 10px;margin:2px}
+.scyar-ok{color:#1a7f37}.scyar-mid{color:#ad6800}.scyar-no{color:#c62828}
+.scyar-table td,.scyar-table th{padding:6px 8px}
+.scyar-links li,.scyar-list li{margin-bottom:8px}
+.scyar-links code{display:inline-block;direction:ltr;max-width:80%;white-space:normal;word-break:break-all;font-size:11px}
+.scyar-inline{display:inline-block;margin-inline-end:8px}
+.column-scyar_clicks{width:110px}.column-scyar_tasks{width:100px}
+@media (max-width:782px){.scyar-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scyar-meta{color:#757575;font-size:12px;margin:6px 0}
+.scyar-meta>span{display:inline-block;margin-inline-end:12px}
+.scyar-pill{background:#f0f0f1;border-radius:10px;padding:0 8px;color:#1d2327}
+.scyar-table th{text-align:start}

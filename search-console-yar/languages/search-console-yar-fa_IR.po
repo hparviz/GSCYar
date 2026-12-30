@@ -1,0 +1,271 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Search Console Yar\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1$s, position %2$s, about +%3$s clicks/month if it moves up"
+msgstr "%1$s، جایگاه %2$s، با بالا رفتن حدود %3$s+ کلیک در ماه"
+
+msgid "%s tasks marked done here are waiting for the next sync to reach the sheet."
+msgstr "%s کار که اینجا «انجام شد» خورده، در ارسال بعدی شیت در آن ثبت می‌شود."
+
+msgid "+%s clicks/month"
+msgstr "%s+ کلیک در ماه"
+
+msgid "+%s clicks/month possible"
+msgstr "تا %s+ کلیک در ماه"
+
+msgid "After that, every full run of the sheet sends fresh data here and picks up the tasks you marked done."
+msgstr "از آن به بعد هر اجرای کامل شیت داده‌ی تازه را اینجا می‌فرستد و کارهایی را که اینجا «انجام شد» زده‌اید در شیت ثبت می‌کند."
+
+msgid "All data was removed from this site."
+msgstr "همه‌ی داده از این سایت پاک شد."
+
+msgid "Already linked in the text"
+msgstr "این لینک در متن هست"
+
+msgid "Avg. position"
+msgstr "میانگین جایگاه"
+
+msgid "CTR"
+msgstr "CTR"
+
+msgid "Cannibalization: other pages compete for these queries"
+msgstr "کنیبالیزیشن: صفحه‌های دیگر سایت برای این کوئری‌ها رقیب این صفحه‌اند"
+
+msgid "Change per month"
+msgstr "تغییر در ماه"
+
+msgid "Clicks"
+msgstr "کلیک"
+
+msgid "Connect the sheet"
+msgstr "اتصال شیت"
+
+msgid "Connection"
+msgstr "اتصال"
+
+msgid "Connection and settings"
+msgstr "اتصال و تنظیمات"
+
+msgid "Connection key"
+msgstr "کلید اتصال"
+
+msgid "Connection settings"
+msgstr "تنظیمات اتصال"
+
+msgid "Copied"
+msgstr "کپی شد"
+
+msgid "Copy"
+msgstr "کپی"
+
+msgid "Copy HTML"
+msgstr "کپی HTML"
+
+msgid "Could not save. Please reload the page and try again."
+msgstr "ذخیره نشد. صفحه را دوباره بارگذاری کنید و دوباره امتحان کنید."
+
+msgid "Create a new key"
+msgstr "ساخت کلید تازه"
+
+msgid "Create a new key? The sheet will stop connecting until you enter the new key there."
+msgstr "کلید تازه ساخته شود؟ تا کلید تازه را در شیت وارد نکنید، شیت وصل نمی‌شود."
+
+msgid "Data for %s pages was imported."
+msgstr "داده‌ی %s صفحه وارد شد."
+
+msgid "Deleting the plugin also removes its table and settings."
+msgstr "با حذف افزونه، جدول و تنظیماتش هم پاک می‌شود."
+
+msgid "Done"
+msgstr "انجام شد"
+
+msgid "Dropping"
+msgstr "افت‌کرده‌ها"
+
+msgid "Dropping pages"
+msgstr "صفحه‌های رو به افت"
+
+msgid "Enter this site address and the key below."
+msgstr "آدرس این سایت و کلید پایین را وارد کنید."
+
+msgid "Figures cover the last %s days of Search Console."
+msgstr "عددها مربوط به %s روز اخیر سرچ کنسول است."
+
+msgid "Google shows this page for these searches, but the words are not in the title or content. Use the relevant ones in a heading, paragraph or FAQ."
+msgstr "گوگل این صفحه را برای این جستجوها نشان می‌دهد، ولی این کلمات در عنوان و متن نیامده‌اند. مرتبط‌ها را در یک تیتر، پاراگراف یا پرسش متداول بیاورید."
+
+msgid "Has open tasks"
+msgstr "کار باز دارد"
+
+msgid "If the sheet says the site cannot be reached, your host or firewall may block requests from Google servers. Allow requests to /wp-json/scyar/ or use the file upload below."
+msgstr "اگر شیت گفت سایت در دسترس نیست، احتمالاً هاست یا فایروال درخواست‌های سرورهای گوگل را می‌بندد. درخواست‌های /wp-json/scyar/ را مجاز کنید یا از آپلود فایل پایین استفاده کنید."
+
+msgid "Impressions"
+msgstr "نمایش"
+
+msgid "In the Search Console Yar sheet, open the menu and choose \"WordPress plugin\", then \"Connect to WordPress\"."
+msgstr "در شیت سرچ کنسول‌یار از منو «🧩 افزونه وردپرس» و بعد «🔌 اتصال به وردپرس» را بزنید."
+
+msgid "In the sheet choose \"WordPress plugin\", then \"File for manual upload\". Upload the JSON file it makes here. With file uploads, tasks marked done here do not go back to the sheet automatically."
+msgstr "در شیت از منو «🧩 افزونه وردپرس» و بعد «📁 فایل برای آپلود دستی» را بزنید و فایل JSON آن را اینجا آپلود کنید. در این روش، «انجام شد»های اینجا خودکار به شیت برنمی‌گردند."
+
+msgid "In the text"
+msgstr "در متن"
+
+msgid "Internal links to add in this page"
+msgstr "لینک‌های داخلی که در این صفحه بگذارید"
+
+msgid "Keep this key private. Anyone with it can replace the data shown in this plugin."
+msgstr "این کلید را به کسی ندهید. هر کس آن را داشته باشد می‌تواند داده‌ی این افزونه را عوض کند."
+
+msgid "Last %s days. Changes are per month compared with the period before."
+msgstr "%s روز اخیر؛ تغییرها ماهانه و در مقایسه با دوره‌ی قبل است."
+
+msgid "Last data came from a file you uploaded."
+msgstr "آخرین داده از فایلی آمده که آپلود کردید."
+
+msgid "Last data was sent by the sheet."
+msgstr "آخرین داده را شیت فرستاده است."
+
+msgid "Last update %1$s ago, %2$s pages."
+msgstr "آخرین به‌روزرسانی %1$s پیش، %2$s صفحه."
+
+msgid "Marked done. It will be recorded in the sheet on the next sync."
+msgstr "انجام شد. در ارسال بعدی شیت در «برنامه اقدام» ثبت می‌شود."
+
+msgid "Most clicks"
+msgstr "پرکلیک‌ترین‌ها"
+
+msgid "New key created. Enter it in the sheet again."
+msgstr "کلید تازه ساخته شد. آن را دوباره در شیت وارد کنید."
+
+msgid "No data received yet."
+msgstr "هنوز داده‌ای نرسیده است."
+
+msgid "No data yet. Connect the Search Console Yar sheet to this site first."
+msgstr "هنوز داده‌ای نیست. اول شیت سرچ کنسول‌یار را به این سایت وصل کنید."
+
+msgid "No file was uploaded."
+msgstr "فایلی آپلود نشد."
+
+msgid "No open tasks for this page."
+msgstr "این صفحه کار بازی ندارد."
+
+msgid "No open tasks."
+msgstr "کار بازی نیست."
+
+msgid "No page is dropping right now."
+msgstr "الان صفحه‌ای رو به افت نیست."
+
+msgid "No search data"
+msgstr "بدون داده‌ی جستجو"
+
+msgid "Open SEO tasks"
+msgstr "کارهای باز سئو"
+
+msgid "Open tasks"
+msgstr "کارهای باز"
+
+msgid "Open tasks for this page"
+msgstr "کارهای باز این صفحه"
+
+msgid "Page"
+msgstr "صفحه"
+
+msgid "Pages that should link here"
+msgstr "صفحه‌هایی که باید به این صفحه لینک بدهند"
+
+msgid "Pages with open tasks"
+msgstr "صفحه‌های دارای کار باز"
+
+msgid "Position"
+msgstr "جایگاه"
+
+msgid "Queries that bring visitors"
+msgstr "کوئری‌هایی که بازدید می‌آورند"
+
+msgid "Queries with impressions that are not in the text"
+msgstr "کوئری‌هایی که نمایش دارند ولی در متن نیستند"
+
+msgid "Query"
+msgstr "کوئری"
+
+msgid "Quick wins: close to page one"
+msgstr "فرصت سریع: نزدیک صفحه‌ی اول"
+
+msgid "Remove all Search Console Yar data from this site?"
+msgstr "همه‌ی داده‌ی سرچ کنسول‌یار از این سایت پاک شود؟"
+
+msgid "Remove all data from this site"
+msgstr "پاک کردن همه‌ی داده از این سایت"
+
+msgid "Remove data"
+msgstr "پاک کردن داده"
+
+msgid "SEO tasks"
+msgstr "کارهای سئو"
+
+msgid "Search Console Yar"
+msgstr "سرچ کنسول‌یار"
+
+msgid "Search Console Yar: connection"
+msgstr "سرچ کنسول‌یار: اتصال"
+
+msgid "Search Console: all"
+msgstr "سرچ کنسول: همه"
+
+msgid "Search clicks"
+msgstr "کلیک جستجو"
+
+msgid "Shows Search Console data and SEO tasks from the Search Console Yar sheet next to each post, page and product: clicks, rankings, queries missing from the content, cannibalization, internal link ideas and open tasks with a \"done\" button that syncs back to the sheet."
+msgstr "داده‌ی سرچ کنسول و کارهای سئوی شیت سرچ کنسول‌یار را کنار هر نوشته، برگه و محصول نشان می‌دهد: کلیک، رتبه، کلماتی که در متن نیامده‌اند، کنیبالیزیشن، پیشنهاد لینک داخلی و کارهای باز با دکمه‌ی «انجام شد» که به شیت برمی‌گردد."
+
+msgid "Site address"
+msgstr "آدرس سایت"
+
+msgid "Sorted by estimated extra clicks per month. Marking a task done here records it in the sheet on the next sync."
+msgstr "به ترتیب کلیک اضافه‌ی تخمینی در ماه. «انجام شد» در اینجا در ارسال بعدی در شیت ثبت می‌شود."
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "This is not a Search Console Yar data file."
+msgstr "این فایل داده‌ی سرچ کنسول‌یار نیست."
+
+msgid "This page has no Search Console data yet. New or unindexed pages show up here after Google starts showing them."
+msgstr "این صفحه هنوز داده‌ی سرچ کنسول ندارد. صفحه‌های تازه یا ایندکس‌نشده وقتی گوگل نشانشان بدهد اینجا می‌آیند."
+
+msgid "Undo"
+msgstr "برگرداندن"
+
+msgid "Upload"
+msgstr "آپلود"
+
+msgid "Upload a data file instead"
+msgstr "آپلود فایل داده (بدون اتصال مستقیم)"
+
+msgid "anchor:"
+msgstr "انکر:"
+
+msgid "exact"
+msgstr "دقیق"
+
+msgid "missing"
+msgstr "نیست"
+
+msgid "pos."
+msgstr "جایگاه"
+
+msgid "words only"
+msgstr "فقط کلمات"
+
+msgid "%s open task"
+msgid_plural "%s open tasks"
+msgstr[0] "%s کار باز"
+
