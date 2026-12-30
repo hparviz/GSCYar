@@ -322,6 +322,9 @@ msgstr "سلام %s،"
 msgid "Help"
 msgstr "راهنما"
 
+msgid "Hide the full panel"
+msgstr "بستن پنل کامل"
+
 msgid "High"
 msgstr "بالا"
 

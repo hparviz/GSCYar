@@ -468,6 +468,7 @@ function scyar_sidebar_data( $post ) {
 		'links'    => __( 'Internal links to add', 'gscyar' ),
 		'titles'   => __( 'Low CTR: title ideas below', 'gscyar' ),
 		'more'     => __( 'Show the full panel', 'gscyar' ),
+		'less'     => __( 'Hide the full panel', 'gscyar' ),
 		'nodata'   => __( 'This page has no Search Console data yet.', 'gscyar' ),
 		'kwcheck'  => __( 'Check the focus keyword in the full panel before you publish.', 'gscyar' ),
 		'none'     => __( 'No data yet. Connect the Search Console Yar sheet to this site first.', 'gscyar' ),

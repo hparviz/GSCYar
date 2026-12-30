@@ -12,6 +12,40 @@
 	}
 	var T = D.t || {};
 
+	// Opens the full panel, or closes it when it is already open. Returns true when it opens.
+	function togglePanel() {
+		if ( window.scyarTogglePanel ) {
+			return window.scyarTogglePanel();
+		}
+		goToPanel();
+		return true;
+	}
+
+	function PanelButton() {
+		var st = wp.element.useState( false );
+		var open = st[ 0 ];
+		var setOpen = st[ 1 ];
+		wp.element.useEffect( function () {
+			var id = setInterval( function () {
+				var shown = !! ( window.scyarPanelShown && window.scyarPanelShown() );
+				setOpen( function ( was ) {
+					return was === shown ? was : shown;
+				} );
+			}, 800 );
+			return function () {
+				clearInterval( id );
+			};
+		}, [] );
+		return el( 'button', {
+			type: 'button',
+			className: 'components-button is-secondary',
+			'aria-expanded': open,
+			onClick: function () {
+				setOpen( togglePanel() );
+			}
+		}, open ? ( T.less || T.more ) : T.more );
+	}
+
 	function goToPanel() {
 		if ( window.scyarGoToPanel ) {
 			window.scyarGoToPanel();
@@ -48,7 +82,7 @@
 			return el( 'div', null,
 				el( 'p', null, D.state === 'none' ? T.none : T.nodata ),
 				D.state === 'nodata' ? el( 'p', { className: 'scyar-muted' }, T.kwcheck ) : null,
-				D.state === 'nodata' ? el( 'button', { type: 'button', className: 'components-button is-secondary', onClick: goToPanel }, T.more ) : null
+				D.state === 'nodata' ? el( PanelButton ) : null
 			);
 		}
 		return el( 'div', { className: 'scyar-side' },
@@ -68,7 +102,7 @@
 				line( D.links, T.links ),
 				D.titles ? el( 'li', null, T.titles ) : null
 			),
-			el( 'button', { type: 'button', className: 'components-button is-secondary', onClick: goToPanel }, T.more )
+			el( PanelButton )
 		);
 	}
 

@@ -321,6 +321,9 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
+msgid "Hide the full panel"
+msgstr ""
+
 msgid "High"
 msgstr ""
 

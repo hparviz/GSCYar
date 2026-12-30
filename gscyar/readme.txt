@@ -4,7 +4,7 @@ Tags: search console, seo, internal links, cannibalization, keywords
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,8 @@ GSCYar is the WordPress plugin of Search Console Yar, a Google Sheets tool that 
 
 **Optional weekly email** to each author with only their own posts that need work.
 
+GSCYar is an independent project. It is not affiliated with or endorsed by Google; "GSC" is short for Search Console, and the plugin only shows the data that your own copy of the sheet sends.
+
 = How the data gets here =
 
 The plugin does not connect to Google and makes no outgoing requests. The sheet sends the data to your site through the WordPress REST API, using a private connection key shown on the plugin's settings page. Data is stored in your own database, so the admin stays fast and the last data stays available if the connection is down. If your host blocks requests from Google servers, you can upload a data file made by the sheet instead.
@@ -84,6 +86,10 @@ All public post types, including WooCommerce products. Developers can change the
 Its table and settings are removed.
 
 == Changelog ==
+
+= 1.7.1 =
+* The "Show the full panel" button in the block editor sidebar now also closes the panel when it is open.
+* Readme: note that the plugin is not affiliated with Google.
 
 = 1.7.0 =
 * Plugin slug and text domain are now gscyar (plugin name GSCYar). Existing installs keep working and keep updating.

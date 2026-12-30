@@ -65,6 +65,53 @@
 	// Brings the full panel into view in the block editor: turns the panel on if it was hidden in
 	// Preferences, opens and enlarges the meta box area at the bottom when it is closed or small,
 	// expands the box, scrolls to it and flashes it. Also used by the sidebar button.
+	function panelShown() {
+		var box = document.getElementById( 'scyar-panel' );
+		if ( ! box || ! box.offsetParent || box.classList.contains( 'closed' ) ) {
+			return false;
+		}
+		var pane = box.closest( '.edit-post-meta-boxes-main' );
+		return ! pane || pane.offsetHeight > 80;
+	}
+
+	var paneBefore = 0;
+
+	// Collapses the box and gives the meta box area its earlier height back.
+	function hidePanel() {
+		var box = document.getElementById( 'scyar-panel' );
+		if ( ! box ) {
+			return;
+		}
+		if ( ! box.classList.contains( 'closed' ) ) {
+			var t = box.querySelector( '.handlediv' );
+			if ( t ) {
+				t.click();
+			}
+		}
+		var pane = box.closest( '.edit-post-meta-boxes-main' );
+		var data = window.wp && window.wp.data;
+		if ( pane && paneBefore ) {
+			pane.style.height = paneBefore + 'px';
+			try {
+				data.dispatch( 'core/preferences' ).set( 'core/edit-post', 'metaBoxesMainOpenHeight', paneBefore );
+			} catch ( err ) {}
+			paneBefore = 0;
+		}
+		var canvas = document.querySelector( '.interface-interface-skeleton__content' );
+		if ( canvas ) {
+			canvas.scrollTo( { top: 0, behavior: 'smooth' } );
+		}
+	}
+
+	function togglePanel() {
+		if ( panelShown() ) {
+			hidePanel();
+			return false;
+		}
+		goToPanel();
+		return true;
+	}
+
 	function goToPanel() {
 		var data = window.wp && window.wp.data;
 		if ( data ) {
@@ -92,6 +139,7 @@
 			clearInterval( timer );
 			var pane = box.closest( '.edit-post-meta-boxes-main' );
 			if ( pane && pane.classList.contains( 'is-resizable' ) && pane.offsetHeight < 320 ) {
+				paneBefore = pane.offsetHeight;
 				var h = Math.round( window.innerHeight * 0.6 );
 				pane.style.height = h + 'px';
 				try {
@@ -114,6 +162,8 @@
 		}, 300 );
 	}
 	window.scyarGoToPanel = goToPanel;
+	window.scyarTogglePanel = togglePanel;
+	window.scyarPanelShown = panelShown;
 
 	// "N open tasks" in the post list links to the editor with #scyar-panel. The block editor draws
 	// meta boxes late, so goToPanel() waits for the panel.
