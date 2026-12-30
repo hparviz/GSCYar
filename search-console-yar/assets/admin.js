@@ -61,4 +61,26 @@
 			e.preventDefault();
 		}
 	} );
+
+	// "N open tasks" in the post list links to the editor with #scyar-panel. The block editor draws
+	// meta boxes late, at the bottom: wait for the panel, open it if collapsed and scroll to it.
+	if ( window.location.hash === '#scyar-panel' ) {
+		var tries = 0;
+		var timer = setInterval( function () {
+			var box = document.getElementById( 'scyar-panel' );
+			if ( ++tries > 40 || ( box && box.offsetParent ) ) {
+				clearInterval( timer );
+			}
+			if ( ! box || ! box.offsetParent ) {
+				return;
+			}
+			if ( box.classList.contains( 'closed' ) ) {
+				var h = box.querySelector( '.handlediv' );
+				if ( h ) {
+					h.click();
+				}
+			}
+			box.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+		}, 500 );
+	}
 }() );

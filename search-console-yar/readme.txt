@@ -4,7 +4,7 @@ Tags: search console, seo, internal links, cannibalization, keywords
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,9 @@ All public post types, including WooCommerce products. Developers can change the
 Its table and settings are removed.
 
 == Changelog ==
+
+= 1.1.1 =
+* The "open tasks" link in the posts list opens the editor at the Search Console Yar panel (expanded) in the block editor too.
 
 = 1.1.0 =
 * Only one copy of the plugin can be active at a time; a clear message explains how to switch.
