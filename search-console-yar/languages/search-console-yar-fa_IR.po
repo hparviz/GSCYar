@@ -28,6 +28,15 @@ msgstr "نسخه‌ی جدید آمده است. از صفحه‌ی افزونه�
 msgid "A sample email was sent to you."
 msgstr "یک ایمیل نمونه برای شما فرستاده شد."
 
+msgid "About"
+msgstr "درباره"
+
+msgid "About Search Console Yar"
+msgstr "درباره‌ی سرچ کنسول‌یار"
+
+msgid "After each run the sheet sends the data of every page to this plugin. The site never calls Google itself."
+msgstr "بعد از هر اجرا، شیت داده‌ی هر صفحه را به این افزونه می‌فرستد. سایت خودش هیچ‌وقت به گوگل وصل نمی‌شود."
+
 msgid "After that, every full run of the sheet sends fresh data here and picks up the tasks you marked done."
 msgstr "از آن به بعد هر اجرای کامل شیت داده‌ی تازه را اینجا می‌فرستد و کارهایی را که اینجا «انجام شد» زده‌اید در شیت ثبت می‌کند."
 
@@ -55,8 +64,14 @@ msgstr "قبل از انتشار: این کلمه‌ی کلیدی مال صفح�
 msgid "CTR"
 msgstr "CTR"
 
+msgid "Cannibalization check before publishing a new post"
+msgstr "بررسی کنیبالیزیشن پیش از انتشار نوشته‌ی جدید"
+
 msgid "Cannibalization: other pages compete for these queries"
 msgstr "کنیبالیزیشن: صفحه‌های دیگر سایت برای این کوئری‌ها رقیب این صفحه‌اند"
+
+msgid "Category and tag pages, a dashboard widget and a weekly email to authors"
+msgstr "صفحه‌های دسته و برچسب، ابزارک پیشخوان و ایمیل هفتگی به نویسنده‌ها"
 
 msgid "Change per month"
 msgstr "تغییر در ماه"
@@ -75,6 +90,9 @@ msgstr "قبل از انتشار، کلمه‌ی کلیدی را در پنل ک�
 
 msgid "Clicks"
 msgstr "کلیک"
+
+msgid "Clicks, impressions, position and trend of every page, in the editor and the posts list"
+msgstr "کلیک، نمایش، جایگاه و روند هر صفحه، در ویرایشگر و فهرست نوشته‌ها"
 
 msgid "Competing pages"
 msgstr "صفحه‌های رقیب"
@@ -112,6 +130,9 @@ msgstr "ساخت کلید تازه"
 msgid "Create a new key? The sheet will stop connecting until you enter the new key there."
 msgstr "کلید تازه ساخته شود؟ تا کلید تازه را در شیت وارد نکنید، شیت وصل نمی‌شود."
 
+msgid "Creator of Search Console Yar. Follow the channel and social networks for tutorials, release news and support."
+msgstr "سازنده‌ی سرچ کنسول‌یار. برای آموزش‌ها، خبر نسخه‌های جدید و پشتیبانی، کانال و شبکه‌های اجتماعی را دنبال کنید."
+
 msgid "Current title:"
 msgstr "عنوان فعلی:"
 
@@ -133,6 +154,9 @@ msgstr "افت‌کرده‌ها"
 msgid "Dropping pages"
 msgstr "صفحه‌های رو به افت"
 
+msgid "Each post shows its own numbers and tasks. When you mark a task done, the sheet records it on the next run and measures the result."
+msgstr "هر نوشته عددها و کارهای خودش را نشان می‌دهد. وقتی کاری را «انجام شد» بزنید، شیت در اجرای بعدی ثبتش می‌کند و نتیجه‌اش را می‌سنجد."
+
 msgid "Enter this site address and the key below."
 msgstr "آدرس این سایت و کلید پایین را وارد کنید."
 
@@ -145,17 +169,29 @@ msgstr "وارد شد. برای ماندن، نوشته را ذخیره کنید
 msgid "Focus keyword"
 msgstr "کلمه‌ی کلیدی"
 
+msgid "Full guide"
+msgstr "راهنمای کامل"
+
+msgid "Get started"
+msgstr "شروع کار"
+
 msgid "GitHub could not be reached. Please try again later."
 msgstr "اتصال به گیت‌هاب برقرار نشد. کمی بعد دوباره امتحان کنید."
 
 msgid "Google shows this page for these searches, but the words are not in the title or content. Use the relevant ones in a heading, paragraph or FAQ."
 msgstr "گوگل این صفحه را برای این جستجوها نشان می‌دهد، ولی این کلمات در عنوان و متن نیامده‌اند. مرتبط‌ها را در یک تیتر، پاراگراف یا پرسش متداول بیاورید."
 
+msgid "Hamid Parviz"
+msgstr "حمید پرویز"
+
 msgid "Has open tasks"
 msgstr "کار باز دارد"
 
 msgid "Hello %s,"
 msgstr "سلام %s،"
+
+msgid "How it works"
+msgstr "چطور کار می‌کند"
 
 msgid "Ideas are built from the queries; edit them before you use them. \"Use\" fills the field of Yoast SEO or Rank Math when one of them is active, otherwise it copies the text. Save the post afterwards."
 msgstr "پیشنهادها از روی کوئری‌ها ساخته شده‌اند؛ قبل از استفاده ویرایششان کنید. «استفاده» اگر Yoast SEO یا Rank Math فعال باشد فیلد آن را پر می‌کند، وگرنه متن را کپی می‌کند. بعد نوشته را ذخیره کنید."
@@ -178,14 +214,23 @@ msgstr "در متن"
 msgid "Insert in the text"
 msgstr "درج در متن"
 
+msgid "Instagram"
+msgstr "اینستاگرام"
+
 msgid "Installed version:"
 msgstr "نسخه‌ی نصب‌شده:"
+
+msgid "Internal link suggestions with one-click insert"
+msgstr "پیشنهاد لینک داخلی با درج یک‌کلیکی"
 
 msgid "Internal links to add"
 msgstr "لینک داخلی برای افزودن"
 
 msgid "Internal links to add in this page"
 msgstr "لینک‌های داخلی که در این صفحه بگذارید"
+
+msgid "It sends the results to WordPress"
+msgstr "نتیجه را به وردپرس می‌فرستد"
 
 msgid "Keep this key private. Anyone with it can replace the data shown in this plugin."
 msgstr "این کلید را به کسی ندهید. هر کس آن را داشته باشد می‌تواند داده‌ی این افزونه را عوض کند."
@@ -271,6 +316,9 @@ msgstr "هر هفته هر نویسنده یک ایمیل کوتاه می‌گی
 msgid "Open SEO tasks"
 msgstr "کارهای باز سئو"
 
+msgid "Open SEO tasks per page, with Done marks that sync back to the sheet"
+msgstr "کارهای باز سئوی هر صفحه، با علامت «انجام شد» که به شیت برمی‌گردد"
+
 msgid "Open tasks"
 msgstr "کارهای باز"
 
@@ -294,6 +342,9 @@ msgstr "نوشته"
 
 msgid "Queries not in the text"
 msgstr "کوئری‌هایی که در متن نیستند"
+
+msgid "Queries that bring impressions but are not in the text"
+msgstr "کوئری‌هایی که نمایش می‌آورند ولی در متن نیستند"
 
 msgid "Queries that bring visitors"
 msgstr "کوئری‌هایی که بازدید می‌آورند"
@@ -361,11 +412,20 @@ msgstr "به ترتیب کلیک اضافه‌ی تخمینی در ماه. «ا�
 msgid "Status"
 msgstr "وضعیت"
 
+msgid "Telegram channel"
+msgstr "کانال تلگرام"
+
+msgid "The Search Console Yar Google Sheet reads your Search Console data and finds drops, cannibalization, low-CTR pages, internal link chances and quick wins."
+msgstr "شیت سرچ کنسول‌یار داده‌ی سرچ کنسول شما را می‌خواند و افت‌ها، کنیبالیزیشن، صفحه‌های CTR پایین، فرصت‌های لینک داخلی و بردهای سریع را پیدا می‌کند."
+
 msgid "The anchor text was not found in the text (outside existing links). Copy the HTML and add it by hand."
 msgstr "متن انکر در متن نوشته (بیرون از لینک‌های موجود) پیدا نشد. HTML را کپی کنید و دستی اضافه کنید."
 
 msgid "The email could not be sent. Check that this site can send email."
 msgstr "ایمیل فرستاده نشد. بررسی کنید سایت بتواند ایمیل بفرستد."
+
+msgid "The sheet analyses Search Console"
+msgstr "شیت، سرچ کنسول را تحلیل می‌کند"
 
 msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
 msgstr "بروزرسانی از گیت‌هاب دانلود نشد: اتصال سرور شما به گیت‌هاب کند است یا بسته شده. چند دقیقه‌ی دیگر دوباره امتحان کنید."
@@ -394,6 +454,9 @@ msgstr "این صفحه هنوز داده‌ی سرچ کنسول ندارد. ص�
 msgid "This page is on page one, but its CTR is %1$s%% while about %2$s%% is expected for its position: about %3$s clicks/month are lost. A clearer title and description usually help."
 msgstr "این صفحه در صفحه‌ی اول است، ولی CTR آن %1$s%% است در حالی که برای این جایگاه حدود %2$s%% انتظار می‌رود: حدود %3$s کلیک در ماه از دست می‌رود. عنوان و توضیحات روشن‌تر معمولاً کمک می‌کند."
 
+msgid "Title and meta description ideas for low-CTR pages"
+msgstr "پیشنهاد عنوان و توضیحات متا برای صفحه‌های CTR پایین"
+
 msgid "Undo"
 msgstr "برگرداندن"
 
@@ -421,11 +484,23 @@ msgstr "استفاده به‌عنوان توضیحات متا"
 msgid "Weekly email to authors"
 msgstr "ایمیل هفتگی به نویسنده‌ها"
 
+msgid "What the plugin shows"
+msgstr "افزونه چه نشان می‌دهد"
+
 msgid "You are up to date"
 msgstr "به‌روز هستید"
 
+msgid "You fix it in the editor"
+msgstr "شما در ویرایشگر اصلاحش می‌کنید"
+
 msgid "You have the latest version."
 msgstr "آخرین نسخه را دارید."
+
+msgid "You need a copy of the Search Console Yar sheet. To get one, or for a free trial, contact the author through the links on this page."
+msgstr "برای استفاده به یک نسخه از شیت سرچ کنسول‌یار نیاز دارید. برای تهیه‌ی آن یا نسخه‌ی آزمایشی رایگان، از لینک‌های همین صفحه با سازنده در تماس باشید."
+
+msgid "Your Search Console data, turned into a to-do list for every page, right where you write."
+msgstr "داده‌ی سرچ کنسول شما، به شکل فهرست کارهای هر صفحه، همان‌جا که می‌نویسید."
 
 msgid "[%s] Your posts in Google this week"
 msgstr "[%s] نوشته‌های شما در گوگل این هفته"

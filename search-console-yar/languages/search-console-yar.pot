@@ -27,6 +27,15 @@ msgstr ""
 msgid "A sample email was sent to you."
 msgstr ""
 
+msgid "About"
+msgstr ""
+
+msgid "About Search Console Yar"
+msgstr ""
+
+msgid "After each run the sheet sends the data of every page to this plugin. The site never calls Google itself."
+msgstr ""
+
 msgid "After that, every full run of the sheet sends fresh data here and picks up the tasks you marked done."
 msgstr ""
 
@@ -54,7 +63,13 @@ msgstr ""
 msgid "CTR"
 msgstr ""
 
+msgid "Cannibalization check before publishing a new post"
+msgstr ""
+
 msgid "Cannibalization: other pages compete for these queries"
+msgstr ""
+
+msgid "Category and tag pages, a dashboard widget and a weekly email to authors"
 msgstr ""
 
 msgid "Change per month"
@@ -73,6 +88,9 @@ msgid "Check the focus keyword in the full panel before you publish."
 msgstr ""
 
 msgid "Clicks"
+msgstr ""
+
+msgid "Clicks, impressions, position and trend of every page, in the editor and the posts list"
 msgstr ""
 
 msgid "Competing pages"
@@ -111,6 +129,9 @@ msgstr ""
 msgid "Create a new key? The sheet will stop connecting until you enter the new key there."
 msgstr ""
 
+msgid "Creator of Search Console Yar. Follow the channel and social networks for tutorials, release news and support."
+msgstr ""
+
 msgid "Current title:"
 msgstr ""
 
@@ -132,6 +153,9 @@ msgstr ""
 msgid "Dropping pages"
 msgstr ""
 
+msgid "Each post shows its own numbers and tasks. When you mark a task done, the sheet records it on the next run and measures the result."
+msgstr ""
+
 msgid "Enter this site address and the key below."
 msgstr ""
 
@@ -144,16 +168,28 @@ msgstr ""
 msgid "Focus keyword"
 msgstr ""
 
+msgid "Full guide"
+msgstr ""
+
+msgid "Get started"
+msgstr ""
+
 msgid "GitHub could not be reached. Please try again later."
 msgstr ""
 
 msgid "Google shows this page for these searches, but the words are not in the title or content. Use the relevant ones in a heading, paragraph or FAQ."
 msgstr ""
 
+msgid "Hamid Parviz"
+msgstr ""
+
 msgid "Has open tasks"
 msgstr ""
 
 msgid "Hello %s,"
+msgstr ""
+
+msgid "How it works"
 msgstr ""
 
 msgid "Ideas are built from the queries; edit them before you use them. \"Use\" fills the field of Yoast SEO or Rank Math when one of them is active, otherwise it copies the text. Save the post afterwards."
@@ -177,13 +213,22 @@ msgstr ""
 msgid "Insert in the text"
 msgstr ""
 
+msgid "Instagram"
+msgstr ""
+
 msgid "Installed version:"
+msgstr ""
+
+msgid "Internal link suggestions with one-click insert"
 msgstr ""
 
 msgid "Internal links to add"
 msgstr ""
 
 msgid "Internal links to add in this page"
+msgstr ""
+
+msgid "It sends the results to WordPress"
 msgstr ""
 
 msgid "Keep this key private. Anyone with it can replace the data shown in this plugin."
@@ -270,6 +315,9 @@ msgstr ""
 msgid "Open SEO tasks"
 msgstr ""
 
+msgid "Open SEO tasks per page, with Done marks that sync back to the sheet"
+msgstr ""
+
 msgid "Open tasks"
 msgstr ""
 
@@ -292,6 +340,9 @@ msgid "Post"
 msgstr ""
 
 msgid "Queries not in the text"
+msgstr ""
+
+msgid "Queries that bring impressions but are not in the text"
 msgstr ""
 
 msgid "Queries that bring visitors"
@@ -360,10 +411,19 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
+msgid "Telegram channel"
+msgstr ""
+
+msgid "The Search Console Yar Google Sheet reads your Search Console data and finds drops, cannibalization, low-CTR pages, internal link chances and quick wins."
+msgstr ""
+
 msgid "The anchor text was not found in the text (outside existing links). Copy the HTML and add it by hand."
 msgstr ""
 
 msgid "The email could not be sent. Check that this site can send email."
+msgstr ""
+
+msgid "The sheet analyses Search Console"
 msgstr ""
 
 msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
@@ -393,6 +453,9 @@ msgstr ""
 msgid "This page is on page one, but its CTR is %1$s%% while about %2$s%% is expected for its position: about %3$s clicks/month are lost. A clearer title and description usually help."
 msgstr ""
 
+msgid "Title and meta description ideas for low-CTR pages"
+msgstr ""
+
 msgid "Undo"
 msgstr ""
 
@@ -420,10 +483,22 @@ msgstr ""
 msgid "Weekly email to authors"
 msgstr ""
 
+msgid "What the plugin shows"
+msgstr ""
+
 msgid "You are up to date"
 msgstr ""
 
+msgid "You fix it in the editor"
+msgstr ""
+
 msgid "You have the latest version."
+msgstr ""
+
+msgid "You need a copy of the Search Console Yar sheet. To get one, or for a free trial, contact the author through the links on this page."
+msgstr ""
+
+msgid "Your Search Console data, turned into a to-do list for every page, right where you write."
 msgstr ""
 
 msgid "[%s] Your posts in Google this week"

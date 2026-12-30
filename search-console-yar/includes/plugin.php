@@ -30,6 +30,7 @@ if ( is_admin() ) {
 	require_once SCYAR_DIR . 'includes/columns.php';
 	require_once SCYAR_DIR . 'includes/terms.php';
 	require_once SCYAR_DIR . 'includes/dashboard.php';
+	require_once SCYAR_DIR . 'includes/about.php';
 }
 
 register_activation_hook( SCYAR_FILE, 'scyar_activate' );

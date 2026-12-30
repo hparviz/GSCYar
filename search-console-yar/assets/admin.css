@@ -37,3 +37,31 @@
 .scyar-side-kpis{display:flex;gap:8px;margin-bottom:8px}.scyar-side-kpi{flex:1;background:#f6f7f7;border-radius:6px;padding:6px;text-align:center}.scyar-side-kpi strong{font-size:15px}.scyar-side-list{margin:4px 0 10px;padding-inline-start:16px;list-style:disc}
 .scyar-kw-out ul{margin:6px 0;padding-inline-start:18px;list-style:disc}.scyar-idea{margin:6px 0}.scyar-term-box{margin-top:20px;max-width:1100px}.scyar-term-box .inside{padding:0 12px 12px}
 .scyar-dash-kpis{display:flex;gap:8px}.scyar-dash-kpis .scyar-kpi{flex:1}.scyar-dash-list{margin:4px 0 10px}.scyar-dash-list li{margin-bottom:6px}
+.scyar-hero{display:flex;gap:16px;align-items:center;max-width:1100px;margin:14px 0;padding:20px 24px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#1a73e8,#7c3aed)}
+.scyar-hero h1{color:#fff;margin:0 0 6px;padding:0;font-size:22px}
+.scyar-hero p{margin:0;font-size:14px;opacity:.95}
+.scyar-hero-logo{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.scyar-hero-logo .dashicons{font-size:32px;width:32px;height:32px}
+.scyar-ver{font-size:12px;background:rgba(255,255,255,.2);border-radius:10px;padding:2px 8px;vertical-align:middle}
+.scyar-about{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;max-width:1100px}
+.scyar-about .scyar-card{margin:0 0 16px}
+.scyar-about h2{margin:6px 0 12px}
+.scyar-steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.scyar-steps li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.scyar-steps .dashicons{color:#1a73e8;font-size:26px;width:26px;height:26px;margin-top:2px}
+.scyar-steps p{margin:3px 0 0;line-height:1.8;color:#50575e}
+.scyar-features{margin:0}
+.scyar-features li{margin-bottom:6px;line-height:1.8}
+.scyar-features .dashicons{color:#1a7f37}
+.scyar-author{text-align:center}
+.scyar-avatar{width:68px;height:68px;margin:6px auto 10px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:linear-gradient(135deg,#1a73e8,#db2777)}
+.scyar-author h3{margin:0;font-size:16px}
+.scyar-social{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:8px}
+.scyar-social a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;text-decoration:none;font-weight:600;color:#fff}
+.scyar-social a:hover,.scyar-social a:focus{color:#fff;filter:brightness(1.08)}
+.scyar-s-site{background:linear-gradient(90deg,#1a73e8,#7c3aed)}
+.scyar-s-telegram{background:#229ed9}
+.scyar-s-instagram{background:linear-gradient(90deg,#833ab4,#c13584)}
+.scyar-s-linkedin{background:#0a66c2}
+.scyar-s-github{background:#24292f}
+@media (max-width:900px){.scyar-about{grid-template-columns:1fr}}

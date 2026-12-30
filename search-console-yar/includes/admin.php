@@ -26,6 +26,7 @@ function scyar_admin_menu() {
 	);
 	add_submenu_page( 'scyar', __( 'Open SEO tasks', 'search-console-yar' ), __( 'Open tasks', 'search-console-yar' ), 'edit_posts', 'scyar', 'scyar_page_tasks' );
 	add_submenu_page( 'scyar', __( 'Connection and settings', 'search-console-yar' ), __( 'Connection', 'search-console-yar' ), 'manage_options', 'scyar-settings', 'scyar_page_settings' );
+	add_submenu_page( 'scyar', __( 'About Search Console Yar', 'search-console-yar' ), __( 'About', 'search-console-yar' ), 'edit_posts', 'scyar-about', 'scyar_page_about' );
 }
 
 add_action( 'admin_enqueue_scripts', 'scyar_admin_assets' );
