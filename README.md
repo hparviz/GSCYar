@@ -180,6 +180,7 @@ Site Kit گوگل و افزونه‌های سئو هم رتبه و کلیک را
 - **ابزارک پیشخوان:** کلیک کل، کارهای باز، صفحه‌های رو به افت، ۵ صفحه با بیشترین کلیک اضافه از کارهای باز و وضعیت آخرین ارسال.
 - **دسته، برچسب و دسته‌ی محصول:** صفحه‌های آرشیو هم مثل نوشته‌ها به داده وصل می‌شوند. همان پنل زیر فرم ویرایش دسته می‌آید و در فهرست دسته‌ها ستون «کلیک جستجو» اضافه می‌شود.
 - **ایمیل هفتگی به نویسنده‌ها (پیش‌فرض خاموش):** در **سرچ کنسول‌یار ← اتصال** روشن می‌شود. هر نویسنده فقط نوشته‌های خودش را که کار باز دارند یا افت کرده‌اند، با لینک ویرایش، دریافت می‌کند. دکمه‌ی «یک نمونه برای من بفرست» هم هست.
+- **داشبورد با نمودار (1.6):** با باز کردن منوی سرچ کنسول‌یار اول تب «داشبورد» دیده می‌شود: خلاصه‌ی کلیک، نمایش، CTR، جایگاه، کارهای باز و کلیک اضافه‌ی ممکن؛ نمودار روزانه‌ی کلیک، نمایش و جایگاه کل سایت (از شیت ۱.۷۷.۲ به بعد)؛ صفحه‌ها به تفکیک جایگاه؛ صفحه‌های رو به رشد و افت؛ کارهای باز به تفکیک نوع و اولویت؛ ۱۰ صفحه‌ی پرکلیک و کلیک به تفکیک نوع محتوا. نمودارها داخل خود افزونه کشیده می‌شوند و به هیچ سرویس بیرونی وصل نمی‌شوند.
 - **ظاهر تازه (1.5):** همه‌ی صفحه‌های افزونه یک بنر بالا با وضعیت اتصال و دکمه‌ی راهنما دارند. «کارهای باز»، «اتصال و تنظیمات» و «درباره» تب‌های یک صفحه‌اند و زیر تب‌ها لینک مستقیم به هر بخش هست. کارت سازنده، راهنما و به‌روزرسانی در ستون کناری همه‌ی تب‌ها دیده می‌شوند.
 - **صفحه‌ی «درباره» (1.4):** در **سرچ کنسول‌یار ← درباره** توضیح می‌دهد سرچ کنسول‌یار چیست، شیت و افزونه چطور با هم کار می‌کنند و افزونه چه نشان می‌دهد. لینک سایت، کانال تلگرام، اینستاگرام، لینکدین و گیت‌هاب سازنده هم آنجاست. در فهرست افزونه‌ها هم لینک‌های «اتصال»، «درباره»، تلگرام و اینستاگرام اضافه شده است.
 
@@ -244,7 +245,7 @@ search-console-yar/    the plugin = GitHub edition
   includes/            plugin.php (loader), data.php (table, import, sanitizing, matching), rest.php,
                        admin.php (pages, AJAX), editor.php (panel, sidebar data, keyword check),
                        columns.php (list columns, filters), terms.php (taxonomy panel and column),
-                       dashboard.php (widget), shell.php (banner, tabs, sidebar), about.php (About page, author links), edits.php (edits log for the sheet), digest.php (weekly email),
+                       dashboard.php (widget), shell.php (banner, tabs, sidebar), overview.php (Dashboard tab, charts), about.php (About page, author links), edits.php (edits log for the sheet), digest.php (weekly email),
                        other-edition.php, i18n.php + updater.php (GitHub edition only)
   assets/              admin.css, admin.js (done, copy, insert link, SEO fields), sidebar.js (block editor)
   languages/           .pot, Persian .po/.mo (built by bin/i18n.py)

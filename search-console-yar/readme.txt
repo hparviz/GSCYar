@@ -4,7 +4,7 @@ Tags: search console, seo, internal links, cannibalization, keywords
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,10 @@ All public post types, including WooCommerce products. Developers can change the
 Its table and settings are removed.
 
 == Changelog ==
+
+= 1.6.0 =
+* New Dashboard tab, opened first: key figures and charts of the whole site (daily clicks, impressions and position, pages by position, growing and dropping pages, open tasks by type and priority, top pages, clicks by content type). The daily charts need sheet version 1.77.2 or later.
+* Open tasks moved to their own tab.
 
 = 1.5.0 =
 * New look for the plugin pages, like WPNoinlink: a banner with status and guide on every tab, tabs for Open tasks, Connection and About, quick links to each section, cards with icons, and a sidebar with the author card, help links and updates.

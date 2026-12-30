@@ -17,4 +17,5 @@ foreach ( array( 'scyar_key', 'scyar_meta', 'scyar_done', 'scyar_db_version', 's
 }
 delete_transient( 'scyar_push_site' );
 delete_transient( 'scyar_gh_release' );
+delete_transient( 'scyar_overview' );
 wp_clear_scheduled_hook( 'scyar_weekly_digest' );

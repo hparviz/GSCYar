@@ -20,11 +20,12 @@ function scyar_admin_menu() {
 		__( 'Search Console Yar', 'search-console-yar' ),
 		'edit_posts',
 		'scyar',
-		'scyar_page_tasks',
+		'scyar_page_overview',
 		'dashicons-chart-line',
 		58
 	);
-	add_submenu_page( 'scyar', __( 'Open SEO tasks', 'search-console-yar' ), __( 'Open tasks', 'search-console-yar' ), 'edit_posts', 'scyar', 'scyar_page_tasks' );
+	add_submenu_page( 'scyar', __( 'Search Console Yar dashboard', 'search-console-yar' ), __( 'Dashboard', 'search-console-yar' ), 'edit_posts', 'scyar', 'scyar_page_overview' );
+	add_submenu_page( 'scyar', __( 'Open SEO tasks', 'search-console-yar' ), __( 'Open tasks', 'search-console-yar' ), 'edit_posts', 'scyar-tasks', 'scyar_page_tasks' );
 	add_submenu_page( 'scyar', __( 'Connection and settings', 'search-console-yar' ), __( 'Connection', 'search-console-yar' ), 'manage_options', 'scyar-settings', 'scyar_page_settings' );
 	add_submenu_page( 'scyar', __( 'About Search Console Yar', 'search-console-yar' ), __( 'About', 'search-console-yar' ), 'edit_posts', 'scyar-about', 'scyar_page_about' );
 }
@@ -360,7 +361,7 @@ function scyar_page_tasks() {
 	$meta  = scyar_meta();
 	$table = esc_sql( scyar_table() );
 	scyar_shell_open(
-		'scyar',
+		'scyar-tasks',
 		empty( $meta['batch'] ) ? array() : array(
 			'scyar-open'  => __( 'Pages with open tasks', 'search-console-yar' ),
 			'scyar-drops' => __( 'Dropping pages', 'search-console-yar' ),

@@ -435,6 +435,7 @@ function scyar_finish_batch( $batch, $site, $via ) {
 			'domain'  => isset( $site['domain'] ) ? sanitize_text_field( $site['domain'] ) : '',
 			'tool'    => isset( $site['tool'] ) ? sanitize_text_field( $site['tool'] ) : '',
 			'linkurl' => isset( $site['sheet'] ) ? esc_url_raw( $site['sheet'] ) : '',
+			'daily'   => scyar_clean_daily( isset( $site['dl'] ) ? $site['dl'] : array() ),
 		),
 		false
 	);
@@ -659,4 +660,21 @@ function scyar_query_in( $query, $norm ) {
 		}
 	}
 	return 1;
+}
+
+/**
+ * Whole-site daily series sent by the sheet: list of [Y-m-d, clicks, impressions, position].
+ *
+ * @param mixed $raw Raw list.
+ * @return array
+ */
+function scyar_clean_daily( $raw ) {
+	$out = array();
+	foreach ( is_array( $raw ) ? array_slice( $raw, -400 ) : array() as $d ) {
+		if ( ! is_array( $d ) || count( $d ) < 4 || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $d[0] ) ) {
+			continue;
+		}
+		$out[] = array( (string) $d[0], max( 0, (int) $d[1] ), max( 0, (int) $d[2] ), max( 0, round( (float) $d[3], 1 ) ) );
+	}
+	return $out;
 }

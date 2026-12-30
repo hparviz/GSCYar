@@ -13,14 +13,29 @@ msgstr "%1$s برای «%2$s»: %3$s نمایش، %4$s کلیک، جایگاه %
 msgid "%1$s, position %2$s, about +%3$s clicks/month if it moves up"
 msgstr "%1$s، جایگاه %2$s، با بالا رفتن حدود %3$s+ کلیک در ماه"
 
+msgid "%s clicks"
+msgstr "%s کلیک"
+
 msgid "%s tasks marked done here are waiting for the next sync to reach the sheet."
 msgstr "%s کار که اینجا «انجام شد» خورده، در ارسال بعدی شیت در آن ثبت می‌شود."
+
+msgid "+%s / month"
+msgstr "+%s در ماه"
 
 msgid "+%s clicks/month"
 msgstr "%s+ کلیک در ماه"
 
 msgid "+%s clicks/month possible"
 msgstr "تا %s+ کلیک در ماه"
+
+msgid "11 to 20"
+msgstr "۱۱ تا ۲۰"
+
+msgid "21 to 50"
+msgstr "۲۱ تا ۵۰"
+
+msgid "4 to 10"
+msgstr "۴ تا ۱۰"
 
 msgid "A new version is available. Update it on the Plugins page."
 msgstr "نسخه‌ی جدید آمده است. از صفحه‌ی افزونه‌ها بروزرسانی کنید."
@@ -58,11 +73,23 @@ msgstr "پرسش در تلگرام"
 msgid "Automatic updates"
 msgstr "بروزرسانی خودکار"
 
+msgid "Average CTR"
+msgstr "CTR میانگین"
+
+msgid "Average position"
+msgstr "جایگاه میانگین"
+
+msgid "Average position (lower is better)"
+msgstr "جایگاه میانگین (کمتر بهتر است)"
+
 msgid "Avg. position"
 msgstr "میانگین جایگاه"
 
 msgid "Before you publish: is this keyword already taken?"
 msgstr "قبل از انتشار: این کلمه‌ی کلیدی مال صفحه‌ی دیگری نیست؟"
+
+msgid "Beyond 50"
+msgstr "بعد از ۵۰"
 
 msgid "CTR"
 msgstr "CTR"
@@ -73,8 +100,14 @@ msgstr "بررسی کنیبالیزیشن پیش از انتشار نوشته‌
 msgid "Cannibalization: other pages compete for these queries"
 msgstr "کنیبالیزیشن: صفحه‌های دیگر سایت برای این کوئری‌ها رقیب این صفحه‌اند"
 
+msgid "Categories and tags"
+msgstr "دسته‌ها و برچسب‌ها"
+
 msgid "Category and tag pages, a dashboard widget and a weekly email to authors"
 msgstr "صفحه‌های دسته و برچسب، ابزارک پیشخوان و ایمیل هفتگی به نویسنده‌ها"
+
+msgid "Change in monthly clicks compared with the period before."
+msgstr "تغییر کلیک ماهانه نسبت به دوره‌ی قبل."
 
 msgid "Change per month"
 msgstr "تغییر در ماه"
@@ -94,11 +127,20 @@ msgstr "قبل از انتشار، کلمه‌ی کلیدی را در پنل ک�
 msgid "Clicks"
 msgstr "کلیک"
 
+msgid "Clicks by content type"
+msgstr "کلیک به تفکیک نوع محتوا"
+
+msgid "Clicks per day"
+msgstr "کلیک روزانه"
+
 msgid "Clicks, impressions, position and trend of every page, in the editor and the posts list"
 msgstr "کلیک، نمایش، جایگاه و روند هر صفحه، در ویرایشگر و فهرست نوشته‌ها"
 
 msgid "Competing pages"
 msgstr "صفحه‌های رقیب"
+
+msgid "Connect the Search Console Yar sheet to see the charts of your site here."
+msgstr "شیت سرچ کنسول‌یار را وصل کنید تا نمودارهای سایتتان اینجا دیده شود."
 
 msgid "Connect the Search Console Yar sheet to see the open tasks of every page here."
 msgstr "شیت سرچ کنسول‌یار را وصل کنید تا کارهای باز هر صفحه اینجا دیده شود."
@@ -144,6 +186,12 @@ msgstr "سازنده‌ی سرچ کنسول‌یار. برای آموزش‌ها
 
 msgid "Current title:"
 msgstr "عنوان فعلی:"
+
+msgid "Daily trend"
+msgstr "روند روزانه"
+
+msgid "Dashboard"
+msgstr "داشبورد"
 
 msgid "Data for %s pages was imported."
 msgstr "داده‌ی %s صفحه وارد شد."
@@ -196,6 +244,12 @@ msgstr "اتصال به گیت‌هاب برقرار نشد. کمی بعد دو�
 msgid "Google shows this page for these searches, but the words are not in the title or content. Use the relevant ones in a heading, paragraph or FAQ."
 msgstr "گوگل این صفحه را برای این جستجوها نشان می‌دهد، ولی این کلمات در عنوان و متن نیامده‌اند. مرتبط‌ها را در یک تیتر، پاراگراف یا پرسش متداول بیاورید."
 
+msgid "Growing"
+msgstr "رو به رشد"
+
+msgid "Growing and dropping pages"
+msgstr "صفحه‌های رو به رشد و افت"
+
 msgid "Hamid Parviz"
 msgstr "حمید پرویز"
 
@@ -208,8 +262,17 @@ msgstr "سلام %s،"
 msgid "Help"
 msgstr "راهنما"
 
+msgid "High"
+msgstr "بالا"
+
+msgid "Home page"
+msgstr "صفحه‌ی اصلی"
+
 msgid "How it works"
 msgstr "چطور کار می‌کند"
+
+msgid "How many pages are in each range, and their clicks."
+msgstr "چند صفحه در هر بازه‌ی جایگاه است و چقدر کلیک دارد."
 
 msgid "How to connect the sheet"
 msgstr "اتصال شیت چطور است؟"
@@ -222,6 +285,9 @@ msgstr "اگر شیت گفت سایت در دسترس نیست، احتمالا�
 
 msgid "Impressions"
 msgstr "نمایش"
+
+msgid "Impressions per day"
+msgstr "نمایش روزانه"
 
 msgid "In the Search Console Yar sheet, open the menu and choose \"WordPress plugin\", then \"Connect to WordPress\"."
 msgstr "در شیت سرچ کنسول‌یار از منو «🧩 افزونه وردپرس» و بعد «🔌 اتصال به وردپرس» را بزنید."
@@ -256,6 +322,9 @@ msgstr "نتیجه را به وردپرس می‌فرستد"
 msgid "Keep this key private. Anyone with it can replace the data shown in this plugin."
 msgstr "این کلید را به کسی ندهید. هر کس آن را داشته باشد می‌تواند داده‌ی این افزونه را عوض کند."
 
+msgid "Last %1$s days of Search Console, %2$s pages with data."
+msgstr "%1$s روز اخیر سرچ کنسول، %2$s صفحه با داده."
+
 msgid "Last %s days. Changes are per month compared with the period before."
 msgstr "%s روز اخیر؛ تغییرها ماهانه و در مقایسه با دوره‌ی قبل است."
 
@@ -277,6 +346,9 @@ msgstr "آخرین نسخه در گیت‌هاب:"
 msgid "Link added. Save the post to keep it."
 msgstr "لینک اضافه شد. برای ماندن، نوشته را ذخیره کنید."
 
+msgid "Low"
+msgstr "پایین"
+
 msgid "Low CTR: title and description ideas"
 msgstr "CTR پایین: پیشنهاد عنوان و توضیحات"
 
@@ -285,6 +357,9 @@ msgstr "CTR پایین: پیشنهاد عنوان در پنل کامل"
 
 msgid "Marked done. It will be recorded in the sheet on the next sync."
 msgstr "انجام شد. در ارسال بعدی شیت در «برنامه اقدام» ثبت می‌شود."
+
+msgid "Medium"
+msgstr "متوسط"
 
 msgid "Most clicks"
 msgstr "پرکلیک‌ترین‌ها"
@@ -306,6 +381,9 @@ msgstr "هنوز داده‌ای نرسیده است."
 
 msgid "No data yet. Connect the Search Console Yar sheet to this site first."
 msgstr "هنوز داده‌ای نیست. اول شیت سرچ کنسول‌یار را به این سایت وصل کنید."
+
+msgid "No data."
+msgstr "داده‌ای نیست."
 
 msgid "No file was uploaded."
 msgstr "فایلی آپلود نشد."
@@ -346,11 +424,23 @@ msgstr "کارهای باز سئوی هر صفحه، با علامت «انجا�
 msgid "Open tasks"
 msgstr "کارهای باز"
 
+msgid "Open tasks by priority"
+msgstr "کارهای باز به تفکیک اولویت"
+
+msgid "Open tasks by type"
+msgstr "کارهای باز به تفکیک نوع"
+
 msgid "Open tasks for this page"
 msgstr "کارهای باز این صفحه"
 
+msgid "Other pages"
+msgstr "صفحه‌های دیگر"
+
 msgid "Page"
 msgstr "صفحه"
+
+msgid "Pages by position"
+msgstr "صفحه‌ها به تفکیک جایگاه"
 
 msgid "Pages that should link here"
 msgstr "صفحه‌هایی که باید به این صفحه لینک بدهند"
@@ -360,6 +450,9 @@ msgstr "صفحه‌های دارای کار باز"
 
 msgid "Position"
 msgstr "جایگاه"
+
+msgid "Possible extra clicks"
+msgstr "کلیک اضافه‌ی ممکن"
 
 msgid "Post"
 msgstr "نوشته"
@@ -382,6 +475,9 @@ msgstr "کوئری"
 msgid "Quick wins: close to page one"
 msgstr "فرصت سریع: نزدیک صفحه‌ی اول"
 
+msgid "Rankings"
+msgstr "جایگاه‌ها"
+
 msgid "Remove all Search Console Yar data from this site?"
 msgstr "همه‌ی داده‌ی سرچ کنسول‌یار از این سایت پاک شود؟"
 
@@ -399,6 +495,9 @@ msgstr "ذخیره"
 
 msgid "Search Console Yar"
 msgstr "سرچ کنسول‌یار"
+
+msgid "Search Console Yar dashboard"
+msgstr "داشبورد سرچ کنسول‌یار"
 
 msgid "Search Console: all"
 msgstr "سرچ کنسول: همه"
@@ -438,6 +537,12 @@ msgstr "به ترتیب کلیک اضافه‌ی تخمینی در ماه. «ا�
 
 msgid "Status"
 msgstr "وضعیت"
+
+msgid "Steady"
+msgstr "ثابت"
+
+msgid "Summary"
+msgstr "خلاصه"
 
 msgid "Telegram channel"
 msgstr "کانال تلگرام"
@@ -487,6 +592,15 @@ msgstr "این صفحه در صفحه‌ی اول است، ولی CTR آن %1$s%
 msgid "Title and meta description ideas for low-CTR pages"
 msgstr "پیشنهاد عنوان و توضیحات متا برای صفحه‌های CTR پایین"
 
+msgid "Top 10 pages by clicks"
+msgstr "۱۰ صفحه‌ی پرکلیک"
+
+msgid "Top 3"
+msgstr "۱ تا ۳"
+
+msgid "Top pages"
+msgstr "صفحه‌های برتر"
+
 msgid "Undo"
 msgstr "برگرداندن"
 
@@ -519,6 +633,9 @@ msgstr "ایمیل هفتگی به نویسنده‌ها"
 
 msgid "What the plugin shows"
 msgstr "افزونه چه نشان می‌دهد"
+
+msgid "Whole site, from the sheet. Point at the chart to see each day."
+msgstr "کل سایت، از شیت. نشانگر را روی نمودار ببرید تا عدد هر روز را ببینید."
 
 msgid "You are up to date"
 msgstr "به‌روز هستید"

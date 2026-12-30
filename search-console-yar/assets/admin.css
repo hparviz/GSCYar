@@ -100,3 +100,29 @@
 .scyar-s-instagram{background:linear-gradient(90deg,#833ab4,#c13584)}
 .scyar-s-linkedin{background:#0a66c2}
 .scyar-s-github{background:#24292f}
+/* Dashboard tab */
+.scyar-grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;scroll-margin-top:50px}
+.scyar-grid2 > .scyar-card{margin-bottom:18px}
+@media (max-width:900px){.scyar-grid2{grid-template-columns:1fr}}
+.scyar-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.scyar-kpi-card{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--scyar-line);border-radius:12px;background:#fafbff;text-decoration:none;color:#1d2327}
+a.scyar-kpi-card[href]:hover{border-color:var(--scyar-a)}
+.scyar-kpi-card .dashicons{color:var(--scyar-a)}
+.scyar-kpi-card b{font-size:20px}
+.scyar-kpi-card span:last-child{color:var(--scyar-muted);font-size:12px}
+.scyar-wrap h3{font-size:13px;margin:6px 0 4px;color:#374151}
+.scyar-chart{width:100%;height:auto;display:block}
+
+.scyar-bars{margin:0;list-style:none;padding:0}
+.scyar-bars li{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:4px 10px;align-items:center;margin-bottom:8px}
+.scyar-bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scyar-bar{height:10px;background:#f1f5f9;border-radius:10px;overflow:hidden}
+.scyar-bar i{display:block;height:100%;border-radius:10px;background:var(--scyar-a)}
+.scyar-bars small{grid-column:2/4;color:var(--scyar-muted);font-size:11px;margin-top:-4px}
+.scyar-donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.scyar-donut{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;flex:none}
+.scyar-donut span{width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;font-weight:700}
+.scyar-legend{margin:0;list-style:none;padding:0}
+.scyar-legend li{margin-bottom:6px}
+.scyar-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+.scyar-legend small{color:var(--scyar-muted)}

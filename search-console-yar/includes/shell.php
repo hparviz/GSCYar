@@ -15,7 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]
  */
 function scyar_tabs() {
-	$tabs = array( 'scyar' => __( 'Open tasks', 'search-console-yar' ) );
+	$tabs = array(
+		'scyar'       => __( 'Dashboard', 'search-console-yar' ),
+		'scyar-tasks' => __( 'Open tasks', 'search-console-yar' ),
+	);
 	if ( current_user_can( 'manage_options' ) ) {
 		$tabs['scyar-settings'] = __( 'Connection and settings', 'search-console-yar' );
 	}

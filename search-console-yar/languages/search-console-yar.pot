@@ -12,13 +12,28 @@ msgstr ""
 msgid "%1$s, position %2$s, about +%3$s clicks/month if it moves up"
 msgstr ""
 
+msgid "%s clicks"
+msgstr ""
+
 msgid "%s tasks marked done here are waiting for the next sync to reach the sheet."
+msgstr ""
+
+msgid "+%s / month"
 msgstr ""
 
 msgid "+%s clicks/month"
 msgstr ""
 
 msgid "+%s clicks/month possible"
+msgstr ""
+
+msgid "11 to 20"
+msgstr ""
+
+msgid "21 to 50"
+msgstr ""
+
+msgid "4 to 10"
 msgstr ""
 
 msgid "A new version is available. Update it on the Plugins page."
@@ -57,10 +72,22 @@ msgstr ""
 msgid "Automatic updates"
 msgstr ""
 
+msgid "Average CTR"
+msgstr ""
+
+msgid "Average position"
+msgstr ""
+
+msgid "Average position (lower is better)"
+msgstr ""
+
 msgid "Avg. position"
 msgstr ""
 
 msgid "Before you publish: is this keyword already taken?"
+msgstr ""
+
+msgid "Beyond 50"
 msgstr ""
 
 msgid "CTR"
@@ -72,7 +99,13 @@ msgstr ""
 msgid "Cannibalization: other pages compete for these queries"
 msgstr ""
 
+msgid "Categories and tags"
+msgstr ""
+
 msgid "Category and tag pages, a dashboard widget and a weekly email to authors"
+msgstr ""
+
+msgid "Change in monthly clicks compared with the period before."
 msgstr ""
 
 msgid "Change per month"
@@ -93,10 +126,19 @@ msgstr ""
 msgid "Clicks"
 msgstr ""
 
+msgid "Clicks by content type"
+msgstr ""
+
+msgid "Clicks per day"
+msgstr ""
+
 msgid "Clicks, impressions, position and trend of every page, in the editor and the posts list"
 msgstr ""
 
 msgid "Competing pages"
+msgstr ""
+
+msgid "Connect the Search Console Yar sheet to see the charts of your site here."
 msgstr ""
 
 msgid "Connect the Search Console Yar sheet to see the open tasks of every page here."
@@ -142,6 +184,12 @@ msgid "Creator of Search Console Yar. Follow the channel and social networks for
 msgstr ""
 
 msgid "Current title:"
+msgstr ""
+
+msgid "Daily trend"
+msgstr ""
+
+msgid "Dashboard"
 msgstr ""
 
 msgid "Data for %s pages was imported."
@@ -195,6 +243,12 @@ msgstr ""
 msgid "Google shows this page for these searches, but the words are not in the title or content. Use the relevant ones in a heading, paragraph or FAQ."
 msgstr ""
 
+msgid "Growing"
+msgstr ""
+
+msgid "Growing and dropping pages"
+msgstr ""
+
 msgid "Hamid Parviz"
 msgstr ""
 
@@ -207,7 +261,16 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
+msgid "High"
+msgstr ""
+
+msgid "Home page"
+msgstr ""
+
 msgid "How it works"
+msgstr ""
+
+msgid "How many pages are in each range, and their clicks."
 msgstr ""
 
 msgid "How to connect the sheet"
@@ -220,6 +283,9 @@ msgid "If the sheet says the site cannot be reached, your host or firewall may b
 msgstr ""
 
 msgid "Impressions"
+msgstr ""
+
+msgid "Impressions per day"
 msgstr ""
 
 msgid "In the Search Console Yar sheet, open the menu and choose \"WordPress plugin\", then \"Connect to WordPress\"."
@@ -255,6 +321,9 @@ msgstr ""
 msgid "Keep this key private. Anyone with it can replace the data shown in this plugin."
 msgstr ""
 
+msgid "Last %1$s days of Search Console, %2$s pages with data."
+msgstr ""
+
 msgid "Last %s days. Changes are per month compared with the period before."
 msgstr ""
 
@@ -276,6 +345,9 @@ msgstr ""
 msgid "Link added. Save the post to keep it."
 msgstr ""
 
+msgid "Low"
+msgstr ""
+
 msgid "Low CTR: title and description ideas"
 msgstr ""
 
@@ -283,6 +355,9 @@ msgid "Low CTR: title ideas below"
 msgstr ""
 
 msgid "Marked done. It will be recorded in the sheet on the next sync."
+msgstr ""
+
+msgid "Medium"
 msgstr ""
 
 msgid "Most clicks"
@@ -304,6 +379,9 @@ msgid "No data received yet."
 msgstr ""
 
 msgid "No data yet. Connect the Search Console Yar sheet to this site first."
+msgstr ""
+
+msgid "No data."
 msgstr ""
 
 msgid "No file was uploaded."
@@ -345,10 +423,22 @@ msgstr ""
 msgid "Open tasks"
 msgstr ""
 
+msgid "Open tasks by priority"
+msgstr ""
+
+msgid "Open tasks by type"
+msgstr ""
+
 msgid "Open tasks for this page"
 msgstr ""
 
+msgid "Other pages"
+msgstr ""
+
 msgid "Page"
+msgstr ""
+
+msgid "Pages by position"
 msgstr ""
 
 msgid "Pages that should link here"
@@ -358,6 +448,9 @@ msgid "Pages with open tasks"
 msgstr ""
 
 msgid "Position"
+msgstr ""
+
+msgid "Possible extra clicks"
 msgstr ""
 
 msgid "Post"
@@ -381,6 +474,9 @@ msgstr ""
 msgid "Quick wins: close to page one"
 msgstr ""
 
+msgid "Rankings"
+msgstr ""
+
 msgid "Remove all Search Console Yar data from this site?"
 msgstr ""
 
@@ -397,6 +493,9 @@ msgid "Save"
 msgstr ""
 
 msgid "Search Console Yar"
+msgstr ""
+
+msgid "Search Console Yar dashboard"
 msgstr ""
 
 msgid "Search Console: all"
@@ -436,6 +535,12 @@ msgid "Sorted by estimated extra clicks per month. Marking a task done here reco
 msgstr ""
 
 msgid "Status"
+msgstr ""
+
+msgid "Steady"
+msgstr ""
+
+msgid "Summary"
 msgstr ""
 
 msgid "Telegram channel"
@@ -486,6 +591,15 @@ msgstr ""
 msgid "Title and meta description ideas for low-CTR pages"
 msgstr ""
 
+msgid "Top 10 pages by clicks"
+msgstr ""
+
+msgid "Top 3"
+msgstr ""
+
+msgid "Top pages"
+msgstr ""
+
 msgid "Undo"
 msgstr ""
 
@@ -517,6 +631,9 @@ msgid "Weekly email to authors"
 msgstr ""
 
 msgid "What the plugin shows"
+msgstr ""
+
+msgid "Whole site, from the sheet. Point at the chart to see each day."
 msgstr ""
 
 msgid "You are up to date"

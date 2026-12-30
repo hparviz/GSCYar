@@ -63,6 +63,6 @@ function scyar_render_dashboard() {
 		/* translators: %s: number of tasks */
 		echo '<p class="scyar-muted">' . esc_html( sprintf( __( '%s tasks marked done here are waiting for the next sync to reach the sheet.', 'search-console-yar' ), number_format_i18n( $pend ) ) ) . '</p>';
 	}
-	echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=scyar' ) ) . '">' . esc_html__( 'All open tasks', 'search-console-yar' ) . '</a></p>';
+	echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=scyar-tasks' ) ) . '">' . esc_html__( 'All open tasks', 'search-console-yar' ) . '</a></p>';
 	echo '</div>';
 }
