@@ -85,5 +85,20 @@
  "missing": "نیست",
  "pos.": "جایگاه",
  "words only": "فقط کلمات",
- "Another edition of this plugin is already active (%s). Both use the same settings, so only one can run. Deactivate that one first, then activate this one: your data and settings stay.": "نسخه‌ی دیگری از همین افزونه فعال است (%s). هر دو از یک تنظیمات استفاده می‌کنند و فقط یکی می‌تواند فعال باشد. اول آن را غیرفعال کنید و بعد این یکی را فعال کنید؛ داده‌ها و تنظیمات سر جایشان می‌مانند."
+ "Another edition of this plugin is already active (%s). Both use the same settings, so only one can run. Deactivate that one first, then activate this one: your data and settings stay.": "نسخه‌ی دیگری از همین افزونه فعال است (%s). هر دو از یک تنظیمات استفاده می‌کنند و فقط یکی می‌تواند فعال باشد. اول آن را غیرفعال کنید و بعد این یکی را فعال کنید؛ داده‌ها و تنظیمات سر جایشان می‌مانند.",
+ "A new version is available. Update it on the Plugins page.": "نسخه‌ی جدید آمده است. از صفحه‌ی افزونه‌ها بروزرسانی کنید.",
+ "Automatic updates": "بروزرسانی خودکار",
+ "Changelog": "تغییرات نسخه‌ها",
+ "Check now": "همین حالا بررسی کن",
+ "GitHub could not be reached. Please try again later.": "اتصال به گیت‌هاب برقرار نشد. کمی بعد دوباره امتحان کنید.",
+ "Installed version:": "نسخه‌ی نصب‌شده:",
+ "Last checked %s ago.": "آخرین بررسی: %s پیش.",
+ "Latest version on GitHub:": "آخرین نسخه در گیت‌هاب:",
+ "New versions come from the official GitHub repository and appear on the Plugins page like any other plugin.": "نسخه‌های جدید از مخزن رسمی گیت‌هاب می‌آیند و مثل هر افزونه‌ی دیگری در صفحه‌ی افزونه‌ها نمایش داده می‌شوند.",
+ "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes.": "بروزرسانی از گیت‌هاب دانلود نشد: اتصال سرور شما به گیت‌هاب کند است یا بسته شده. چند دقیقه‌ی دیگر دوباره امتحان کنید.",
+ "Update available": "بروزرسانی موجود است",
+ "Updates": "بروزرسانی",
+ "Updates come from WordPress.org and appear on the Plugins page.": "بروزرسانی‌ها از wordpress.org می‌آیند و در صفحه‌ی افزونه‌ها نمایش داده می‌شوند.",
+ "You are up to date": "به‌روز هستید",
+ "You have the latest version.": "آخرین نسخه را دارید."
 }

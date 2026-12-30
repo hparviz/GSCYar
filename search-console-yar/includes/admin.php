@@ -119,6 +119,9 @@ function scyar_page_settings() {
 			$notice = __( 'New key created. Enter it in the sheet again.', 'search-console-yar' );
 		} elseif ( 'import' === $action ) {
 			$notice = scyar_handle_import();
+		} elseif ( 'checkupdate' === $action && function_exists( 'scyar_updater_refresh' ) ) {
+			$rel    = scyar_updater_refresh();
+			$notice = ! $rel ? __( 'GitHub could not be reached. Please try again later.', 'search-console-yar' ) : ( version_compare( $rel['version'], SCYAR_VERSION, '>' ) ? __( 'A new version is available. Update it on the Plugins page.', 'search-console-yar' ) : __( 'You have the latest version.', 'search-console-yar' ) );
 		} elseif ( 'clear' === $action ) {
 			global $wpdb;
 			$table = esc_sql( scyar_table() );
@@ -151,6 +154,8 @@ function scyar_page_settings() {
 				</p>
 			<?php endif; ?>
 		</div>
+
+		<?php scyar_render_update_card(); ?>
 
 		<div class="scyar-card">
 			<h2><?php esc_html_e( 'Connect the sheet', 'search-console-yar' ); ?></h2>
@@ -199,6 +204,50 @@ function scyar_page_settings() {
 			</form>
 			<p class="description"><?php esc_html_e( 'Deleting the plugin also removes its table and settings.', 'search-console-yar' ); ?></p>
 		</div>
+	</div>
+	<?php
+}
+
+/**
+ * Updates card: version, and for the GitHub edition the latest release and a "Check now" button.
+ */
+function scyar_render_update_card() {
+	?>
+	<div class="scyar-card">
+		<h2><span class="dashicons dashicons-update" aria-hidden="true"></span> <?php echo esc_html( function_exists( 'scyar_updater_release' ) ? __( 'Automatic updates', 'search-console-yar' ) : __( 'Updates', 'search-console-yar' ) ); ?></h2>
+		<p><?php esc_html_e( 'Installed version:', 'search-console-yar' ); ?> <code dir="ltr"><?php echo esc_html( SCYAR_VERSION ); ?></code>
+		<?php
+		if ( ! function_exists( 'scyar_updater_release' ) ) {
+			echo '</p><p class="description">' . esc_html__( 'Updates come from WordPress.org and appear on the Plugins page.', 'search-console-yar' ) . '</p></div>';
+			return;
+		}
+		$rel     = get_transient( 'scyar_gh_release' );
+		$checked = (int) get_option( 'scyar_update_checked' );
+		if ( is_array( $rel ) && ! empty( $rel['version'] ) ) {
+			echo ' · ' . esc_html__( 'Latest version on GitHub:', 'search-console-yar' ) . ' <code dir="ltr">' . esc_html( $rel['version'] ) . '</code> ';
+			if ( version_compare( $rel['version'], SCYAR_VERSION, '>' ) ) {
+				echo '<a class="scyar-pill scyar-pill-new" href="' . esc_url( admin_url( 'plugins.php' ) ) . '">' . esc_html__( 'Update available', 'search-console-yar' ) . '</a>';
+			} else {
+				echo '<span class="scyar-pill scyar-pill-ok">' . esc_html__( 'You are up to date', 'search-console-yar' ) . '</span>';
+			}
+		}
+		?>
+		</p>
+		<?php if ( $checked ) : ?>
+			<p class="description">
+			<?php
+			/* translators: %s: time since the last check, e.g. "5 mins" */
+			echo esc_html( sprintf( __( 'Last checked %s ago.', 'search-console-yar' ), human_time_diff( $checked ) ) );
+			?>
+			</p>
+		<?php endif; ?>
+		<p class="description"><?php esc_html_e( 'New versions come from the official GitHub repository and appear on the Plugins page like any other plugin.', 'search-console-yar' ); ?></p>
+		<form method="post" class="scyar-inline">
+			<?php wp_nonce_field( 'scyar_settings' ); ?>
+			<input type="hidden" name="scyar_action" value="checkupdate">
+			<button type="submit" class="button button-primary"><?php esc_html_e( 'Check now', 'search-console-yar' ); ?></button>
+			<a class="button" href="<?php echo esc_url( 'https://github.com/' . SCYAR_GITHUB_REPO . '/releases' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Changelog', 'search-console-yar' ); ?></a>
+		</form>
 	</div>
 	<?php
 }

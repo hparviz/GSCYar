@@ -25,6 +25,77 @@ function scyar_updater_init() {
 	add_filter( 'pre_set_site_transient_update_plugins', 'scyar_updater_check' );
 	add_filter( 'plugins_api', 'scyar_updater_info', 10, 3 );
 	add_filter( 'upgrader_source_selection', 'scyar_updater_fix_folder', 10, 4 );
+	add_filter( 'upgrader_pre_download', 'scyar_updater_download', 10, 2 );
+	add_action( 'http_api_curl', 'scyar_updater_curl_options', 10, 3 );
+}
+
+/**
+ * Whether an address is one of this plugin's GitHub addresses (release check or package).
+ *
+ * @param mixed $url Address.
+ * @return bool
+ */
+function scyar_updater_is_own_url( $url ) {
+	$repo = strtolower( scyar_updater_repo() );
+	if ( '' === $repo || ! is_string( $url ) ) {
+		return false;
+	}
+	$url = strtolower( $url );
+	return 0 === strpos( $url, 'https://api.github.com/repos/' . $repo . '/' ) || 0 === strpos( $url, 'https://github.com/' . $repo . '/' );
+}
+
+/**
+ * Gives connections to this plugin's GitHub addresses more time. Servers with a slow route to
+ * GitHub otherwise stop with "cURL error 28: Connection timed out after 10001 milliseconds".
+ *
+ * @param resource|CurlHandle $handle cURL handle.
+ * @param array               $args   Request arguments.
+ * @param string              $url    Address.
+ */
+function scyar_updater_curl_options( $handle, $args, $url ) {
+	if ( scyar_updater_is_own_url( $url ) && defined( 'CURLOPT_CONNECTTIMEOUT' ) ) {
+		curl_setopt( $handle, CURLOPT_CONNECTTIMEOUT, 30 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt -- only way to change the connect timeout of a WordPress request.
+	}
+}
+
+/**
+ * Downloads this plugin's update package, trying a second time when the first try fails, and
+ * explains a failure in plain words.
+ *
+ * @param mixed  $reply   false to let WordPress download, or the result.
+ * @param string $package Package address.
+ * @return mixed File path, WP_Error, or $reply unchanged.
+ */
+function scyar_updater_download( $reply, $package ) {
+	if ( false !== $reply || ! scyar_updater_is_own_url( $package ) || ! function_exists( 'download_url' ) ) {
+		return $reply;
+	}
+	$file = download_url( $package, 300 );
+	if ( is_wp_error( $file ) ) {
+		$file = download_url( $package, 300 ); // Slow connections to GitHub often work on the second try.
+	}
+	if ( is_wp_error( $file ) ) {
+		return new WP_Error(
+			'scyar_download_failed',
+			__( 'The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes.', 'search-console-yar' ) . ' (' . $file->get_error_message() . ')'
+		);
+	}
+	return $file;
+}
+
+/**
+ * Asks GitHub now, skipping both caches, and refreshes WordPress's update list.
+ *
+ * @return array Latest release, empty on failure.
+ */
+function scyar_updater_refresh() {
+	delete_transient( 'scyar_gh_release' );
+	delete_site_transient( 'update_plugins' );
+	$rel = scyar_updater_release();
+	if ( function_exists( 'wp_update_plugins' ) ) {
+		wp_update_plugins();
+	}
+	return $rel;
 }
 
 /**
@@ -49,16 +120,18 @@ function scyar_updater_release() {
 	if ( is_array( $cached ) && ! $force ) {
 		return $cached;
 	}
-	$res  = wp_remote_get(
-		'https://api.github.com/repos/' . scyar_updater_repo() . '/releases/latest',
-		array(
-			'timeout' => 20,
-			'headers' => array(
-				'Accept'     => 'application/vnd.github+json',
-				'User-Agent' => 'SearchConsoleYar-Updater',
-			),
-		)
+	$url  = 'https://api.github.com/repos/' . scyar_updater_repo() . '/releases/latest';
+	$args = array(
+		'timeout' => 20,
+		'headers' => array(
+			'Accept'     => 'application/vnd.github+json',
+			'User-Agent' => 'SearchConsoleYar-Updater',
+		),
 	);
+	$res  = wp_remote_get( $url, $args );
+	if ( is_wp_error( $res ) || (int) wp_remote_retrieve_response_code( $res ) >= 500 ) {
+		$res = wp_remote_get( $url, $args ); // One more try for a slow or briefly failing connection.
+	}
 	$data = array();
 	if ( ! is_wp_error( $res ) && 200 === (int) wp_remote_retrieve_response_code( $res ) ) {
 		$json = json_decode( (string) wp_remote_retrieve_body( $res ), true );
@@ -76,10 +149,12 @@ function scyar_updater_release() {
 					'url'     => isset( $json['html_url'] ) ? esc_url_raw( (string) $json['html_url'] ) : '',
 					'body'    => isset( $json['body'] ) ? sanitize_textarea_field( (string) $json['body'] ) : '',
 					'date'    => isset( $json['published_at'] ) ? sanitize_text_field( (string) $json['published_at'] ) : '',
+					'checked' => time(),
 				);
 			}
 		}
 	}
+	update_option( 'scyar_update_checked', time(), false );
 	set_transient( 'scyar_gh_release', $data, $data ? 6 * HOUR_IN_SECONDS : HOUR_IN_SECONDS );
 	do_action( 'scyar_release_fetched', $data );
 	return $data;

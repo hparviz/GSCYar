@@ -19,6 +19,9 @@ msgstr "%s+ کلیک در ماه"
 msgid "+%s clicks/month possible"
 msgstr "تا %s+ کلیک در ماه"
 
+msgid "A new version is available. Update it on the Plugins page."
+msgstr "نسخه‌ی جدید آمده است. از صفحه‌ی افزونه‌ها بروزرسانی کنید."
+
 msgid "After that, every full run of the sheet sends fresh data here and picks up the tasks you marked done."
 msgstr "از آن به بعد هر اجرای کامل شیت داده‌ی تازه را اینجا می‌فرستد و کارهایی را که اینجا «انجام شد» زده‌اید در شیت ثبت می‌کند."
 
@@ -31,6 +34,9 @@ msgstr "این لینک در متن هست"
 msgid "Another edition of this plugin is already active (%s). Both use the same settings, so only one can run. Deactivate that one first, then activate this one: your data and settings stay."
 msgstr "نسخه‌ی دیگری از همین افزونه فعال است (%s). هر دو از یک تنظیمات استفاده می‌کنند و فقط یکی می‌تواند فعال باشد. اول آن را غیرفعال کنید و بعد این یکی را فعال کنید؛ داده‌ها و تنظیمات سر جایشان می‌مانند."
 
+msgid "Automatic updates"
+msgstr "بروزرسانی خودکار"
+
 msgid "Avg. position"
 msgstr "میانگین جایگاه"
 
@@ -42,6 +48,12 @@ msgstr "کنیبالیزیشن: صفحه‌های دیگر سایت برای ا�
 
 msgid "Change per month"
 msgstr "تغییر در ماه"
+
+msgid "Changelog"
+msgstr "تغییرات نسخه‌ها"
+
+msgid "Check now"
+msgstr "همین حالا بررسی کن"
 
 msgid "Clicks"
 msgstr "کلیک"
@@ -100,6 +112,9 @@ msgstr "آدرس این سایت و کلید پایین را وارد کنید."
 msgid "Figures cover the last %s days of Search Console."
 msgstr "عددها مربوط به %s روز اخیر سرچ کنسول است."
 
+msgid "GitHub could not be reached. Please try again later."
+msgstr "اتصال به گیت‌هاب برقرار نشد. کمی بعد دوباره امتحان کنید."
+
 msgid "Google shows this page for these searches, but the words are not in the title or content. Use the relevant ones in a heading, paragraph or FAQ."
 msgstr "گوگل این صفحه را برای این جستجوها نشان می‌دهد، ولی این کلمات در عنوان و متن نیامده‌اند. مرتبط‌ها را در یک تیتر، پاراگراف یا پرسش متداول بیاورید."
 
@@ -121,6 +136,9 @@ msgstr "در شیت از منو «🧩 افزونه وردپرس» و بعد «�
 msgid "In the text"
 msgstr "در متن"
 
+msgid "Installed version:"
+msgstr "نسخه‌ی نصب‌شده:"
+
 msgid "Internal links to add in this page"
 msgstr "لینک‌های داخلی که در این صفحه بگذارید"
 
@@ -129,6 +147,9 @@ msgstr "این کلید را به کسی ندهید. هر کس آن را داش�
 
 msgid "Last %s days. Changes are per month compared with the period before."
 msgstr "%s روز اخیر؛ تغییرها ماهانه و در مقایسه با دوره‌ی قبل است."
+
+msgid "Last checked %s ago."
+msgstr "آخرین بررسی: %s پیش."
 
 msgid "Last data came from a file you uploaded."
 msgstr "آخرین داده از فایلی آمده که آپلود کردید."
@@ -139,6 +160,9 @@ msgstr "آخرین داده را شیت فرستاده است."
 msgid "Last update %1$s ago, %2$s pages."
 msgstr "آخرین به‌روزرسانی %1$s پیش، %2$s صفحه."
 
+msgid "Latest version on GitHub:"
+msgstr "آخرین نسخه در گیت‌هاب:"
+
 msgid "Marked done. It will be recorded in the sheet on the next sync."
 msgstr "انجام شد. در ارسال بعدی شیت در «برنامه اقدام» ثبت می‌شود."
 
@@ -147,6 +171,9 @@ msgstr "پرکلیک‌ترین‌ها"
 
 msgid "New key created. Enter it in the sheet again."
 msgstr "کلید تازه ساخته شد. آن را دوباره در شیت وارد کنید."
+
+msgid "New versions come from the official GitHub repository and appear on the Plugins page like any other plugin."
+msgstr "نسخه‌های جدید از مخزن رسمی گیت‌هاب می‌آیند و مثل هر افزونه‌ی دیگری در صفحه‌ی افزونه‌ها نمایش داده می‌شوند."
 
 msgid "No data received yet."
 msgstr "هنوز داده‌ای نرسیده است."
@@ -238,6 +265,9 @@ msgstr "به ترتیب کلیک اضافه‌ی تخمینی در ماه. «ا�
 msgid "Status"
 msgstr "وضعیت"
 
+msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
+msgstr "بروزرسانی از گیت‌هاب دانلود نشد: اتصال سرور شما به گیت‌هاب کند است یا بسته شده. چند دقیقه‌ی دیگر دوباره امتحان کنید."
+
 msgid "This is not a Search Console Yar data file."
 msgstr "این فایل داده‌ی سرچ کنسول‌یار نیست."
 
@@ -247,11 +277,26 @@ msgstr "این صفحه هنوز داده‌ی سرچ کنسول ندارد. ص�
 msgid "Undo"
 msgstr "برگرداندن"
 
+msgid "Update available"
+msgstr "بروزرسانی موجود است"
+
+msgid "Updates"
+msgstr "بروزرسانی"
+
+msgid "Updates come from WordPress.org and appear on the Plugins page."
+msgstr "بروزرسانی‌ها از wordpress.org می‌آیند و در صفحه‌ی افزونه‌ها نمایش داده می‌شوند."
+
 msgid "Upload"
 msgstr "آپلود"
 
 msgid "Upload a data file instead"
 msgstr "آپلود فایل داده (بدون اتصال مستقیم)"
+
+msgid "You are up to date"
+msgstr "به‌روز هستید"
+
+msgid "You have the latest version."
+msgstr "آخرین نسخه را دارید."
 
 msgid "anchor:"
 msgstr "انکر:"

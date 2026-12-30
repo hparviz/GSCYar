@@ -18,6 +18,9 @@ msgstr ""
 msgid "+%s clicks/month possible"
 msgstr ""
 
+msgid "A new version is available. Update it on the Plugins page."
+msgstr ""
+
 msgid "After that, every full run of the sheet sends fresh data here and picks up the tasks you marked done."
 msgstr ""
 
@@ -30,6 +33,9 @@ msgstr ""
 msgid "Another edition of this plugin is already active (%s). Both use the same settings, so only one can run. Deactivate that one first, then activate this one: your data and settings stay."
 msgstr ""
 
+msgid "Automatic updates"
+msgstr ""
+
 msgid "Avg. position"
 msgstr ""
 
@@ -40,6 +46,12 @@ msgid "Cannibalization: other pages compete for these queries"
 msgstr ""
 
 msgid "Change per month"
+msgstr ""
+
+msgid "Changelog"
+msgstr ""
+
+msgid "Check now"
 msgstr ""
 
 msgid "Clicks"
@@ -99,6 +111,9 @@ msgstr ""
 msgid "Figures cover the last %s days of Search Console."
 msgstr ""
 
+msgid "GitHub could not be reached. Please try again later."
+msgstr ""
+
 msgid "Google shows this page for these searches, but the words are not in the title or content. Use the relevant ones in a heading, paragraph or FAQ."
 msgstr ""
 
@@ -120,6 +135,9 @@ msgstr ""
 msgid "In the text"
 msgstr ""
 
+msgid "Installed version:"
+msgstr ""
+
 msgid "Internal links to add in this page"
 msgstr ""
 
@@ -127,6 +145,9 @@ msgid "Keep this key private. Anyone with it can replace the data shown in this 
 msgstr ""
 
 msgid "Last %s days. Changes are per month compared with the period before."
+msgstr ""
+
+msgid "Last checked %s ago."
 msgstr ""
 
 msgid "Last data came from a file you uploaded."
@@ -138,6 +159,9 @@ msgstr ""
 msgid "Last update %1$s ago, %2$s pages."
 msgstr ""
 
+msgid "Latest version on GitHub:"
+msgstr ""
+
 msgid "Marked done. It will be recorded in the sheet on the next sync."
 msgstr ""
 
@@ -145,6 +169,9 @@ msgid "Most clicks"
 msgstr ""
 
 msgid "New key created. Enter it in the sheet again."
+msgstr ""
+
+msgid "New versions come from the official GitHub repository and appear on the Plugins page like any other plugin."
 msgstr ""
 
 msgid "No data received yet."
@@ -237,6 +264,9 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
+msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
+msgstr ""
+
 msgid "This is not a Search Console Yar data file."
 msgstr ""
 
@@ -246,10 +276,25 @@ msgstr ""
 msgid "Undo"
 msgstr ""
 
+msgid "Update available"
+msgstr ""
+
+msgid "Updates"
+msgstr ""
+
+msgid "Updates come from WordPress.org and appear on the Plugins page."
+msgstr ""
+
 msgid "Upload"
 msgstr ""
 
 msgid "Upload a data file instead"
+msgstr ""
+
+msgid "You are up to date"
+msgstr ""
+
+msgid "You have the latest version."
 msgstr ""
 
 msgid "anchor:"
