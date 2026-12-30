@@ -177,7 +177,7 @@ function scyar_bars( $items, $color = '' ) {
 function scyar_donut( $parts, $unit = '' ) {
 	$tot = array_sum( wp_list_pluck( $parts, 1 ) );
 	if ( ! $tot ) {
-		echo '<p class="scyar-muted">' . esc_html__( 'No data.', 'search-console-yar' ) . '</p>';
+		echo '<p class="scyar-muted">' . esc_html__( 'No data.', 'gscyar' ) . '</p>';
 		return;
 	}
 	$at   = 0;
@@ -206,22 +206,25 @@ function scyar_page_overview() {
 	$daily = isset( $meta['daily'] ) && is_array( $meta['daily'] ) ? $meta['daily'] : array();
 	$secs  = array();
 	if ( $s ) {
-		$secs = array( 'scyar-kpi' => __( 'Summary', 'search-console-yar' ) );
+		$secs = array( 'scyar-kpi' => __( 'Summary', 'gscyar' ) );
+		if ( count( $daily ) >= 14 ) {
+			$secs['scyar-compare'] = __( 'This week and this month', 'gscyar' );
+		}
 		if ( $daily ) {
-			$secs['scyar-trend'] = __( 'Daily trend', 'search-console-yar' );
+			$secs['scyar-trend'] = __( 'Daily trend', 'gscyar' );
 		}
 		$secs += array(
-			'scyar-dist' => __( 'Rankings', 'search-console-yar' ),
-			'scyar-work' => __( 'Open tasks', 'search-console-yar' ),
-			'scyar-top'  => __( 'Top pages', 'search-console-yar' ),
+			'scyar-dist' => __( 'Rankings', 'gscyar' ),
+			'scyar-work' => __( 'Open tasks', 'gscyar' ),
+			'scyar-top'  => __( 'Top pages', 'gscyar' ),
 		);
 	}
 	scyar_shell_open( 'scyar', $secs );
 	if ( ! $s ) {
 		echo '<div class="scyar-card">';
-		scyar_card_head( 'dashicons-info-outline', __( 'No data received yet.', 'search-console-yar' ), __( 'Connect the Search Console Yar sheet to see the charts of your site here.', 'search-console-yar' ) );
+		scyar_card_head( 'dashicons-info-outline', __( 'No data received yet.', 'gscyar' ), __( 'Connect the Search Console Yar sheet to see the charts of your site here.', 'gscyar' ) );
 		if ( current_user_can( 'manage_options' ) ) {
-			echo '<p><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=scyar-settings' ) ) . '">' . esc_html__( 'Connect the sheet', 'search-console-yar' ) . '</a></p>';
+			echo '<p><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=scyar-settings' ) ) . '">' . esc_html__( 'Connect the sheet', 'gscyar' ) . '</a></p>';
 		}
 		echo '</div>';
 		scyar_shell_close();
@@ -241,22 +244,22 @@ function scyar_page_overview() {
 	$pos  = $s['im'] ? $s['pw'] / $s['im'] : 0;
 	$days = ! empty( $meta['days'] ) ? (int) $meta['days'] : 0;
 	$kpis = array(
-		array( 'dashicons-admin-links', __( 'Clicks', 'search-console-yar' ), number_format_i18n( $s['cl'] ), '' ),
-		array( 'dashicons-visibility', __( 'Impressions', 'search-console-yar' ), number_format_i18n( $s['im'] ), '' ),
-		array( 'dashicons-performance', __( 'Average CTR', 'search-console-yar' ), number_format_i18n( $ctr, 1 ) . '%', '' ),
-		array( 'dashicons-sort', __( 'Average position', 'search-console-yar' ), number_format_i18n( $pos, 1 ), '' ),
-		array( 'dashicons-yes-alt', __( 'Open tasks', 'search-console-yar' ), number_format_i18n( $s['tasks'] ), admin_url( 'admin.php?page=scyar-tasks' ) ),
+		array( 'dashicons-admin-links', __( 'Clicks', 'gscyar' ), number_format_i18n( $s['cl'] ), '' ),
+		array( 'dashicons-visibility', __( 'Impressions', 'gscyar' ), number_format_i18n( $s['im'] ), '' ),
+		array( 'dashicons-performance', __( 'Average CTR', 'gscyar' ), number_format_i18n( $ctr, 1 ) . '%', '' ),
+		array( 'dashicons-sort', __( 'Average position', 'gscyar' ), number_format_i18n( $pos, 1 ), '' ),
+		array( 'dashicons-yes-alt', __( 'Open tasks', 'gscyar' ), number_format_i18n( $s['tasks'] ), admin_url( 'admin.php?page=scyar-tasks' ) ),
 		/* translators: %s: number of clicks */
-		array( 'dashicons-chart-line', __( 'Possible extra clicks', 'search-console-yar' ), sprintf( __( '+%s / month', 'search-console-yar' ), number_format_i18n( $s['gain'] ) ), admin_url( 'admin.php?page=scyar-tasks' ) ),
+		array( 'dashicons-chart-line', __( 'Possible extra clicks', 'gscyar' ), sprintf( __( '+%s / month', 'gscyar' ), number_format_i18n( $s['gain'] ) ), admin_url( 'admin.php?page=scyar-tasks' ) ),
 	);
 	?>
 	<div class="scyar-card" id="scyar-kpi">
 		<?php
 		scyar_card_head(
 			'dashicons-dashboard',
-			__( 'Summary', 'search-console-yar' ),
+			__( 'Summary', 'gscyar' ),
 			/* translators: 1: number of days, 2: number of pages */
-			$days ? sprintf( __( 'Last %1$s days of Search Console, %2$s pages with data.', 'search-console-yar' ), number_format_i18n( $days ), number_format_i18n( $s['pages'] ) ) : ''
+			$days ? sprintf( __( 'Last %1$s days of Search Console, %2$s pages with data.', 'gscyar' ), number_format_i18n( $days ), number_format_i18n( $s['pages'] ) ) : ''
 		);
 		?>
 		<div class="scyar-kpi-grid">
@@ -270,19 +273,21 @@ function scyar_page_overview() {
 		</div>
 	</div>
 
+	<?php scyar_render_compare( $daily ); ?>
+
 	<?php if ( $daily ) : ?>
 		<div class="scyar-card" id="scyar-trend">
-			<?php scyar_card_head( 'dashicons-chart-area', __( 'Daily trend', 'search-console-yar' ), __( 'Whole site, from the sheet. Point at the chart to see each day.', 'search-console-yar' ) ); ?>
+			<?php scyar_card_head( 'dashicons-chart-area', __( 'Daily trend', 'gscyar' ), __( 'Whole site, from the sheet. Point at the chart to see each day.', 'gscyar' ) ); ?>
 			<div class="scyar-chart-tabs">
-				<h3><?php esc_html_e( 'Clicks per day', 'search-console-yar' ); ?></h3>
+				<h3><?php esc_html_e( 'Clicks per day', 'gscyar' ); ?></h3>
 				<?php echo scyar_svg_line( $ser_cl, '#1a73e8' ); // phpcs:ignore WordPress.Security.EscapeOutput -- built and escaped in scyar_svg_line(). ?>
 				<div class="scyar-grid2">
 					<div>
-						<h3><?php esc_html_e( 'Impressions per day', 'search-console-yar' ); ?></h3>
+						<h3><?php esc_html_e( 'Impressions per day', 'gscyar' ); ?></h3>
 						<?php echo scyar_svg_line( $ser_im, '#7c3aed', false, 0, 380 ); // phpcs:ignore WordPress.Security.EscapeOutput -- built and escaped in scyar_svg_line(). ?>
 					</div>
 					<div>
-						<h3><?php esc_html_e( 'Average position (lower is better)', 'search-console-yar' ); ?></h3>
+						<h3><?php esc_html_e( 'Average position (lower is better)', 'gscyar' ); ?></h3>
 						<?php echo scyar_svg_line( $ser_pos, '#db2777', true, 1, 380 ); // phpcs:ignore WordPress.Security.EscapeOutput -- built and escaped in scyar_svg_line(). ?>
 					</div>
 				</div>
@@ -292,27 +297,27 @@ function scyar_page_overview() {
 
 	<div class="scyar-grid2" id="scyar-dist">
 		<div class="scyar-card">
-			<?php scyar_card_head( 'dashicons-sort', __( 'Pages by position', 'search-console-yar' ), __( 'How many pages are in each range, and their clicks.', 'search-console-yar' ) ); ?>
+			<?php scyar_card_head( 'dashicons-sort', __( 'Pages by position', 'gscyar' ), __( 'How many pages are in each range, and their clicks.', 'gscyar' ) ); ?>
 			<?php
-			$labels = array( __( 'Top 3', 'search-console-yar' ), __( '4 to 10', 'search-console-yar' ), __( '11 to 20', 'search-console-yar' ), __( '21 to 50', 'search-console-yar' ), __( 'Beyond 50', 'search-console-yar' ) );
+			$labels = array( __( 'Top 3', 'gscyar' ), __( '4 to 10', 'gscyar' ), __( '11 to 20', 'gscyar' ), __( '21 to 50', 'gscyar' ), __( 'Beyond 50', 'gscyar' ) );
 			$items  = array();
 			foreach ( $s['band'] as $i => $b ) {
 				/* translators: %s: number of clicks */
-				$items[] = array( esc_html( $labels[ $i ] ), $b[0], sprintf( __( '%s clicks', 'search-console-yar' ), number_format_i18n( $b[1] ) ) );
+				$items[] = array( esc_html( $labels[ $i ] ), $b[0], sprintf( __( '%s clicks', 'gscyar' ), number_format_i18n( $b[1] ) ) );
 			}
 			scyar_bars( $items );
 			?>
 		</div>
 		<div class="scyar-card">
-			<?php scyar_card_head( 'dashicons-randomize', __( 'Growing and dropping pages', 'search-console-yar' ), __( 'Change in monthly clicks compared with the period before.', 'search-console-yar' ) ); ?>
+			<?php scyar_card_head( 'dashicons-randomize', __( 'Growing and dropping pages', 'gscyar' ), __( 'Change in monthly clicks compared with the period before.', 'gscyar' ) ); ?>
 			<?php
 			scyar_donut(
 				array(
-					array( __( 'Growing', 'search-console-yar' ), $s['move'][0], '#22c55e' ),
-					array( __( 'Steady', 'search-console-yar' ), $s['move'][1], '#cbd5e1' ),
-					array( __( 'Dropping', 'search-console-yar' ), $s['move'][2], '#ef4444' ),
+					array( __( 'Growing', 'gscyar' ), $s['move'][0], '#22c55e' ),
+					array( __( 'Steady', 'gscyar' ), $s['move'][1], '#cbd5e1' ),
+					array( __( 'Dropping', 'gscyar' ), $s['move'][2], '#ef4444' ),
 				),
-				__( 'pages', 'search-console-yar' )
+				__( 'pages', 'gscyar' )
 			);
 			?>
 		</div>
@@ -320,7 +325,7 @@ function scyar_page_overview() {
 
 	<div class="scyar-grid2" id="scyar-work">
 		<div class="scyar-card">
-			<?php scyar_card_head( 'dashicons-yes-alt', __( 'Open tasks by type', 'search-console-yar' ), __( 'What kind of work the sheet suggests: each bar is the number of open tasks of that kind across the site.', 'search-console-yar' ) ); ?>
+			<?php scyar_card_head( 'dashicons-yes-alt', __( 'Open tasks by type', 'gscyar' ), __( 'What kind of work the sheet suggests: each bar is the number of open tasks of that kind across the site.', 'gscyar' ) ); ?>
 			<?php
 			$items = array();
 			foreach ( array_slice( $s['types'], 0, 8, true ) as $ty => $n ) {
@@ -329,30 +334,30 @@ function scyar_page_overview() {
 			if ( $items ) {
 				scyar_bars( $items, '#7c3aed' );
 			} else {
-				echo '<p>' . esc_html__( 'No open tasks.', 'search-console-yar' ) . '</p>';
+				echo '<p>' . esc_html__( 'No open tasks.', 'gscyar' ) . '</p>';
 			}
 			?>
-			<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=scyar-tasks' ) ); ?>"><?php esc_html_e( 'All open tasks', 'search-console-yar' ); ?></a></p>
+			<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=scyar-tasks' ) ); ?>"><?php esc_html_e( 'All open tasks', 'gscyar' ); ?></a></p>
 		</div>
 		<div class="scyar-card">
-			<?php scyar_card_head( 'dashicons-flag', __( 'Open tasks by priority', 'search-console-yar' ), __( 'The number in the middle is all open tasks. High means a big effect on clicks or an urgent problem: do these first. Medium comes next, and low can wait.', 'search-console-yar' ) ); ?>
+			<?php scyar_card_head( 'dashicons-flag', __( 'Open tasks by priority', 'gscyar' ), __( 'The number in the middle is all open tasks. High means a big effect on clicks or an urgent problem: do these first. Medium comes next, and low can wait.', 'gscyar' ) ); ?>
 			<?php
 			scyar_donut(
 				array(
-					array( __( 'High', 'search-console-yar' ), isset( $s['level']['high'] ) ? $s['level']['high'] : 0, '#ef4444' ),
-					array( __( 'Medium', 'search-console-yar' ), isset( $s['level']['mid'] ) ? $s['level']['mid'] : 0, '#f59e0b' ),
-					array( __( 'Low', 'search-console-yar' ), isset( $s['level']['low'] ) ? $s['level']['low'] : 0, '#eab308' ),
+					array( __( 'High', 'gscyar' ), isset( $s['level']['high'] ) ? $s['level']['high'] : 0, '#ef4444' ),
+					array( __( 'Medium', 'gscyar' ), isset( $s['level']['mid'] ) ? $s['level']['mid'] : 0, '#f59e0b' ),
+					array( __( 'Low', 'gscyar' ), isset( $s['level']['low'] ) ? $s['level']['low'] : 0, '#eab308' ),
 				),
-				__( 'open tasks', 'search-console-yar' )
+				__( 'open tasks', 'gscyar' )
 			);
 			?>
-			<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=scyar-tasks' ) ); ?>"><?php esc_html_e( 'See them, highest first', 'search-console-yar' ); ?></a></p>
+			<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=scyar-tasks' ) ); ?>"><?php esc_html_e( 'See them, highest first', 'gscyar' ); ?></a></p>
 		</div>
 	</div>
 
 	<div class="scyar-grid2" id="scyar-top">
 		<div class="scyar-card">
-			<?php scyar_card_head( 'dashicons-star-filled', __( 'Top 10 pages by clicks', 'search-console-yar' ), __( 'The pages that bring the most visitors from Google. Keep them up to date.', 'search-console-yar' ) ); ?>
+			<?php scyar_card_head( 'dashicons-star-filled', __( 'Top 10 pages by clicks', 'gscyar' ), __( 'The pages that bring the most visitors from Google. Keep them up to date.', 'gscyar' ) ); ?>
 			<?php
 			$items = array();
 			foreach ( $s['top'] as $t ) {
@@ -362,7 +367,7 @@ function scyar_page_overview() {
 					$title = $term && ! is_wp_error( $term ) ? $term->name : '';
 				}
 				if ( ! $title && '/' === $t[1] ) {
-					$title = __( 'Home page', 'search-console-yar' );
+					$title = __( 'Home page', 'gscyar' );
 				}
 				$label   = '<a href="' . esc_url( $t[2] ? $t[2] : home_url( $t[1] ) ) . '" target="_blank" rel="noopener">' . esc_html( $title ? $title : urldecode( $t[1] ) ) . '</a>';
 				$items[] = array( $label, $t[0], '' );
@@ -371,14 +376,14 @@ function scyar_page_overview() {
 			?>
 		</div>
 		<div class="scyar-card">
-			<?php scyar_card_head( 'dashicons-category', __( 'Clicks by content type', 'search-console-yar' ), __( 'Which kind of content gets the clicks: posts, pages, products, categories and the rest.', 'search-console-yar' ) ); ?>
+			<?php scyar_card_head( 'dashicons-category', __( 'Clicks by content type', 'gscyar' ), __( 'Which kind of content gets the clicks: posts, pages, products, categories and the rest.', 'gscyar' ) ); ?>
 			<?php
 			$items = array();
 			foreach ( array_slice( $s['kinds'], 0, 6, true ) as $kind => $n ) {
 				if ( 'term' === $kind ) {
-					$label = __( 'Categories and tags', 'search-console-yar' );
+					$label = __( 'Categories and tags', 'gscyar' );
 				} elseif ( 'other' === $kind ) {
-					$label = __( 'Other pages', 'search-console-yar' );
+					$label = __( 'Other pages', 'gscyar' );
 				} else {
 					$obj   = get_post_type_object( $kind );
 					$label = $obj ? $obj->labels->name : $kind;
@@ -391,4 +396,52 @@ function scyar_page_overview() {
 	</div>
 	<?php
 	scyar_shell_close();
+}
+
+/**
+ * Cards that compare the last 7 and 28 days with the 7 and 28 days before them.
+ *
+ * @param array $daily Daily rows [date, clicks, impressions, position].
+ */
+function scyar_render_compare( $daily ) {
+	$sets = array();
+	foreach ( array( 7, 28 ) as $n ) {
+		$cur  = scyar_daily_window( $daily, $n );
+		$prev = scyar_daily_window( $daily, $n, $n );
+		if ( $cur && $prev ) {
+			$sets[ $n ] = array( $cur, $prev );
+		}
+	}
+	if ( ! $sets ) {
+		return;
+	}
+	$last = end( $daily );
+	echo '<div class="scyar-card" id="scyar-compare">';
+	scyar_card_head(
+		'dashicons-controls-repeat',
+		__( 'This week and this month', 'gscyar' ),
+		/* translators: %s: date */
+		sprintf( __( 'The last 7 and 28 days of data against the 7 and 28 days just before them. Search Console data ends on %s, two or three days behind today.', 'gscyar' ), mysql2date( get_option( 'date_format' ), $last[0] ) )
+	);
+	echo '<div class="scyar-compare">';
+	foreach ( $sets as $n => $set ) {
+		foreach ( array(
+			0 => __( 'Clicks', 'gscyar' ),
+			1 => __( 'Impressions', 'gscyar' ),
+		) as $i => $label ) {
+			$c   = (int) $set[0][ $i ];
+			$b   = (int) $set[1][ $i ];
+			$pct = $b ? 100 * ( $c - $b ) / $b : 0;
+			$cls = abs( $pct ) < 1 ? 'is-flat' : ( $pct > 0 ? 'is-up' : 'is-down' );
+			echo '<div class="scyar-cmp ' . esc_attr( $cls ) . '">';
+			/* translators: 1: Clicks or Impressions, 2: number of days */
+			echo '<span class="scyar-cmp-t">' . esc_html( sprintf( __( '%1$s, last %2$s days', 'gscyar' ), $label, number_format_i18n( $n ) ) ) . '</span>';
+			echo '<b>' . esc_html( number_format_i18n( $c ) ) . '</b>';
+			echo '<span class="scyar-cmp-p">' . esc_html( ( $pct > 0 ? '▲ +' : ( $pct < 0 ? '▼ −' : '' ) ) . number_format_i18n( abs( $pct ), 1 ) . '%' ) . '</span>';
+			/* translators: %s: value of the period before */
+			echo '<span class="scyar-muted">' . esc_html( sprintf( __( 'before: %s', 'gscyar' ), number_format_i18n( $b ) ) ) . '</span>';
+			echo '</div>';
+		}
+	}
+	echo '</div></div>';
 }

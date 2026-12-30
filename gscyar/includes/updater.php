@@ -2,7 +2,7 @@
 /**
  * GitHub edition only: updates from the releases of the official repository (SCYAR_GITHUB_REPO).
  * Each release whose tag (e.g. v1.1.0) is newer than the installed version is offered as a normal
- * WordPress update; the package is the release's search-console-yar.zip (never the WordPress.org
+ * WordPress update; the package is the release's gscyar.zip (never the WordPress.org
  * edition). The WordPress.org edition is built without this file and updates from WordPress.org.
  * Can be turned off with the scyar_github_updates filter.
  *
@@ -77,7 +77,7 @@ function scyar_updater_download( $reply, $package ) {
 	if ( is_wp_error( $file ) ) {
 		return new WP_Error(
 			'scyar_download_failed',
-			__( 'The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes.', 'search-console-yar' ) . ' (' . $file->get_error_message() . ')'
+			__( 'The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes.', 'gscyar' ) . ' (' . $file->get_error_message() . ')'
 		);
 	}
 	return $file;
@@ -138,7 +138,7 @@ function scyar_updater_release() {
 		if ( is_array( $json ) && ! empty( $json['tag_name'] ) && ! empty( $json['assets'] ) && is_array( $json['assets'] ) ) {
 			$package = '';
 			foreach ( $json['assets'] as $asset ) {
-				if ( isset( $asset['name'], $asset['browser_download_url'] ) && 'search-console-yar.zip' === strtolower( (string) $asset['name'] ) ) {
+				if ( isset( $asset['name'], $asset['browser_download_url'] ) && 'gscyar.zip' === strtolower( (string) $asset['name'] ) ) {
 					$package = esc_url_raw( (string) $asset['browser_download_url'] );
 				}
 			}
@@ -177,7 +177,7 @@ function scyar_updater_check( $transient ) {
 	$base = plugin_basename( SCYAR_FILE );
 	$item = (object) array(
 		'id'          => $base,
-		'slug'        => 'search-console-yar',
+		'slug'        => 'gscyar',
 		'plugin'      => $base,
 		'new_version' => $rel['version'],
 		'url'         => $rel['url'],
@@ -200,7 +200,7 @@ function scyar_updater_check( $transient ) {
  * @return mixed
  */
 function scyar_updater_info( $result, $action, $args ) {
-	if ( 'plugin_information' !== $action || empty( $args->slug ) || 'search-console-yar' !== $args->slug ) {
+	if ( 'plugin_information' !== $action || empty( $args->slug ) || 'gscyar' !== $args->slug ) {
 		return $result;
 	}
 	$rel = scyar_updater_release();
@@ -209,9 +209,9 @@ function scyar_updater_info( $result, $action, $args ) {
 	}
 	return (object) array(
 		'name'          => 'Search Console Yar',
-		'slug'          => 'search-console-yar',
+		'slug'          => 'gscyar',
 		'version'       => $rel['version'],
-		'author'        => '<a href="https://hparviz.ir/">' . esc_html__( 'Hamid Parviz', 'search-console-yar' ) . '</a>',
+		'author'        => '<a href="https://hparviz.ir/">' . esc_html__( 'Hamid Parviz', 'gscyar' ) . '</a>',
 		'homepage'      => 'https://github.com/' . scyar_updater_repo(),
 		'last_updated'  => $rel['date'],
 		'download_link' => $rel['package'],
@@ -222,7 +222,7 @@ function scyar_updater_info( $result, $action, $args ) {
 }
 
 /**
- * Keeps the folder name search-console-yar/ when the package unzips to another name.
+ * Keeps the folder name of the installed plugin when the package unzips to another name.
  *
  * @param string      $source        Extracted folder.
  * @param string      $remote_source Parent folder.

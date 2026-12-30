@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds search-console-yar/languages/*.po/.mo/.pot (GitHub edition) from the strings in the PHP files.
+"""Builds gscyar/languages/*.po/.mo/.pot (GitHub edition) from the strings in the PHP files.
 
 Persian translations live in bin/fa_IR.json (msgid -> msgstr). Run with --check in CI to fail
 when a string in the code has no translation.
@@ -7,9 +7,9 @@ when a string in the code has no translation.
 import glob, json, os, re, struct, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PLUGIN = os.path.join(ROOT, 'search-console-yar')
-DOMAIN = 'search-console-yar'
-PLURALS = {('%s open task', '%s open tasks'): ['%s کار باز']}
+PLUGIN = os.path.join(ROOT, 'gscyar')
+DOMAIN = 'gscyar'
+PLURALS = {('%s open task', '%s open tasks'): ['%s کار باز'], ('%s task', '%s tasks'): ['%s کار']}
 
 def strings():
     out = set()
@@ -17,9 +17,11 @@ def strings():
     for f in glob.glob(os.path.join(PLUGIN, '**', '*.php'), recursive=True):
         for m in rx.finditer(open(f, encoding='utf-8').read()):
             out.add(m.group(1).replace("\\'", "'"))
-    hdr = re.search(r'\* Description:\s*(.+)', open(os.path.join(PLUGIN, DOMAIN + '.php'), encoding='utf-8').read())
-    if hdr:
-        out.add(hdr.group(1).strip())
+    main = open(os.path.join(PLUGIN, DOMAIN + '.php'), encoding='utf-8').read()
+    for h in ('Plugin Name', 'Description'):
+        hdr = re.search(r'\* ' + h + r':\s*(.+)', main)
+        if hdr:
+            out.add(hdr.group(1).strip())
     return out
 
 def main():

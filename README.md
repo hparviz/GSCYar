@@ -12,7 +12,7 @@
 [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL%20v2%2B-4c9a2a)](LICENSE)
 [![CI](https://github.com/hparviz/GSCYar/actions/workflows/ci.yml/badge.svg)](https://github.com/hparviz/GSCYar/actions/workflows/ci.yml)
 
-**[⬇️ دانلود آخرین نسخه (search-console-yar.zip)](https://github.com/hparviz/GSCYar/releases/latest/download/search-console-yar.zip)**
+**[⬇️ دانلود آخرین نسخه (gscyar.zip)](https://github.com/hparviz/GSCYar/releases/latest/download/gscyar.zip)**
 
 ## فهرست
 
@@ -50,11 +50,13 @@ Site Kit گوگل و افزونه‌های سئو هم رتبه و کلیک را
 
 ## ۱. نصب و فعال‌سازی
 
-1. فایل **search-console-yar.zip** را از [آخرین Release](https://github.com/hparviz/GSCYar/releases/latest) دانلود کنید (فایل را از حالت فشرده خارج نکنید).
+1. فایل **gscyar.zip** را از [آخرین Release](https://github.com/hparviz/GSCYar/releases/latest) دانلود کنید (فایل را از حالت فشرده خارج نکنید).
 2. در پیشخوان وردپرس به **افزونه‌ها ← افزودن ← بارگذاری افزونه** بروید.
 3. فایل را انتخاب کنید و «هم‌اکنون نصب کن» و بعد «فعال‌سازی افزونه» را بزنید.
 
 منوی «سرچ کنسول‌یار» به پیشخوان اضافه می‌شود. اگر زبان وردپرس فارسی باشد، متن‌های افزونه فارسی است.
+
+> **از نسخه‌ی 1.7.0 نامک افزونه `gscyar` است** (نام در فهرست افزونه‌ها: GSCYar). اگر نسخه‌ی قبلی (پوشه‌ی `search-console-yar`) نصب است، کاری لازم نیست: به‌روزرسانی خودکار مثل قبل انجام می‌شود و افزونه فعال می‌ماند.
 
 <a id="editions"></a>
 
@@ -62,7 +64,7 @@ Site Kit گوگل و افزونه‌های سئو هم رتبه و کلیک را
 
 افزونه دو نسخه دارد که امکانات و تنظیماتشان یکی است:
 
-| | نسخه‌ی گیت‌هاب (`search-console-yar.zip`) | نسخه‌ی مخزن وردپرس |
+| | نسخه‌ی گیت‌هاب (`gscyar.zip`) | نسخه‌ی مخزن وردپرس |
 |---|---|---|
 | ترجمه‌ی فارسی | داخل خود افزونه است | از translate.wordpress.org می‌آید |
 | بروزرسانی | خودکار از [Releaseهای همین مخزن](https://github.com/hparviz/GSCYar/releases)، مثل هر افزونه‌ی دیگر در صفحه‌ی افزونه‌ها | از wordpress.org |
@@ -139,7 +141,9 @@ Site Kit گوگل و افزونه‌های سئو هم رتبه و کلیک را
 - **کلیک جستجو:** کلیک، تغییر ماهانه، جایگاه و تغییرش، و برچسب «افت» برای صفحه‌های رو به افت.
 - **کارهای سئو:** تعداد کارهای باز با لینک مستقیم به پنل همان صفحه.
 
-کنار فیلترهای وردپرس یک فهرست «سرچ کنسول» هست: **افت‌کرده‌ها، کار باز دارد، پرکلیک‌ترین‌ها و بدون داده‌ی جستجو.**
+کنار فیلترهای وردپرس یک فهرست «سرچ کنسول» هست: **افت‌کرده‌ها، قدیمی و رو به افت، کار باز دارد، پرکلیک‌ترین‌ها و بدون داده‌ی جستجو.**
+
+**قدیمی و رو به افت (1.7):** صفحه‌ای که کلیک از دست می‌دهد و بیش از ۶ ماه به‌روز نشده، زیر ستون کلیک برچسب قرمز «قدیمی و رو به افت» می‌گیرد. فیلتر همین نام آن‌ها را از قدیمی‌ترین به‌روزرسانی فهرست می‌کند؛ این‌ها بهترین نامزدهای بازنویسی‌اند. توسعه‌دهنده‌ها می‌توانند ۱۸۰ روز را با فیلتر `scyar_stale_days` عوض کنند.
 
 <p align="center"><img src="docs/images/list.png" alt="ستون‌های کلیک جستجو و کارهای سئو" width="760"></p>
 
@@ -180,6 +184,12 @@ Site Kit گوگل و افزونه‌های سئو هم رتبه و کلیک را
 - **ابزارک پیشخوان:** کلیک کل، کارهای باز، صفحه‌های رو به افت، ۵ صفحه با بیشترین کلیک اضافه از کارهای باز و وضعیت آخرین ارسال.
 - **دسته، برچسب و دسته‌ی محصول:** صفحه‌های آرشیو هم مثل نوشته‌ها به داده وصل می‌شوند. همان پنل زیر فرم ویرایش دسته می‌آید و در فهرست دسته‌ها ستون «کلیک جستجو» اضافه می‌شود.
 - **ایمیل هفتگی به نویسنده‌ها (پیش‌فرض خاموش):** در **سرچ کنسول‌یار ← اتصال** روشن می‌شود. هر نویسنده فقط نوشته‌های خودش را که کار باز دارند یا افت کرده‌اند، با لینک ویرایش، دریافت می‌کند. دکمه‌ی «یک نمونه برای من بفرست» هم هست.
+- **نوار ابزار بالای سایت (1.7):** وقتی مدیر یا نویسنده (واردشده) صفحه‌ای از سایت را باز می‌کند، در نوار بالای وردپرس کلیک، رتبه و تعداد کارهای باز همان صفحه را می‌بیند. منوی آن نمایش، CTR، روند، کوئری اصلی و کارهای باز را نشان می‌دهد و با «باز کردن پنل صفحه» مستقیم به پنل ویرایش می‌رود. بازدیدکننده‌ها چیزی نمی‌بینند.
+- **مقایسه‌ی این هفته و این ماه (1.7):** در تب داشبورد چهار کارت کلیک و نمایش ۷ و ۲۸ روز آخر را با ۷ و ۲۸ روز قبلش مقایسه می‌کنند، با درصد تغییر سبز یا قرمز.
+- **فیلتر، جستجو و خروجی کارهای باز (1.7):** در تب «کارهای باز» می‌شود بر اساس نوع کار، اولویت و نویسنده فیلتر کرد و در صفحه، کوئری یا متن کار جستجو کرد. دکمه‌ی «دانلود CSV» همان فهرست فیلترشده را با نویسنده، اولویت، کوئری و کلیک اضافه برای اکسل یا گوگل‌شیت می‌دهد.
+- **اثر ویرایش (1.7):** پنل هر نوشته نمودار کلیک هفتگی ۱۶ هفته‌ی آخر را دارد. هفته‌ی آخرین ویرایش نارنجی و هفته‌های بعدش آبی‌اند، و زیرش میانگین کلیک هفتگی بعد از ویرایش با همان تعداد هفته‌ی قبل مقایسه می‌شود. این بخش به شیت ۱.۷۷.۳ به بعد نیاز دارد.
+- **«در تیترها نیست» (1.7):** در جدول کوئری‌های پنل، کوئری‌ای که کلماتش نه در عنوان است و نه در هیچ تیتر H2، این برچسب را می‌گیرد.
+- **ابزارک پیشخوان برای هر نویسنده (1.7):** نویسنده‌ها (کسانی که اجازه‌ی ویرایش نوشته‌ی دیگران را ندارند) در ابزارک فقط نوشته‌های خودشان را می‌بینند: کلیک، کارهای باز، صفحه‌های رو به افت و لینک مستقیم به پنل. مدیر و ویرایشگر نمای کل سایت را با نمودار کلیک روزانه و نوارهای اولویت و روند صفحه‌ها می‌بینند.
 - **داشبورد با نمودار (1.6):** با باز کردن منوی سرچ کنسول‌یار اول تب «داشبورد» دیده می‌شود: خلاصه‌ی کلیک، نمایش، CTR، جایگاه، کارهای باز و کلیک اضافه‌ی ممکن؛ نمودار روزانه‌ی کلیک، نمایش و جایگاه کل سایت (از شیت ۱.۷۷.۲ به بعد)؛ صفحه‌ها به تفکیک جایگاه؛ صفحه‌های رو به رشد و افت؛ کارهای باز به تفکیک نوع و اولویت؛ ۱۰ صفحه‌ی پرکلیک و کلیک به تفکیک نوع محتوا. نمودارها داخل خود افزونه کشیده می‌شوند و به هیچ سرویس بیرونی وصل نمی‌شوند.
 - **ظاهر تازه (1.5):** همه‌ی صفحه‌های افزونه یک بنر بالا با وضعیت اتصال و دکمه‌ی راهنما دارند. «کارهای باز»، «اتصال و تنظیمات» و «درباره» تب‌های یک صفحه‌اند و زیر تب‌ها لینک مستقیم به هر بخش هست. کارت سازنده، راهنما و به‌روزرسانی در ستون کناری همه‌ی تب‌ها دیده می‌شوند.
 - **صفحه‌ی «درباره» (1.4):** در **سرچ کنسول‌یار ← درباره** توضیح می‌دهد سرچ کنسول‌یار چیست، شیت و افزونه چطور با هم کار می‌کنند و افزونه چه نشان می‌دهد. لینک سایت، کانال تلگرام، اینستاگرام، لینکدین و گیت‌هاب سازنده هم آنجاست. در فهرست افزونه‌ها هم لینک‌های «اتصال»، «درباره»، تلگرام و اینستاگرام اضافه شده است.
@@ -239,18 +249,19 @@ POST ?rest_route=/scyar/v1/push      {batch, part, parts, site, pages[], ack[]};
 <div dir="ltr">
 
 ```text
-search-console-yar/    the plugin = GitHub edition
-  search-console-yar.php  header, constants, "other edition is active" guard
+gscyar/                the plugin = GitHub edition
+  gscyar.php           header, constants, "other edition is active" guard
+  search-console-yar.php  GitHub edition only: moves pre-1.7 installs to gscyar.php
   readme.txt           WordPress.org readme
   includes/            plugin.php (loader), data.php (table, import, sanitizing, matching), rest.php,
                        admin.php (pages, AJAX), editor.php (panel, sidebar data, keyword check),
                        columns.php (list columns, filters), terms.php (taxonomy panel and column),
-                       dashboard.php (widget), shell.php (banner, tabs, sidebar), overview.php (Dashboard tab, charts), about.php (About page, author links), edits.php (edits log for the sheet), digest.php (weekly email),
+                       dashboard.php (widget), tasks.php (task filters, CSV), adminbar.php (front-end toolbar), shell.php (banner, tabs, sidebar), overview.php (Dashboard tab, charts), about.php (About page, author links), edits.php (edits log for the sheet), digest.php (weekly email),
                        other-edition.php, i18n.php + updater.php (GitHub edition only)
   assets/              admin.css, admin.js (done, copy, insert link, SEO fields), sidebar.js (block editor)
   languages/           .pot, Persian .po/.mo (built by bin/i18n.py)
-bin/build.sh           builds dist/search-console-yar.zip (GitHub) and
-                       dist/search-console-yar-wordpress-org.zip (no updater, no .po/.mo) + the Persian .po
+bin/build.sh           builds dist/gscyar.zip (GitHub; copied as search-console-yar.zip for pre-1.7 updaters) and
+                       dist/gscyar-wordpress-org.zip (no updater, no .po/.mo) + the Persian .po
 bin/i18n.py            builds .po/.mo/.pot from bin/fa_IR.json; --check fails on untranslated strings
 tests/php/run.php      unit tests for path matching and the "in the text" check
 docs/images/           screenshots
@@ -272,7 +283,7 @@ composer install && vendor/bin/phpcs
 </div>
 
 - با هر push و PR، GitHub Actions بررسی سینتکس PHP (۷.۴ تا ۸.۴)، تست‌های واحد، کامل بودن ترجمه، استاندارد کدنویسی وردپرس و Plugin Check وردپرس‌دات‌اورگ (روی نسخه‌ی مخزن وردپرس) را اجرا می‌کند.
-- انتشار: کافی است نسخه را در هدر افزونه، `SCYAR_VERSION` و `Stable tag` بالا ببرید و در main push کنید؛ گردش‌کار Release تگ `v<نسخه>` را با `search-console-yar.zip` (نسخه‌ی گیت‌هاب) می‌سازد و یک پیش‌انتشار جدا به نام `wordpress-org-v<نسخه>` با `search-console-yar-wordpress-org.zip` و فایل `search-console-yar-fa_IR.po` (برای Import Translations در translate.wordpress.org). نسخه‌ی وردپرس عمداً در Release جداست تا بروزرسان نسخه‌ی گیت‌هاب هیچ‌وقت آن را برندارد. ساخت محلی: `bash bin/build.sh`
+- انتشار: کافی است نسخه را در هدر افزونه، `SCYAR_VERSION` و `Stable tag` بالا ببرید و در main push کنید؛ گردش‌کار Release تگ `v<نسخه>` را با `gscyar.zip` (نسخه‌ی گیت‌هاب؛ یک کپی با نام `search-console-yar.zip` برای نصب‌های قبل از 1.7) می‌سازد و یک پیش‌انتشار جدا به نام `wordpress-org-v<نسخه>` با `gscyar-wordpress-org.zip` و فایل `gscyar-fa_IR.po` (برای Import Translations در translate.wordpress.org). نسخه‌ی وردپرس عمداً در Release جداست تا بروزرسان نسخه‌ی گیت‌هاب هیچ‌وقت آن را برندارد. ساخت محلی: `bash bin/build.sh`
 - ترجمه: متن‌های کد انگلیسی‌اند (برای وردپرس‌دات‌اورگ). بعد از تغییر هر متن، ترجمه‌اش را در `bin/fa_IR.json` بنویسید و `python3 bin/i18n.py` را اجرا کنید.
 
 ---

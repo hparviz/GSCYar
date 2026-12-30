@@ -14,11 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'init', 'scyar_load_bundled_translation', 1 );
 
 /**
- * Loads languages/search-console-yar-{locale}.mo when the plugin has one for the user's language.
+ * Loads languages/gscyar-{locale}.mo when the plugin has one for the user's language.
  */
 function scyar_load_bundled_translation() {
-	$mo = SCYAR_DIR . 'languages/search-console-yar-' . determine_locale() . '.mo';
+	$mo = SCYAR_DIR . 'languages/gscyar-' . determine_locale() . '.mo';
 	if ( is_readable( $mo ) ) {
-		load_textdomain( 'search-console-yar', $mo );
+		load_textdomain( 'gscyar', $mo );
 	}
 }

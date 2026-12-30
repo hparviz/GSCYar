@@ -1,10 +1,10 @@
-=== Search Console Yar ===
+=== GSCYar ===
 Contributors: hparviz
 Tags: search console, seo, internal links, cannibalization, keywords
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,12 +12,13 @@ See Search Console data and the SEO tasks for each page right inside the WordPre
 
 == Description ==
 
-Search Console Yar is a Google Sheets tool that analyzes Search Console data: rankings, cannibalization, quick wins, internal link ideas and a prioritized action plan. This plugin brings its results into WordPress, next to the content they are about.
+GSCYar is the WordPress plugin of Search Console Yar, a Google Sheets tool that analyzes Search Console data: rankings, cannibalization, quick wins, internal link ideas and a prioritized action plan. This plugin brings its results into WordPress, next to the content they are about.
 
 **In the editor of every post, page and product**
 
 * Clicks, impressions, CTR and average position, with the monthly change.
 * The queries that bring visitors, and which of them are missing from the title and text.
+* Queries that are in neither the title nor an H2 heading are tagged "Not in the headings".
 * Cannibalization warnings: other pages on your site that compete for the same queries.
 * Internal links to add in this page, with ready HTML and the anchor text, and pages that should link here.
 * Open tasks from the sheet's action plan, with a "Done" button. Done tasks are recorded in the sheet (with the date) on its next run.
@@ -27,7 +28,15 @@ Search Console Yar is a Google Sheets tool that analyzes Search Console data: ra
 * Search clicks, position and open tasks columns, sortable.
 * Filters for dropping pages, pages with open tasks, pages with the most clicks and pages with no search data.
 
-**A site-wide "Open tasks" page** sorted by the estimated extra clicks, and a **dashboard widget** with dropping pages.
+**A site-wide "Open tasks" page** sorted by the estimated extra clicks, with filters by type, priority and author, a search box and CSV download. A **dashboard widget** with charts; authors see only their own posts there.
+
+**A Dashboard tab** with charts of the whole site and cards that compare the last 7 and 28 days with the period before.
+
+**On the site itself**, logged-in editors see the clicks, position and open tasks of the page they are viewing in the toolbar.
+
+**Effect of an edit**: the panel shows the weekly clicks of the page and compares the weeks after its last content edit with the weeks before.
+
+**Old and dropping**: the posts list flags pages that lose clicks and have not been updated for six months, with a filter to list them.
 
 **In the block editor sidebar** a short summary, and **before publishing** a check whether other pages already rank for the focus keyword.
 
@@ -47,7 +56,7 @@ The plugin does not connect to Google and makes no outgoing requests. The sheet 
 
 = Privacy =
 
-The plugin stores only the Search Console figures and task lists the sheet sends. It sends nothing to any third party and adds nothing to the front end of your site.
+The plugin stores only the Search Console figures and task lists the sheet sends. It sends nothing to any third party. On the front end it only adds a toolbar item for logged-in users who can edit the page; visitors see nothing.
 
 == Installation ==
 
@@ -75,6 +84,18 @@ All public post types, including WooCommerce products. Developers can change the
 Its table and settings are removed.
 
 == Changelog ==
+
+= 1.7.0 =
+* Plugin slug and text domain are now gscyar (plugin name GSCYar). Existing installs keep working and keep updating.
+* Toolbar item on the site: clicks, position and open tasks of the page you are viewing, with a link to its panel.
+* Dashboard: cards that compare the last 7 and 28 days of clicks and impressions with the period before.
+* Open tasks: filter by type, priority and author, search, and CSV download.
+* Posts list: "Old and dropping" flag and filter for pages that lose clicks and were not updated for six months.
+* Panel: weekly clicks of the page and the effect of the last content edit (needs sheet 1.77.3 or later).
+* Panel: "Not in the headings" tag for queries missing from the title and H2 headings.
+* Dashboard widget: authors see only their own posts; a clicks chart and bars for priorities and page trends.
+* The "Show the full panel" button in the block editor sidebar now opens and scrolls to the panel even when it is hidden or collapsed.
+* Each chart of the Dashboard tab has a short explanation.
 
 = 1.6.0 =
 * New Dashboard tab, opened first: key figures and charts of the whole site (daily clicks, impressions and position, pages by position, growing and dropping pages, open tasks by type and priority, top pages, clicks by content type). The daily charts need sheet version 1.77.2 or later.

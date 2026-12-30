@@ -436,6 +436,7 @@ function scyar_finish_batch( $batch, $site, $via ) {
 			'tool'    => isset( $site['tool'] ) ? sanitize_text_field( $site['tool'] ) : '',
 			'linkurl' => isset( $site['sheet'] ) ? esc_url_raw( $site['sheet'] ) : '',
 			'daily'   => scyar_clean_daily( isset( $site['dl'] ) ? $site['dl'] : array() ),
+			'wl'      => isset( $site['wl'] ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $site['wl'] ) ? (string) $site['wl'] : '',
 		),
 		false
 	);
@@ -677,4 +678,89 @@ function scyar_clean_daily( $raw ) {
 		$out[] = array( (string) $d[0], max( 0, (int) $d[1] ), max( 0, (int) $d[2] ), max( 0, round( (float) $d[3], 1 ) ) );
 	}
 	return $out;
+}
+
+/**
+ * Weekly clicks of a page as sent by the sheet (16 weeks, oldest first).
+ *
+ * @param array $p Page data.
+ * @return int[]
+ */
+function scyar_page_weeks( $p ) {
+	if ( empty( $p['w'] ) || ! is_array( $p['w'] ) ) {
+		return array();
+	}
+	return array_map( 'absint', array_slice( array_values( $p['w'] ), -16 ) );
+}
+
+/**
+ * Sum of clicks and impressions of the site over a window of the daily series.
+ *
+ * @param array $daily  Daily rows [date, clicks, impressions, position].
+ * @param int   $days   Window length.
+ * @param int   $offset Days to skip from the end.
+ * @return array|null array( clicks, impressions ) or null when there are not enough days.
+ */
+function scyar_daily_window( $daily, $days, $offset = 0 ) {
+	$n = count( $daily );
+	if ( $n < $days + $offset ) {
+		return null;
+	}
+	$slice = array_slice( $daily, $n - $offset - $days, $days );
+	return array( array_sum( wp_list_pluck( $slice, 1 ) ), array_sum( wp_list_pluck( $slice, 2 ) ) );
+}
+
+/**
+ * Clicks of a page in the weeks after its last content edit against the same number of weeks before.
+ *
+ * @param int[]  $weeks Weekly clicks, oldest first; the last week ends on $last.
+ * @param string $last  Last day of the data (Y-m-d).
+ * @param string $edit  Day of the edit (Y-m-d).
+ * @return array|null State: wait (edit after the data), or before/after averages, weeks and edit week index.
+ */
+function scyar_edit_effect( $weeks, $last, $edit ) {
+	$n = count( $weeks );
+	if ( $n < 2 || ! $last || ! $edit ) {
+		return null;
+	}
+	$last_ts = strtotime( $last . ' 00:00:00 UTC' );
+	$edit_ts = strtotime( $edit . ' 00:00:00 UTC' );
+	if ( ! $last_ts || ! $edit_ts ) {
+		return null;
+	}
+	if ( $edit_ts >= $last_ts - 6 * DAY_IN_SECONDS ) {
+		return array(
+			'wait' => true,
+			'days' => (int) max( 0, round( ( $edit_ts + 7 * DAY_IN_SECONDS - $last_ts ) / DAY_IN_SECONDS ) ),
+		);
+	}
+	$idx = -1;
+	for ( $i = 0; $i < $n; $i++ ) {
+		$end   = $last_ts - 7 * ( $n - 1 - $i ) * DAY_IN_SECONDS;
+		$start = $end - 6 * DAY_IN_SECONDS;
+		if ( $edit_ts >= $start && $edit_ts <= $end ) {
+			$idx = $i;
+			break;
+		}
+	}
+	if ( $idx < 1 ) {
+		return null;
+	}
+	$after  = array_slice( $weeks, $idx + 1 );
+	$k      = min( count( $after ), 8 );
+	$after  = array_slice( $after, 0, $k );
+	$before = array_slice( $weeks, max( 0, $idx - $k ), min( $k, $idx ) );
+	if ( ! $after || ! $before ) {
+		return null;
+	}
+	$a = array_sum( $after ) / count( $after );
+	$b = array_sum( $before ) / count( $before );
+	return array(
+		'wait'   => false,
+		'weeks'  => count( $after ),
+		'before' => $b,
+		'after'  => $a,
+		'pct'    => $b > 0 ? 100 * ( $a - $b ) / $b : ( $a > 0 ? 100 : 0 ),
+		'index'  => $idx,
+	);
 }

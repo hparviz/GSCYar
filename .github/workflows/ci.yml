@@ -24,7 +24,7 @@ jobs:
       - name: Lint
         run: |
           set -o pipefail
-          find search-console-yar tests -name '*.php' -print0 | xargs -0 -n1 php -l
+          find gscyar tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php tests/php/run.php
 
   i18n:
@@ -57,4 +57,4 @@ jobs:
       # The WordPress.org edition is the one submitted there (the GitHub edition has the self-updater).
       - uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: dist/wporg/search-console-yar
+          build-dir: dist/wporg/gscyar

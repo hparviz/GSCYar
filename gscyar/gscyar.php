@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Search Console Yar
+ * Plugin Name:       GSCYar
  * Plugin URI:        https://github.com/hparviz/GSCYar
  * Description:       Shows Search Console data and SEO tasks from the Search Console Yar sheet next to each post, page and product: clicks, rankings, queries missing from the content, cannibalization, internal link ideas and open tasks with a "done" button that syncs back to the sheet.
- * Version:           1.6.0
+ * Version:           1.7.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Hamid Parviz
@@ -11,7 +11,7 @@
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Update URI:        https://github.com/hparviz/GSCYar
- * Text Domain:       search-console-yar
+ * Text Domain:       gscyar
  * Domain Path:       /languages
  *
  * @package SearchConsoleYar
@@ -29,7 +29,7 @@ if ( defined( 'SCYAR_VERSION' ) ) {
 	return;
 }
 
-define( 'SCYAR_VERSION', '1.6.0' );
+define( 'SCYAR_VERSION', '1.7.0' );
 define( 'SCYAR_DB_VERSION', '2' );
 define( 'SCYAR_FILE', __FILE__ );
 define( 'SCYAR_DIR', plugin_dir_path( __FILE__ ) );

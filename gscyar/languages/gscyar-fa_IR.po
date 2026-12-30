@@ -7,8 +7,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "%1$s clicks · position %2$s"
+msgstr "%1$s کلیک · رتبه %2$s"
+
 msgid "%1$s for \"%2$s\": %3$s impressions, %4$s clicks, position %5$s"
 msgstr "%1$s برای «%2$s»: %3$s نمایش، %4$s کلیک، جایگاه %5$s"
+
+msgid "%1$s open tasks on %2$s pages."
+msgstr "%1$s کار باز در %2$s صفحه."
+
+msgid "%1$s weeks ago: %2$s clicks"
+msgstr "%1$s هفته پیش: %2$s کلیک"
+
+msgid "%1$s, last %2$s days"
+msgstr "%1$s، %2$s روز اخیر"
 
 msgid "%1$s, position %2$s, about +%3$s clicks/month if it moves up"
 msgstr "%1$s، جایگاه %2$s، با بالا رفتن حدود %3$s+ کلیک در ماه"
@@ -18,6 +30,9 @@ msgstr "%s کلیک"
 
 msgid "%s tasks marked done here are waiting for the next sync to reach the sheet."
 msgstr "%s کار که اینجا «انجام شد» خورده، در ارسال بعدی شیت در آن ثبت می‌شود."
+
+msgid "%s%% in the last 28 days"
+msgstr "%s%% در ۲۸ روز اخیر"
 
 msgid "+%s / month"
 msgstr "+%s در ماه"
@@ -49,17 +64,32 @@ msgstr "درباره"
 msgid "About Search Console Yar"
 msgstr "درباره‌ی سرچ کنسول‌یار"
 
+msgid "Address"
+msgstr "نشانی"
+
 msgid "After each run the sheet sends the data of every page to this plugin. The site never calls Google itself."
 msgstr "بعد از هر اجرا، شیت داده‌ی هر صفحه را به این افزونه می‌فرستد. سایت خودش هیچ‌وقت به گوگل وصل نمی‌شود."
 
 msgid "After that, every full run of the sheet sends fresh data here and picks up the tasks you marked done."
 msgstr "از آن به بعد هر اجرای کامل شیت داده‌ی تازه را اینجا می‌فرستد و کارهایی را که اینجا «انجام شد» زده‌اید در شیت ثبت می‌کند."
 
+msgid "All authors"
+msgstr "همه‌ی نویسنده‌ها"
+
 msgid "All data was removed from this site."
 msgstr "همه‌ی داده از این سایت پاک شد."
 
+msgid "All my open tasks"
+msgstr "همه‌ی کارهای باز من"
+
 msgid "All open tasks"
 msgstr "همه‌ی کارهای باز"
+
+msgid "All priorities"
+msgstr "همه‌ی اولویت‌ها"
+
+msgid "All types"
+msgstr "همه‌ی نوع‌ها"
 
 msgid "Already linked in the text"
 msgstr "این لینک در متن هست"
@@ -69,6 +99,9 @@ msgstr "نسخه‌ی دیگری از همین افزونه فعال است (%s)
 
 msgid "Ask on Telegram"
 msgstr "پرسش در تلگرام"
+
+msgid "Author"
+msgstr "نویسنده"
 
 msgid "Automatic updates"
 msgstr "بروزرسانی خودکار"
@@ -93,6 +126,9 @@ msgstr "بعد از ۵۰"
 
 msgid "CTR"
 msgstr "CTR"
+
+msgid "CTR %s%%"
+msgstr "CTR %s%%"
 
 msgid "Cannibalization check before publishing a new post"
 msgstr "بررسی کنیبالیزیشن پیش از انتشار نوشته‌ی جدید"
@@ -124,14 +160,23 @@ msgstr "همین حالا بررسی کن"
 msgid "Check the focus keyword in the full panel before you publish."
 msgstr "قبل از انتشار، کلمه‌ی کلیدی را در پنل کامل بررسی کنید."
 
+msgid "Clear"
+msgstr "پاک کردن"
+
 msgid "Clicks"
 msgstr "کلیک"
+
+msgid "Clicks %1$s · Impressions %2$s"
+msgstr "کلیک %1$s · نمایش %2$s"
 
 msgid "Clicks by content type"
 msgstr "کلیک به تفکیک نوع محتوا"
 
 msgid "Clicks per day"
 msgstr "کلیک روزانه"
+
+msgid "Clicks per week and the effect of the last edit"
+msgstr "کلیک هفتگی و اثر آخرین ویرایش"
 
 msgid "Clicks, impressions, position and trend of every page, in the editor and the posts list"
 msgstr "کلیک، نمایش، جایگاه و روند هر صفحه، در ویرایشگر و فهرست نوشته‌ها"
@@ -193,6 +238,9 @@ msgstr "روند روزانه"
 msgid "Dashboard"
 msgstr "داشبورد"
 
+msgid "Dashboard and charts"
+msgstr "داشبورد و نمودارها"
+
 msgid "Data for %s pages was imported."
 msgstr "داده‌ی %s صفحه وارد شد."
 
@@ -204,6 +252,9 @@ msgstr "توضیحات:"
 
 msgid "Done"
 msgstr "انجام شد"
+
+msgid "Download CSV"
+msgstr "دانلود CSV"
 
 msgid "Dropping"
 msgstr "افت‌کرده‌ها"
@@ -217,6 +268,9 @@ msgstr "هر نوشته عددها و کارهای خودش را نشان می�
 msgid "Enter this site address and the key below."
 msgstr "آدرس این سایت و کلید پایین را وارد کنید."
 
+msgid "Extra clicks per month"
+msgstr "کلیک اضافه در ماه"
+
 msgid "Figures cover the last %s days of Search Console."
 msgstr "عددها مربوط به %s روز اخیر سرچ کنسول است."
 
@@ -226,6 +280,9 @@ msgstr "آپلود فایل"
 msgid "Filled in. Save the post to keep it."
 msgstr "وارد شد. برای ماندن، نوشته را ذخیره کنید."
 
+msgid "Filter"
+msgstr "فیلتر"
+
 msgid "Focus keyword"
 msgstr "کلمه‌ی کلیدی"
 
@@ -234,6 +291,9 @@ msgstr "سؤالات رایج"
 
 msgid "Full guide"
 msgstr "راهنمای کامل"
+
+msgid "GSCYar"
+msgstr "سرچ کنسول‌یار"
 
 msgid "Get started"
 msgstr "شروع کار"
@@ -337,6 +397,15 @@ msgstr "آخرین داده از فایلی آمده که آپلود کردید.
 msgid "Last data was sent by the sheet."
 msgstr "آخرین داده را شیت فرستاده است."
 
+msgid "Last edit: %1$s. In the %2$s weeks after it the page got %4$s clicks a week, against %3$s a week in the same number of weeks before."
+msgstr "آخرین ویرایش: %1$s. در %2$s هفته‌ی بعد از آن، صفحه هفته‌ای %4$s کلیک گرفته، در برابر هفته‌ای %3$s کلیک در همین تعداد هفته‌ی قبلش."
+
+msgid "Last edit: %1$s. Search Console data goes up to %2$s, so a full week after the edit is not in yet. Check back after the next syncs."
+msgstr "آخرین ویرایش: %1$s. داده‌ی سرچ کنسول تا %2$s است و هنوز یک هفته‌ی کامل بعد از ویرایش نرسیده. بعد از چند ارسال بعدی دوباره سر بزنید."
+
+msgid "Last edit: %s. It is older than the weekly data, so its effect cannot be measured here."
+msgstr "آخرین ویرایش: %s. از بازه‌ی داده‌ی هفتگی قدیمی‌تر است و اثرش اینجا قابل سنجش نیست."
+
 msgid "Last update %1$s ago, %2$s pages."
 msgstr "آخرین به‌روزرسانی %1$s پیش، %2$s صفحه."
 
@@ -345,6 +414,9 @@ msgstr "آخرین نسخه در گیت‌هاب:"
 
 msgid "Link added. Save the post to keep it."
 msgstr "لینک اضافه شد. برای ماندن، نوشته را ذخیره کنید."
+
+msgid "Losing clicks and not updated for %s. A content refresh is the usual fix."
+msgstr "کلیک از دست می‌دهد و %s است به‌روز نشده. معمولاً به‌روزرسانی محتوا چاره‌اش است."
 
 msgid "Low"
 msgstr "پایین"
@@ -367,6 +439,9 @@ msgstr "پرکلیک‌ترین‌ها"
 msgid "Most extra clicks from open tasks"
 msgstr "بیشترین کلیک اضافه از کارهای باز"
 
+msgid "Neither the title nor any H2 heading has the words of this query. Putting it in a heading helps Google match the page to it."
+msgstr "نه عنوان و نه هیچ تیتر H2 کلمه‌های این کوئری را ندارد. آوردنش در یک تیتر به گوگل کمک می‌کند صفحه را با آن جور کند."
+
 msgid "New key created. Enter it in the sheet again."
 msgstr "کلید تازه ساخته شد. آن را دوباره در شیت وارد کنید."
 
@@ -385,8 +460,14 @@ msgstr "هنوز داده‌ای نیست. اول شیت سرچ کنسول‌ی�
 msgid "No data."
 msgstr "داده‌ای نیست."
 
+msgid "No edit of this page since it was published. After you update it, this box shows the clicks before and after the edit."
+msgstr "این صفحه از زمان انتشار ویرایش نشده. بعد از به‌روزرسانی، این بخش کلیک قبل و بعد از ویرایش را نشان می‌دهد."
+
 msgid "No file was uploaded."
 msgstr "فایلی آپلود نشد."
+
+msgid "No open task matches these filters."
+msgstr "هیچ کار بازی با این فیلترها پیدا نشد."
 
 msgid "No open tasks for this page."
 msgstr "این صفحه کار بازی ندارد."
@@ -406,11 +487,20 @@ msgstr "بدون داده‌ی جستجو"
 msgid "No supported SEO plugin field was found, so the text was copied. Paste it in your SEO plugin."
 msgstr "فیلد افزونه‌ی سئو پیدا نشد، پس متن کپی شد. آن را در افزونه‌ی سئوی خود بچسبانید."
 
+msgid "None of your posts has Search Console data yet."
+msgstr "هنوز هیچ‌کدام از نوشته‌های شما داده‌ی سرچ کنسول ندارد."
+
 msgid "None of your posts has open SEO tasks or a drop in Google this week."
 msgstr "این هفته هیچ‌کدام از نوشته‌های شما کار سئوی باز یا افت در گوگل ندارد."
 
 msgid "Not connected"
 msgstr "وصل نیست"
+
+msgid "Not in the headings"
+msgstr "در تیترها نیست"
+
+msgid "Old and dropping"
+msgstr "قدیمی و رو به افت"
 
 msgid "Once a week, each author gets a short email with only their own posts that have open SEO tasks or are losing clicks, with links to edit them. Authors with nothing to do get no email."
 msgstr "هر هفته هر نویسنده یک ایمیل کوتاه می‌گیرد، فقط با نوشته‌های خودش که کار سئوی باز دارند یا کلیک از دست می‌دهند، با لینک ویرایش. نویسنده‌ای که کاری ندارد ایمیل نمی‌گیرد."
@@ -432,6 +522,12 @@ msgstr "کارهای باز به تفکیک نوع"
 
 msgid "Open tasks for this page"
 msgstr "کارهای باز این صفحه"
+
+msgid "Open the page panel"
+msgstr "باز کردن پنل صفحه"
+
+msgid "Open the panel"
+msgstr "باز کردن پنل"
 
 msgid "Other pages"
 msgstr "صفحه‌های دیگر"
@@ -456,6 +552,9 @@ msgstr "کلیک اضافه‌ی ممکن"
 
 msgid "Post"
 msgstr "نوشته"
+
+msgid "Priority"
+msgstr "اولویت"
 
 msgid "Queries not in the text"
 msgstr "کوئری‌هایی که در متن نیستند"
@@ -499,11 +598,17 @@ msgstr "سرچ کنسول‌یار"
 msgid "Search Console Yar dashboard"
 msgstr "داشبورد سرچ کنسول‌یار"
 
+msgid "Search Console has no data for this page yet."
+msgstr "سرچ کنسول هنوز برای این صفحه داده‌ای ندارد."
+
 msgid "Search Console: all"
 msgstr "سرچ کنسول: همه"
 
 msgid "Search clicks"
 msgstr "کلیک جستجو"
+
+msgid "Search page, query or task"
+msgstr "جستجوی صفحه، کوئری یا کار"
 
 msgid "Sections"
 msgstr "بخش‌ها"
@@ -544,6 +649,9 @@ msgstr "وضعیت"
 msgid "Steady"
 msgstr "ثابت"
 
+msgid "Still early: Google often needs three to four weeks to settle after an edit."
+msgstr "هنوز زود است: گوگل معمولاً سه تا چهار هفته بعد از ویرایش طول می‌کشد تا جا بیفتد."
+
 msgid "Summary"
 msgstr "خلاصه"
 
@@ -556,8 +664,14 @@ msgstr "شیت سرچ کنسول‌یار داده‌ی سرچ کنسول شما
 msgid "The anchor text was not found in the text (outside existing links). Copy the HTML and add it by hand."
 msgstr "متن انکر در متن نوشته (بیرون از لینک‌های موجود) پیدا نشد. HTML را کپی کنید و دستی اضافه کنید."
 
+msgid "The date is the post's last modified date. From now on the plugin records the day of each content edit."
+msgstr "این تاریخ، آخرین تاریخ تغییر نوشته است. از این به بعد افزونه روز هر ویرایش محتوا را ثبت می‌کند."
+
 msgid "The email could not be sent. Check that this site can send email."
 msgstr "ایمیل فرستاده نشد. بررسی کنید سایت بتواند ایمیل بفرستد."
+
+msgid "The last 7 and 28 days of data against the 7 and 28 days just before them. Search Console data ends on %s, two or three days behind today."
+msgstr "۷ و ۲۸ روز آخر داده در برابر ۷ و ۲۸ روز درست قبل از آن. داده‌ی سرچ کنسول تا %s است، دو سه روز عقب‌تر از امروز."
 
 msgid "The number in the middle is all open tasks. High means a big effect on clicks or an urgent problem: do these first. Medium comes next, and low can wait."
 msgstr "عدد وسط، تعداد همه‌ی کارهای باز است. «بالا» یعنی اثر زیاد روی کلیک یا مشکلی فوری، و اول باید سراغ این‌ها رفت. بعد «متوسط» است و «پایین» می‌تواند صبر کند."
@@ -598,6 +712,9 @@ msgstr "این صفحه هنوز داده‌ی سرچ کنسول ندارد. ص�
 msgid "This page is on page one, but its CTR is %1$s%% while about %2$s%% is expected for its position: about %3$s clicks/month are lost. A clearer title and description usually help."
 msgstr "این صفحه در صفحه‌ی اول است، ولی CTR آن %1$s%% است در حالی که برای این جایگاه حدود %2$s%% انتظار می‌رود: حدود %3$s کلیک در ماه از دست می‌رود. عنوان و توضیحات روشن‌تر معمولاً کمک می‌کند."
 
+msgid "This week and this month"
+msgstr "این هفته و این ماه"
+
 msgid "Title and meta description ideas for low-CTR pages"
 msgstr "پیشنهاد عنوان و توضیحات متا برای صفحه‌های CTR پایین"
 
@@ -609,6 +726,12 @@ msgstr "۱ تا ۳"
 
 msgid "Top pages"
 msgstr "صفحه‌های برتر"
+
+msgid "Top query: %s"
+msgstr "کوئری اصلی: %s"
+
+msgid "Type"
+msgstr "نوع"
 
 msgid "Undo"
 msgstr "برگرداندن"
@@ -646,11 +769,17 @@ msgstr "چه نوع کاری پیشنهاد شده است: هر نوار تعد�
 msgid "What the plugin shows"
 msgstr "افزونه چه نشان می‌دهد"
 
+msgid "What to do"
+msgstr "کاری که باید کرد"
+
 msgid "Which kind of content gets the clicks: posts, pages, products, categories and the rest."
 msgstr "کلیک‌ها سهم کدام نوع محتواست: نوشته، برگه، محصول، دسته و بقیه."
 
 msgid "Whole site, from the sheet. Point at the chart to see each day."
 msgstr "کل سایت، از شیت. نشانگر را روی نمودار ببرید تا عدد هر روز را ببینید."
+
+msgid "You are not allowed to do this."
+msgstr "اجازه‌ی این کار را ندارید."
 
 msgid "You are up to date"
 msgstr "به‌روز هستید"
@@ -667,11 +796,23 @@ msgstr "برای استفاده به یک نسخه از شیت سرچ کنسول
 msgid "Your Search Console data, turned into a to-do list for every page, right where you write."
 msgstr "داده‌ی سرچ کنسول شما، به شکل فهرست کارهای هر صفحه، همان‌جا که می‌نویسید."
 
+msgid "Your dropping pages"
+msgstr "صفحه‌های رو به افت شما"
+
+msgid "Your posts only."
+msgstr "فقط نوشته‌های شما."
+
+msgid "Your posts with open tasks"
+msgstr "نوشته‌های شما که کار باز دارند"
+
 msgid "[%s] Your posts in Google this week"
 msgstr "[%s] نوشته‌های شما در گوگل این هفته"
 
 msgid "anchor:"
 msgstr "انکر:"
+
+msgid "before: %s"
+msgstr "قبل: %s"
 
 msgid "exact"
 msgstr "دقیق"
@@ -694,4 +835,8 @@ msgstr "فقط کلمات"
 msgid "%s open task"
 msgid_plural "%s open tasks"
 msgstr[0] "%s کار باز"
+
+msgid "%s task"
+msgid_plural "%s tasks"
+msgstr[0] "%s کار"
 

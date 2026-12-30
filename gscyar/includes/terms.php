@@ -39,9 +39,9 @@ function scyar_register_term_hooks() {
  */
 function scyar_render_term_panel( $term ) {
 	$row = scyar_row_for_term( (int) $term->term_id );
-	echo '<div id="scyar-panel" class="postbox scyar-term-box"><div class="postbox-header"><h2>' . esc_html__( 'Search Console Yar', 'search-console-yar' ) . '</h2></div><div class="inside">';
+	echo '<div id="scyar-panel" class="postbox scyar-term-box"><div class="postbox-header"><h2>' . esc_html__( 'Search Console Yar', 'gscyar' ) . '</h2></div><div class="inside">';
 	if ( ! $row ) {
-		echo '<p>' . esc_html__( 'This page has no Search Console data yet. New or unindexed pages show up here after Google starts showing them.', 'search-console-yar' ) . '</p>';
+		echo '<p>' . esc_html__( 'This page has no Search Console data yet. New or unindexed pages show up here after Google starts showing them.', 'gscyar' ) . '</p>';
 		echo '<p class="scyar-muted">' . esc_html( scyar_sync_text() ) . '</p>';
 	} else {
 		scyar_render_row_panel(
@@ -63,7 +63,7 @@ function scyar_render_term_panel( $term ) {
  * @return array
  */
 function scyar_term_columns( $cols ) {
-	$cols['scyar_clicks'] = __( 'Search clicks', 'search-console-yar' );
+	$cols['scyar_clicks'] = __( 'Search clicks', 'gscyar' );
 	return $cols;
 }
 
@@ -97,10 +97,10 @@ function scyar_term_column_cell( $out, $col, $term_id ) {
 	}
 	$r     = $rows[ $term_id ];
 	$html  = '<strong>' . esc_html( number_format_i18n( $r->clicks ) ) . '</strong> ' . scyar_delta( $r->d_clicks, false );
-	$html .= '<br><span class="scyar-muted">' . esc_html__( 'pos.', 'search-console-yar' ) . ' ' . esc_html( $r->position ? number_format_i18n( $r->position, 1 ) : '–' ) . '</span>';
+	$html .= '<br><span class="scyar-muted">' . esc_html__( 'pos.', 'gscyar' ) . ' ' . esc_html( $r->position ? number_format_i18n( $r->position, 1 ) : '–' ) . '</span>';
 	if ( $r->open_tasks ) {
 		/* translators: %s: number of tasks */
-		$html .= '<br><a href="' . esc_url( get_edit_term_link( (int) $term_id ) ) . '#scyar-panel">' . esc_html( sprintf( _n( '%s open task', '%s open tasks', (int) $r->open_tasks, 'search-console-yar' ), number_format_i18n( (int) $r->open_tasks ) ) ) . '</a>';
+		$html .= '<br><a href="' . esc_url( get_edit_term_link( (int) $term_id ) ) . '#scyar-panel">' . esc_html( sprintf( _n( '%s open task', '%s open tasks', (int) $r->open_tasks, 'gscyar' ), number_format_i18n( (int) $r->open_tasks ) ) ) . '</a>';
 	}
 	return wp_kses_post( $html );
 }

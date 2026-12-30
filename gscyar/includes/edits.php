@@ -41,6 +41,8 @@ function scyar_log_edit( $post_id, $after, $before ) {
 	if ( $after->post_content === $before->post_content && $after->post_title === $before->post_title ) {
 		return;
 	}
+	// Day of the last content edit, for the "effect of the last edit" box in the panel.
+	update_post_meta( $post_id, '_scyar_edited', current_time( 'Y-m-d' ) );
 	$row = scyar_row_for_post( $post_id );
 	if ( ! $row ) {
 		return;

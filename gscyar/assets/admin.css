@@ -127,3 +127,32 @@ a.scyar-kpi-card[href]:hover{border-color:var(--scyar-a)}
 .scyar-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
 .scyar-legend small{color:var(--scyar-muted)}
 #scyar-panel.scyar-flash{box-shadow:0 0 0 3px #1a73e8;transition:box-shadow .3s}
+/* Dashboard widget charts */
+.scyar-dash h3{font-size:13px;margin:14px 0 6px}
+.scyar-dash-chart .scyar-chart{width:100%;height:auto}
+.scyar-dash-chg{font-weight:400;font-size:12px;margin-inline-start:6px}
+.scyar-stack-bar{display:flex;height:12px;border-radius:10px;overflow:hidden;background:#f1f5f9}
+.scyar-stack-bar i{display:block;height:100%}
+.scyar-legend-inline{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.scyar-legend-inline li{margin:0;font-size:12px}
+.scyar-dash-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+
+/* 1.7.0 */
+.scyar-stale{display:inline-block;margin-top:3px;background:#fdecea;color:#b3261e;border-radius:10px;padding:0 8px;font-size:11px;font-weight:600}
+.scyar-tag-heads{display:inline-block;background:#fff4e5;color:#9a4b00;border:1px solid #f5c98b;border-radius:10px;padding:0 7px;font-size:11px;white-space:nowrap;cursor:help}
+.scyar-effect{border-inline-start:4px solid #1a73e8;background:#f6f9ff}
+.scyar-weeks{display:flex;align-items:flex-end;gap:3px;height:60px;margin:6px 0;direction:ltr}
+.scyar-week{flex:1;background:#c7d2fe;border-radius:3px 3px 0 0;min-width:6px}
+.scyar-week.is-edit{background:#f59e0b}.scyar-week.is-after{background:#1a73e8}
+.scyar-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px}
+.scyar-filters input[type=search]{min-width:220px}
+.scyar-export .dashicons{font-size:16px;width:16px;height:16px;vertical-align:middle}
+.scyar-compare{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.scyar-cmp{border:1px solid var(--scyar-line,#e5e7eb);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;background:#fff}
+.scyar-cmp b{font-size:22px}
+.scyar-cmp-t{color:#6b7280;font-size:12px}
+.scyar-cmp-p{font-weight:700;font-size:13px}
+.scyar-cmp.is-up{border-top:3px solid #22c55e}.scyar-cmp.is-up .scyar-cmp-p{color:#1a7f37}
+.scyar-cmp.is-down{border-top:3px solid #ef4444}.scyar-cmp.is-down .scyar-cmp-p{color:#c62828}
+.scyar-cmp.is-flat{border-top:3px solid #cbd5e1}
+@media (max-width:900px){.scyar-compare{grid-template-columns:repeat(2,minmax(0,1fr))}}

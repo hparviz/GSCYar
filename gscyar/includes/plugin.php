@@ -14,6 +14,7 @@ require_once SCYAR_DIR . 'includes/data.php';
 require_once SCYAR_DIR . 'includes/rest.php';
 require_once SCYAR_DIR . 'includes/edits.php';
 require_once SCYAR_DIR . 'includes/digest.php';
+require_once SCYAR_DIR . 'includes/adminbar.php';
 
 // GitHub edition only. The WordPress.org edition is built without these files: it gets its
 // translations from translate.wordpress.org and its updates from WordPress.org.
@@ -33,6 +34,7 @@ if ( is_admin() ) {
 	require_once SCYAR_DIR . 'includes/dashboard.php';
 	require_once SCYAR_DIR . 'includes/about.php';
 	require_once SCYAR_DIR . 'includes/overview.php';
+	require_once SCYAR_DIR . 'includes/tasks.php';
 }
 
 register_activation_hook( SCYAR_FILE, 'scyar_activate' );

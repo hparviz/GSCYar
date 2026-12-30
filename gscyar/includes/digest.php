@@ -81,7 +81,7 @@ function scyar_send_digest( $only_user = 0 ) {
 		$switched = function_exists( 'switch_to_user_locale' ) && switch_to_user_locale( $user->ID );
 		$site     = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 		/* translators: %s: site name */
-		$subject = sprintf( __( '[%s] Your posts in Google this week', 'search-console-yar' ), $site );
+		$subject = sprintf( __( '[%s] Your posts in Google this week', 'gscyar' ), $site );
 		$body    = scyar_digest_html( $user, array_slice( $rows, 0, 30 ) );
 		if ( wp_mail( $user->user_email, $subject, $body, array( 'Content-Type: text/html; charset=UTF-8' ) ) ) {
 			++$sent;
@@ -104,12 +104,12 @@ function scyar_digest_html( $user, $rows ) {
 	$dir = is_rtl() ? 'rtl' : 'ltr';
 	$h   = '<div dir="' . $dir . '" style="font-family:Tahoma,Arial,sans-serif;font-size:14px;line-height:1.8;color:#1d2327">';
 	/* translators: %s: user's display name */
-	$h .= '<p>' . esc_html( sprintf( __( 'Hello %s,', 'search-console-yar' ), $user->display_name ) ) . '</p>';
+	$h .= '<p>' . esc_html( sprintf( __( 'Hello %s,', 'gscyar' ), $user->display_name ) ) . '</p>';
 	if ( ! $rows ) {
-		$h .= '<p>' . esc_html__( 'None of your posts has open SEO tasks or a drop in Google this week.', 'search-console-yar' ) . '</p>';
+		$h .= '<p>' . esc_html__( 'None of your posts has open SEO tasks or a drop in Google this week.', 'gscyar' ) . '</p>';
 	} else {
-		$h .= '<p>' . esc_html__( 'These posts of yours have open SEO tasks or are losing clicks from Google. Open a post to see the tasks and the details below the editor.', 'search-console-yar' ) . '</p>';
-		$h .= '<table cellpadding="6" style="border-collapse:collapse;width:100%"><tr style="background:#f0f0f1"><th align="start">' . esc_html__( 'Post', 'search-console-yar' ) . '</th><th>' . esc_html__( 'Clicks', 'search-console-yar' ) . '</th><th>' . esc_html__( 'Position', 'search-console-yar' ) . '</th><th>' . esc_html__( 'Open tasks', 'search-console-yar' ) . '</th></tr>';
+		$h .= '<p>' . esc_html__( 'These posts of yours have open SEO tasks or are losing clicks from Google. Open a post to see the tasks and the details below the editor.', 'gscyar' ) . '</p>';
+		$h .= '<table cellpadding="6" style="border-collapse:collapse;width:100%"><tr style="background:#f0f0f1"><th align="start">' . esc_html__( 'Post', 'gscyar' ) . '</th><th>' . esc_html__( 'Clicks', 'gscyar' ) . '</th><th>' . esc_html__( 'Position', 'gscyar' ) . '</th><th>' . esc_html__( 'Open tasks', 'gscyar' ) . '</th></tr>';
 		foreach ( $rows as $r ) {
 			$link  = get_edit_post_link( (int) $r->post_id, 'raw' );
 			$trend = $r->is_drop ? ' <span style="color:#c62828">' . esc_html( $r->trend ) . '</span>' : '';
@@ -118,6 +118,6 @@ function scyar_digest_html( $user, $rows ) {
 		}
 		$h .= '</table>';
 	}
-	$h .= '<p style="color:#777;font-size:12px">' . esc_html__( 'Sent by the Search Console Yar plugin. An administrator can turn this email off in Search Console Yar > Connection.', 'search-console-yar' ) . '</p></div>';
+	$h .= '<p style="color:#777;font-size:12px">' . esc_html__( 'Sent by the Search Console Yar plugin. An administrator can turn this email off in Search Console Yar > Connection.', 'gscyar' ) . '</p></div>';
 	return $h;
 }

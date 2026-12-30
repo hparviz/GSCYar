@@ -4,9 +4,21 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Domain: search-console-yar\n"
+"X-Domain: gscyar\n"
+
+msgid "%1$s clicks · position %2$s"
+msgstr ""
 
 msgid "%1$s for \"%2$s\": %3$s impressions, %4$s clicks, position %5$s"
+msgstr ""
+
+msgid "%1$s open tasks on %2$s pages."
+msgstr ""
+
+msgid "%1$s weeks ago: %2$s clicks"
+msgstr ""
+
+msgid "%1$s, last %2$s days"
 msgstr ""
 
 msgid "%1$s, position %2$s, about +%3$s clicks/month if it moves up"
@@ -16,6 +28,9 @@ msgid "%s clicks"
 msgstr ""
 
 msgid "%s tasks marked done here are waiting for the next sync to reach the sheet."
+msgstr ""
+
+msgid "%s%% in the last 28 days"
 msgstr ""
 
 msgid "+%s / month"
@@ -48,16 +63,31 @@ msgstr ""
 msgid "About Search Console Yar"
 msgstr ""
 
+msgid "Address"
+msgstr ""
+
 msgid "After each run the sheet sends the data of every page to this plugin. The site never calls Google itself."
 msgstr ""
 
 msgid "After that, every full run of the sheet sends fresh data here and picks up the tasks you marked done."
 msgstr ""
 
+msgid "All authors"
+msgstr ""
+
 msgid "All data was removed from this site."
 msgstr ""
 
+msgid "All my open tasks"
+msgstr ""
+
 msgid "All open tasks"
+msgstr ""
+
+msgid "All priorities"
+msgstr ""
+
+msgid "All types"
 msgstr ""
 
 msgid "Already linked in the text"
@@ -67,6 +97,9 @@ msgid "Another edition of this plugin is already active (%s). Both use the same 
 msgstr ""
 
 msgid "Ask on Telegram"
+msgstr ""
+
+msgid "Author"
 msgstr ""
 
 msgid "Automatic updates"
@@ -91,6 +124,9 @@ msgid "Beyond 50"
 msgstr ""
 
 msgid "CTR"
+msgstr ""
+
+msgid "CTR %s%%"
 msgstr ""
 
 msgid "Cannibalization check before publishing a new post"
@@ -123,13 +159,22 @@ msgstr ""
 msgid "Check the focus keyword in the full panel before you publish."
 msgstr ""
 
+msgid "Clear"
+msgstr ""
+
 msgid "Clicks"
+msgstr ""
+
+msgid "Clicks %1$s · Impressions %2$s"
 msgstr ""
 
 msgid "Clicks by content type"
 msgstr ""
 
 msgid "Clicks per day"
+msgstr ""
+
+msgid "Clicks per week and the effect of the last edit"
 msgstr ""
 
 msgid "Clicks, impressions, position and trend of every page, in the editor and the posts list"
@@ -192,6 +237,9 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
+msgid "Dashboard and charts"
+msgstr ""
+
 msgid "Data for %s pages was imported."
 msgstr ""
 
@@ -202,6 +250,9 @@ msgid "Description:"
 msgstr ""
 
 msgid "Done"
+msgstr ""
+
+msgid "Download CSV"
 msgstr ""
 
 msgid "Dropping"
@@ -216,6 +267,9 @@ msgstr ""
 msgid "Enter this site address and the key below."
 msgstr ""
 
+msgid "Extra clicks per month"
+msgstr ""
+
 msgid "Figures cover the last %s days of Search Console."
 msgstr ""
 
@@ -225,6 +279,9 @@ msgstr ""
 msgid "Filled in. Save the post to keep it."
 msgstr ""
 
+msgid "Filter"
+msgstr ""
+
 msgid "Focus keyword"
 msgstr ""
 
@@ -232,6 +289,9 @@ msgid "Frequently asked questions"
 msgstr ""
 
 msgid "Full guide"
+msgstr ""
+
+msgid "GSCYar"
 msgstr ""
 
 msgid "Get started"
@@ -336,6 +396,15 @@ msgstr ""
 msgid "Last data was sent by the sheet."
 msgstr ""
 
+msgid "Last edit: %1$s. In the %2$s weeks after it the page got %4$s clicks a week, against %3$s a week in the same number of weeks before."
+msgstr ""
+
+msgid "Last edit: %1$s. Search Console data goes up to %2$s, so a full week after the edit is not in yet. Check back after the next syncs."
+msgstr ""
+
+msgid "Last edit: %s. It is older than the weekly data, so its effect cannot be measured here."
+msgstr ""
+
 msgid "Last update %1$s ago, %2$s pages."
 msgstr ""
 
@@ -343,6 +412,9 @@ msgid "Latest version on GitHub:"
 msgstr ""
 
 msgid "Link added. Save the post to keep it."
+msgstr ""
+
+msgid "Losing clicks and not updated for %s. A content refresh is the usual fix."
 msgstr ""
 
 msgid "Low"
@@ -366,6 +438,9 @@ msgstr ""
 msgid "Most extra clicks from open tasks"
 msgstr ""
 
+msgid "Neither the title nor any H2 heading has the words of this query. Putting it in a heading helps Google match the page to it."
+msgstr ""
+
 msgid "New key created. Enter it in the sheet again."
 msgstr ""
 
@@ -384,7 +459,13 @@ msgstr ""
 msgid "No data."
 msgstr ""
 
+msgid "No edit of this page since it was published. After you update it, this box shows the clicks before and after the edit."
+msgstr ""
+
 msgid "No file was uploaded."
+msgstr ""
+
+msgid "No open task matches these filters."
 msgstr ""
 
 msgid "No open tasks for this page."
@@ -405,10 +486,19 @@ msgstr ""
 msgid "No supported SEO plugin field was found, so the text was copied. Paste it in your SEO plugin."
 msgstr ""
 
+msgid "None of your posts has Search Console data yet."
+msgstr ""
+
 msgid "None of your posts has open SEO tasks or a drop in Google this week."
 msgstr ""
 
 msgid "Not connected"
+msgstr ""
+
+msgid "Not in the headings"
+msgstr ""
+
+msgid "Old and dropping"
 msgstr ""
 
 msgid "Once a week, each author gets a short email with only their own posts that have open SEO tasks or are losing clicks, with links to edit them. Authors with nothing to do get no email."
@@ -430,6 +520,12 @@ msgid "Open tasks by type"
 msgstr ""
 
 msgid "Open tasks for this page"
+msgstr ""
+
+msgid "Open the page panel"
+msgstr ""
+
+msgid "Open the panel"
 msgstr ""
 
 msgid "Other pages"
@@ -454,6 +550,9 @@ msgid "Possible extra clicks"
 msgstr ""
 
 msgid "Post"
+msgstr ""
+
+msgid "Priority"
 msgstr ""
 
 msgid "Queries not in the text"
@@ -498,10 +597,16 @@ msgstr ""
 msgid "Search Console Yar dashboard"
 msgstr ""
 
+msgid "Search Console has no data for this page yet."
+msgstr ""
+
 msgid "Search Console: all"
 msgstr ""
 
 msgid "Search clicks"
+msgstr ""
+
+msgid "Search page, query or task"
 msgstr ""
 
 msgid "Sections"
@@ -543,6 +648,9 @@ msgstr ""
 msgid "Steady"
 msgstr ""
 
+msgid "Still early: Google often needs three to four weeks to settle after an edit."
+msgstr ""
+
 msgid "Summary"
 msgstr ""
 
@@ -555,7 +663,13 @@ msgstr ""
 msgid "The anchor text was not found in the text (outside existing links). Copy the HTML and add it by hand."
 msgstr ""
 
+msgid "The date is the post's last modified date. From now on the plugin records the day of each content edit."
+msgstr ""
+
 msgid "The email could not be sent. Check that this site can send email."
+msgstr ""
+
+msgid "The last 7 and 28 days of data against the 7 and 28 days just before them. Search Console data ends on %s, two or three days behind today."
 msgstr ""
 
 msgid "The number in the middle is all open tasks. High means a big effect on clicks or an urgent problem: do these first. Medium comes next, and low can wait."
@@ -597,6 +711,9 @@ msgstr ""
 msgid "This page is on page one, but its CTR is %1$s%% while about %2$s%% is expected for its position: about %3$s clicks/month are lost. A clearer title and description usually help."
 msgstr ""
 
+msgid "This week and this month"
+msgstr ""
+
 msgid "Title and meta description ideas for low-CTR pages"
 msgstr ""
 
@@ -607,6 +724,12 @@ msgid "Top 3"
 msgstr ""
 
 msgid "Top pages"
+msgstr ""
+
+msgid "Top query: %s"
+msgstr ""
+
+msgid "Type"
 msgstr ""
 
 msgid "Undo"
@@ -645,10 +768,16 @@ msgstr ""
 msgid "What the plugin shows"
 msgstr ""
 
+msgid "What to do"
+msgstr ""
+
 msgid "Which kind of content gets the clicks: posts, pages, products, categories and the rest."
 msgstr ""
 
 msgid "Whole site, from the sheet. Point at the chart to see each day."
+msgstr ""
+
+msgid "You are not allowed to do this."
 msgstr ""
 
 msgid "You are up to date"
@@ -666,10 +795,22 @@ msgstr ""
 msgid "Your Search Console data, turned into a to-do list for every page, right where you write."
 msgstr ""
 
+msgid "Your dropping pages"
+msgstr ""
+
+msgid "Your posts only."
+msgstr ""
+
+msgid "Your posts with open tasks"
+msgstr ""
+
 msgid "[%s] Your posts in Google this week"
 msgstr ""
 
 msgid "anchor:"
+msgstr ""
+
+msgid "before: %s"
 msgstr ""
 
 msgid "exact"
@@ -692,6 +833,11 @@ msgstr ""
 
 msgid "%s open task"
 msgid_plural "%s open tasks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%s task"
+msgid_plural "%s tasks"
 msgstr[0] ""
 msgstr[1] ""
 

@@ -7,7 +7,7 @@ define( 'ABSPATH', __DIR__ . '/' );
 function wp_strip_all_tags( $s ) {
 	return trim( strip_tags( preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', $s ) ) );
 }
-require dirname( __DIR__, 2 ) . '/search-console-yar/includes/data.php';
+require dirname( __DIR__, 2 ) . '/gscyar/includes/data.php';
 
 $fail = 0;
 function t( $name, $got, $want ) {

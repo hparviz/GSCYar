@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes a GitHub release with search-console-yar.zip and the Persian language pack whenever the plugin version on main has no
+# Publishes a GitHub release with gscyar.zip (and a copy named search-console-yar.zip for pre-1.7 updaters) and the Persian language pack whenever the plugin version on main has no
 # release yet (the tag v<version> is created by the release). Pushing a tag v* works too.
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VER=$(grep -m1 -E '^\s*\* Version:' search-console-yar/search-console-yar.php | awk '{print $NF}')
+          VER=$(grep -m1 -E '^\s*\* Version:' gscyar/gscyar.php | awk '{print $NF}')
           echo "tag=v$VER" >> "$GITHUB_OUTPUT"
           if [ "$GITHUB_REF_TYPE" = branch ] && gh release view "v$VER" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             echo "skip=1" >> "$GITHUB_OUTPUT"; echo "v$VER is already released"
@@ -44,9 +44,9 @@ jobs:
         if: steps.v.outputs.skip != '1'
         run: |
           TAG="${{ steps.v.outputs.tag }}"; TAG="${TAG#v}"
-          HEADER=$(grep -m1 -E '^\s*\* Version:' search-console-yar/search-console-yar.php | awk '{print $NF}')
-          CONST=$(grep -m1 "define( 'SCYAR_VERSION'" search-console-yar/search-console-yar.php | sed -E "s/.*'([0-9.]+)'.*/\1/")
-          STABLE=$(grep -m1 '^Stable tag:' search-console-yar/readme.txt | awk '{print $NF}')
+          HEADER=$(grep -m1 -E '^\s*\* Version:' gscyar/gscyar.php | awk '{print $NF}')
+          CONST=$(grep -m1 "define( 'SCYAR_VERSION'" gscyar/gscyar.php | sed -E "s/.*'([0-9.]+)'.*/\1/")
+          STABLE=$(grep -m1 '^Stable tag:' gscyar/readme.txt | awk '{print $NF}')
           echo "tag=$TAG header=$HEADER constant=$CONST stable=$STABLE"
           test "$TAG" = "$HEADER" && test "$TAG" = "$CONST" && test "$TAG" = "$STABLE"
 
@@ -58,8 +58,8 @@ jobs:
         if: steps.v.outputs.skip != '1'
         run: |
           TAG="${{ steps.v.outputs.tag }}"
-          awk -v v="= ${TAG#v} =" '$0==v{f=1;next} /^= /{f=0} f' search-console-yar/readme.txt > notes.md
-          test -s notes.md || echo "Search Console Yar ${TAG}" > notes.md
+          awk -v v="= ${TAG#v} =" '$0==v{f=1;next} /^= /{f=0} f' gscyar/readme.txt > notes.md
+          test -s notes.md || echo "GSCYar ${TAG}" > notes.md
           cat notes.md
 
       - name: Publish release
@@ -69,18 +69,18 @@ jobs:
           TAG: ${{ steps.v.outputs.tag }}
         run: |
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$TAG" dist/search-console-yar.zip --clobber -R "$GITHUB_REPOSITORY"
+            gh release upload "$TAG" dist/gscyar.zip dist/search-console-yar.zip --clobber -R "$GITHUB_REPOSITORY"
           else
-            gh release create "$TAG" dist/search-console-yar.zip --target "$GITHUB_SHA" --title "Search Console Yar ${TAG#v}" --notes-file notes.md -R "$GITHUB_REPOSITORY"
+            gh release create "$TAG" dist/gscyar.zip dist/search-console-yar.zip --target "$GITHUB_SHA" --title "GSCYar ${TAG#v}" --notes-file notes.md -R "$GITHUB_REPOSITORY"
           fi
           # The WordPress.org edition goes to its own pre-release, so the self-updater of the GitHub
           # edition (which reads the latest release) never sees it.
           WPORG="wordpress-org-$TAG"
           if gh release view "$WPORG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$WPORG" dist/search-console-yar-wordpress-org.zip dist/search-console-yar-fa_IR.po --clobber -R "$GITHUB_REPOSITORY"
+            gh release upload "$WPORG" dist/gscyar-wordpress-org.zip dist/gscyar-fa_IR.po --clobber -R "$GITHUB_REPOSITORY"
           else
-            gh release create "$WPORG" dist/search-console-yar-wordpress-org.zip dist/search-console-yar-fa_IR.po --target "$GITHUB_SHA" --prerelease --latest=false \
-              --title "Search Console Yar ${TAG#v} (WordPress.org edition)" \
-              --notes "Same version as $TAG, built for the WordPress.org plugin directory: no GitHub self-updater and no bundled translation files. search-console-yar-fa_IR.po is for Import Translations on translate.wordpress.org." \
+            gh release create "$WPORG" dist/gscyar-wordpress-org.zip dist/gscyar-fa_IR.po --target "$GITHUB_SHA" --prerelease --latest=false \
+              --title "GSCYar ${TAG#v} (WordPress.org edition)" \
+              --notes "Same version as $TAG, built for the WordPress.org plugin directory: no GitHub self-updater and no bundled translation files. gscyar-fa_IR.po is for Import Translations on translate.wordpress.org." \
               -R "$GITHUB_REPOSITORY"
           fi

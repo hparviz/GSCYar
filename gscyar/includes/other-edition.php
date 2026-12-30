@@ -13,13 +13,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $scyar_other_message = static function () {
-	$mo = dirname( __DIR__ ) . '/languages/search-console-yar-' . determine_locale() . '.mo';
-	if ( ! is_textdomain_loaded( 'search-console-yar' ) && is_readable( $mo ) ) {
-		load_textdomain( 'search-console-yar', $mo );
+	$mo = dirname( __DIR__ ) . '/languages/gscyar-' . determine_locale() . '.mo';
+	if ( ! is_textdomain_loaded( 'gscyar' ) && is_readable( $mo ) ) {
+		load_textdomain( 'gscyar', $mo );
 	}
 	return sprintf(
 		/* translators: %s: folder and file of the active plugin */
-		__( 'Another edition of this plugin is already active (%s). Both use the same settings, so only one can run. Deactivate that one first, then activate this one: your data and settings stay.', 'search-console-yar' ),
+		__( 'Another edition of this plugin is already active (%s). Both use the same settings, so only one can run. Deactivate that one first, then activate this one: your data and settings stay.', 'gscyar' ),
 		plugin_basename( SCYAR_FILE )
 	);
 };
