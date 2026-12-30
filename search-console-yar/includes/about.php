@@ -99,35 +99,33 @@ function scyar_page_about() {
 		__( 'Title and meta description ideas for low-CTR pages', 'search-console-yar' ),
 		__( 'Category and tag pages, a dashboard widget and a weekly email to authors', 'search-console-yar' ),
 	);
+	scyar_shell_open(
+		'scyar-about',
+		array(
+			'scyar-how'      => __( 'How it works', 'search-console-yar' ),
+			'scyar-features' => __( 'What the plugin shows', 'search-console-yar' ),
+			'scyar-start'    => __( 'Get started', 'search-console-yar' ),
+		)
+	);
 	?>
-	<div class="wrap scyar-wrap">
-		<div class="scyar-hero">
-			<div class="scyar-hero-logo" aria-hidden="true"><span class="dashicons dashicons-chart-line"></span></div>
-			<div>
-				<h1><?php esc_html_e( 'Search Console Yar', 'search-console-yar' ); ?> <span class="scyar-ver" dir="ltr">v<?php echo esc_html( SCYAR_VERSION ); ?></span></h1>
-				<p><?php esc_html_e( 'Your Search Console data, turned into a to-do list for every page, right where you write.', 'search-console-yar' ); ?></p>
-			</div>
-		</div>
-		<div class="scyar-about">
-			<div class="scyar-about-main">
-				<div class="scyar-card">
-					<h2><?php esc_html_e( 'How it works', 'search-console-yar' ); ?></h2>
+				<div class="scyar-card" id="scyar-how">
+					<?php scyar_card_head( 'dashicons-randomize', __( 'How it works', 'search-console-yar' ) ); ?>
 					<ol class="scyar-steps">
 						<?php foreach ( $steps as $s ) : ?>
 							<li><span class="dashicons <?php echo esc_attr( $s[0] ); ?>" aria-hidden="true"></span><div><b><?php echo esc_html( $s[1] ); ?></b><p><?php echo esc_html( $s[2] ); ?></p></div></li>
 						<?php endforeach; ?>
 					</ol>
 				</div>
-				<div class="scyar-card">
-					<h2><?php esc_html_e( 'What the plugin shows', 'search-console-yar' ); ?></h2>
+				<div class="scyar-card" id="scyar-features">
+					<?php scyar_card_head( 'dashicons-visibility', __( 'What the plugin shows', 'search-console-yar' ) ); ?>
 					<ul class="scyar-features">
 						<?php foreach ( $features as $f ) : ?>
 							<li><span class="dashicons dashicons-yes" aria-hidden="true"></span> <?php echo esc_html( $f ); ?></li>
 						<?php endforeach; ?>
 					</ul>
 				</div>
-				<div class="scyar-card">
-					<h2><?php esc_html_e( 'Get started', 'search-console-yar' ); ?></h2>
+				<div class="scyar-card" id="scyar-start">
+					<?php scyar_card_head( 'dashicons-flag', __( 'Get started', 'search-console-yar' ) ); ?>
 					<p><?php esc_html_e( 'You need a copy of the Search Console Yar sheet. To get one, or for a free trial, contact the author through the links on this page.', 'search-console-yar' ); ?></p>
 					<p>
 						<?php if ( current_user_can( 'manage_options' ) ) : ?>
@@ -137,11 +135,6 @@ function scyar_page_about() {
 						<a class="button" href="<?php echo esc_url( 'https://github.com/' . SCYAR_GITHUB_REPO . '/releases' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Changelog', 'search-console-yar' ); ?></a>
 					</p>
 				</div>
-			</div>
-			<aside class="scyar-about-side">
-				<?php scyar_render_author_card(); ?>
-			</aside>
-		</div>
-	</div>
 	<?php
+	scyar_shell_close();
 }

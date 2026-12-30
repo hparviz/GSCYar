@@ -25,6 +25,7 @@ foreach ( array( 'i18n', 'updater' ) as $scyar_part ) {
 unset( $scyar_part );
 
 if ( is_admin() ) {
+	require_once SCYAR_DIR . 'includes/shell.php';
 	require_once SCYAR_DIR . 'includes/admin.php';
 	require_once SCYAR_DIR . 'includes/editor.php';
 	require_once SCYAR_DIR . 'includes/columns.php';

@@ -4,7 +4,7 @@ Tags: search console, seo, internal links, cannibalization, keywords
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,9 @@ All public post types, including WooCommerce products. Developers can change the
 Its table and settings are removed.
 
 == Changelog ==
+
+= 1.5.0 =
+* New look for the plugin pages, like WPNoinlink: a banner with status and guide on every tab, tabs for Open tasks, Connection and About, quick links to each section, cards with icons, and a sidebar with the author card, help links and updates.
 
 = 1.4.1 =
 * Plugins page: author name is translated, and the links are GitHub, Telegram, Instagram, LinkedIn and Setup guide (Connection and About sit beside Deactivate).

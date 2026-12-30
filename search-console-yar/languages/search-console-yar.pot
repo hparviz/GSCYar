@@ -51,6 +51,9 @@ msgstr ""
 msgid "Another edition of this plugin is already active (%s). Both use the same settings, so only one can run. Deactivate that one first, then activate this one: your data and settings stay."
 msgstr ""
 
+msgid "Ask on Telegram"
+msgstr ""
+
 msgid "Automatic updates"
 msgstr ""
 
@@ -96,7 +99,13 @@ msgstr ""
 msgid "Competing pages"
 msgstr ""
 
+msgid "Connect the Search Console Yar sheet to see the open tasks of every page here."
+msgstr ""
+
 msgid "Connect the sheet"
+msgstr ""
+
+msgid "Connected"
 msgstr ""
 
 msgid "Connection"
@@ -162,10 +171,16 @@ msgstr ""
 msgid "Figures cover the last %s days of Search Console."
 msgstr ""
 
+msgid "File upload"
+msgstr ""
+
 msgid "Filled in. Save the post to keep it."
 msgstr ""
 
 msgid "Focus keyword"
+msgstr ""
+
+msgid "Frequently asked questions"
 msgstr ""
 
 msgid "Full guide"
@@ -189,7 +204,13 @@ msgstr ""
 msgid "Hello %s,"
 msgstr ""
 
+msgid "Help"
+msgstr ""
+
 msgid "How it works"
+msgstr ""
+
+msgid "How to connect the sheet"
 msgstr ""
 
 msgid "Ideas are built from the queries; edit them before you use them. \"Use\" fills the field of Yoast SEO or Rank Math when one of them is active, otherwise it copies the text. Save the post afterwards."
@@ -309,6 +330,9 @@ msgstr ""
 msgid "None of your posts has open SEO tasks or a drop in Google this week."
 msgstr ""
 
+msgid "Not connected"
+msgstr ""
+
 msgid "Once a week, each author gets a short email with only their own posts that have open SEO tasks or are losing clicks, with links to edit them. Authors with nothing to do get no email."
 msgstr ""
 
@@ -375,13 +399,13 @@ msgstr ""
 msgid "Search Console Yar"
 msgstr ""
 
-msgid "Search Console Yar: connection"
-msgstr ""
-
 msgid "Search Console: all"
 msgstr ""
 
 msgid "Search clicks"
+msgstr ""
+
+msgid "Sections"
 msgstr ""
 
 msgid "Send me a sample"
@@ -427,6 +451,9 @@ msgid "The email could not be sent. Check that this site can send email."
 msgstr ""
 
 msgid "The sheet analyses Search Console"
+msgstr ""
+
+msgid "The sheet sends the data to this site; the site never calls Google."
 msgstr ""
 
 msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
@@ -481,6 +508,9 @@ msgid "Use as SEO title"
 msgstr ""
 
 msgid "Use as meta description"
+msgstr ""
+
+msgid "Weekly email"
 msgstr ""
 
 msgid "Weekly email to authors"

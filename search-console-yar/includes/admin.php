@@ -147,16 +147,20 @@ function scyar_page_settings() {
 		}
 	}
 	$meta = scyar_meta();
+	scyar_shell_open(
+		'scyar-settings',
+		array(
+			'scyar-status'  => __( 'Status', 'search-console-yar' ),
+			'scyar-connect' => __( 'Connect the sheet', 'search-console-yar' ),
+			'scyar-upload'  => __( 'File upload', 'search-console-yar' ),
+			'scyar-digest'  => __( 'Weekly email', 'search-console-yar' ),
+			'scyar-remove'  => __( 'Remove data', 'search-console-yar' ),
+		),
+		$notice
+	);
 	?>
-	<div class="wrap scyar-wrap">
-		<h1><?php esc_html_e( 'Search Console Yar: connection', 'search-console-yar' ); ?></h1>
-		<?php if ( $notice ) : ?>
-			<div class="notice notice-info"><p><?php echo esc_html( $notice ); ?></p></div>
-		<?php endif; ?>
-
-		<div class="scyar-card">
-			<h2><?php esc_html_e( 'Status', 'search-console-yar' ); ?></h2>
-			<p><?php echo esc_html( scyar_sync_text() ); ?></p>
+		<div class="scyar-card scyar-status" id="scyar-status">
+			<?php scyar_card_head( 'dashicons-admin-site-alt3', __( 'Status', 'search-console-yar' ), scyar_sync_text() ); ?>
 			<?php if ( ! empty( $meta['via'] ) ) : ?>
 				<p class="description"><?php echo esc_html( 'file' === $meta['via'] ? __( 'Last data came from a file you uploaded.', 'search-console-yar' ) : __( 'Last data was sent by the sheet.', 'search-console-yar' ) ); ?></p>
 			<?php endif; ?>
@@ -171,10 +175,8 @@ function scyar_page_settings() {
 			<?php endif; ?>
 		</div>
 
-		<?php scyar_render_update_card(); ?>
-
-		<div class="scyar-card">
-			<h2><?php esc_html_e( 'Connect the sheet', 'search-console-yar' ); ?></h2>
+		<div class="scyar-card" id="scyar-connect">
+			<?php scyar_card_head( 'dashicons-admin-links', __( 'Connect the sheet', 'search-console-yar' ), __( 'The sheet sends the data to this site; the site never calls Google.', 'search-console-yar' ) ); ?>
 			<ol>
 				<li><?php esc_html_e( 'In the Search Console Yar sheet, open the menu and choose "WordPress plugin", then "Connect to WordPress".', 'search-console-yar' ); ?></li>
 				<li><?php esc_html_e( 'Enter this site address and the key below.', 'search-console-yar' ); ?></li>
@@ -200,8 +202,8 @@ function scyar_page_settings() {
 			<p class="description"><?php esc_html_e( 'If the sheet says the site cannot be reached, your host or firewall may block requests from Google servers. Allow requests to /wp-json/scyar/ or use the file upload below.', 'search-console-yar' ); ?></p>
 		</div>
 
-		<div class="scyar-card">
-			<h2><?php esc_html_e( 'Upload a data file instead', 'search-console-yar' ); ?></h2>
+		<div class="scyar-card" id="scyar-upload">
+			<?php scyar_card_head( 'dashicons-upload', __( 'Upload a data file instead', 'search-console-yar' ) ); ?>
 			<p><?php esc_html_e( 'In the sheet choose "WordPress plugin", then "File for manual upload". Upload the JSON file it makes here. With file uploads, tasks marked done here do not go back to the sheet automatically.', 'search-console-yar' ); ?></p>
 			<form method="post" enctype="multipart/form-data">
 				<?php wp_nonce_field( 'scyar_settings' ); ?>
@@ -211,8 +213,8 @@ function scyar_page_settings() {
 			</form>
 		</div>
 
-		<div class="scyar-card">
-			<h2><?php esc_html_e( 'Weekly email to authors', 'search-console-yar' ); ?></h2>
+		<div class="scyar-card" id="scyar-digest">
+			<?php scyar_card_head( 'dashicons-email-alt', __( 'Weekly email to authors', 'search-console-yar' ) ); ?>
 			<p><?php esc_html_e( 'Once a week, each author gets a short email with only their own posts that have open SEO tasks or are losing clicks, with links to edit them. Authors with nothing to do get no email.', 'search-console-yar' ); ?></p>
 			<form method="post" class="scyar-inline">
 				<?php wp_nonce_field( 'scyar_settings' ); ?>
@@ -236,8 +238,8 @@ function scyar_page_settings() {
 			<?php endif; ?>
 		</div>
 
-		<div class="scyar-card">
-			<h2><?php esc_html_e( 'Remove data', 'search-console-yar' ); ?></h2>
+		<div class="scyar-card" id="scyar-remove">
+			<?php scyar_card_head( 'dashicons-trash', __( 'Remove data', 'search-console-yar' ) ); ?>
 			<form method="post" class="scyar-inline">
 				<?php wp_nonce_field( 'scyar_settings' ); ?>
 				<input type="hidden" name="scyar_action" value="clear">
@@ -245,8 +247,8 @@ function scyar_page_settings() {
 			</form>
 			<p class="description"><?php esc_html_e( 'Deleting the plugin also removes its table and settings.', 'search-console-yar' ); ?></p>
 		</div>
-	</div>
 	<?php
+	scyar_shell_close();
 }
 
 /**
@@ -254,8 +256,8 @@ function scyar_page_settings() {
  */
 function scyar_render_update_card() {
 	?>
-	<div class="scyar-card">
-		<h2><span class="dashicons dashicons-update" aria-hidden="true"></span> <?php echo esc_html( function_exists( 'scyar_updater_release' ) ? __( 'Automatic updates', 'search-console-yar' ) : __( 'Updates', 'search-console-yar' ) ); ?></h2>
+	<div class="scyar-card scyar-update">
+		<h3><span class="dashicons dashicons-update" aria-hidden="true"></span> <?php echo esc_html( function_exists( 'scyar_updater_release' ) ? __( 'Automatic updates', 'search-console-yar' ) : __( 'Updates', 'search-console-yar' ) ); ?></h3>
 		<p><?php esc_html_e( 'Installed version:', 'search-console-yar' ); ?> <code dir="ltr"><?php echo esc_html( SCYAR_VERSION ); ?></code>
 		<?php
 		if ( ! function_exists( 'scyar_updater_release' ) ) {
@@ -265,7 +267,7 @@ function scyar_render_update_card() {
 		$rel     = get_transient( 'scyar_gh_release' );
 		$checked = (int) get_option( 'scyar_update_checked' );
 		if ( is_array( $rel ) && ! empty( $rel['version'] ) ) {
-			echo ' · ' . esc_html__( 'Latest version on GitHub:', 'search-console-yar' ) . ' <code dir="ltr">' . esc_html( $rel['version'] ) . '</code> ';
+			echo '</p><p>' . esc_html__( 'Latest version on GitHub:', 'search-console-yar' ) . ' <code dir="ltr">' . esc_html( $rel['version'] ) . '</code> ';
 			if ( version_compare( $rel['version'], SCYAR_VERSION, '>' ) ) {
 				echo '<a class="scyar-pill scyar-pill-new" href="' . esc_url( admin_url( 'plugins.php' ) ) . '">' . esc_html__( 'Update available', 'search-console-yar' ) . '</a>';
 			} else {
@@ -283,10 +285,12 @@ function scyar_render_update_card() {
 			</p>
 		<?php endif; ?>
 		<p class="description"><?php esc_html_e( 'New versions come from the official GitHub repository and appear on the Plugins page like any other plugin.', 'search-console-yar' ); ?></p>
-		<form method="post" class="scyar-inline">
-			<?php wp_nonce_field( 'scyar_settings' ); ?>
-			<input type="hidden" name="scyar_action" value="checkupdate">
-			<button type="submit" class="button button-primary"><?php esc_html_e( 'Check now', 'search-console-yar' ); ?></button>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=scyar-settings' ) ); ?>" class="scyar-update-actions">
+			<?php if ( current_user_can( 'manage_options' ) ) : ?>
+				<?php wp_nonce_field( 'scyar_settings' ); ?>
+				<input type="hidden" name="scyar_action" value="checkupdate">
+				<button type="submit" class="button button-primary"><?php esc_html_e( 'Check now', 'search-console-yar' ); ?></button>
+			<?php endif; ?>
 			<a class="button" href="<?php echo esc_url( 'https://github.com/' . SCYAR_GITHUB_REPO . '/releases' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Changelog', 'search-console-yar' ); ?></a>
 		</form>
 	</div>
@@ -355,21 +359,29 @@ function scyar_page_tasks() {
 	}
 	$meta  = scyar_meta();
 	$table = esc_sql( scyar_table() );
-	echo '<div class="wrap scyar-wrap"><h1>' . esc_html__( 'Open SEO tasks', 'search-console-yar' ) . '</h1>';
-	echo '<p>' . esc_html( scyar_sync_text() ) . '</p>';
+	scyar_shell_open(
+		'scyar',
+		empty( $meta['batch'] ) ? array() : array(
+			'scyar-open'  => __( 'Pages with open tasks', 'search-console-yar' ),
+			'scyar-drops' => __( 'Dropping pages', 'search-console-yar' ),
+		)
+	);
 	if ( empty( $meta['batch'] ) ) {
+		echo '<div class="scyar-card">';
+		scyar_card_head( 'dashicons-info-outline', __( 'No data received yet.', 'search-console-yar' ), __( 'Connect the Search Console Yar sheet to see the open tasks of every page here.', 'search-console-yar' ) );
 		if ( current_user_can( 'manage_options' ) ) {
 			echo '<p><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=scyar-settings' ) ) . '">' . esc_html__( 'Connect the sheet', 'search-console-yar' ) . '</a></p>';
 		}
 		echo '</div>';
+		scyar_shell_close();
 		return;
 	}
 	$marks = scyar_done_marks();
 	$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE batch = %s AND open_tasks > 0 ORDER BY task_gain DESC LIMIT 100", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
 	$drops = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE batch = %s AND is_drop = 1 ORDER BY d_clicks ASC LIMIT 25", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
 
-	echo '<div class="scyar-card"><h2>' . esc_html__( 'Pages with open tasks', 'search-console-yar' ) . '</h2>';
-	echo '<p class="description">' . esc_html__( 'Sorted by estimated extra clicks per month. Marking a task done here records it in the sheet on the next sync.', 'search-console-yar' ) . '</p>';
+	echo '<div class="scyar-card" id="scyar-open">';
+	scyar_card_head( 'dashicons-yes-alt', __( 'Pages with open tasks', 'search-console-yar' ), __( 'Sorted by estimated extra clicks per month. Marking a task done here records it in the sheet on the next sync.', 'search-console-yar' ) );
 	if ( ! $rows ) {
 		echo '<p>' . esc_html__( 'No open tasks.', 'search-console-yar' ) . '</p>';
 	}
@@ -385,7 +397,8 @@ function scyar_page_tasks() {
 	}
 	echo '</div>';
 
-	echo '<div class="scyar-card"><h2>' . esc_html__( 'Dropping pages', 'search-console-yar' ) . '</h2>';
+	echo '<div class="scyar-card" id="scyar-drops">';
+	scyar_card_head( 'dashicons-chart-area', __( 'Dropping pages', 'search-console-yar' ) );
 	if ( ! $drops ) {
 		echo '<p>' . esc_html__( 'No page is dropping right now.', 'search-console-yar' ) . '</p>';
 	} else {
@@ -395,7 +408,8 @@ function scyar_page_tasks() {
 		}
 		echo '</tbody></table>';
 	}
-	echo '</div></div>';
+	echo '</div>';
+	scyar_shell_close();
 }
 
 /**

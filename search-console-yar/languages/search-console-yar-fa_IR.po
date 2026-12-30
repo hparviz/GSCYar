@@ -52,6 +52,9 @@ msgstr "این لینک در متن هست"
 msgid "Another edition of this plugin is already active (%s). Both use the same settings, so only one can run. Deactivate that one first, then activate this one: your data and settings stay."
 msgstr "نسخه‌ی دیگری از همین افزونه فعال است (%s). هر دو از یک تنظیمات استفاده می‌کنند و فقط یکی می‌تواند فعال باشد. اول آن را غیرفعال کنید و بعد این یکی را فعال کنید؛ داده‌ها و تنظیمات سر جایشان می‌مانند."
 
+msgid "Ask on Telegram"
+msgstr "پرسش در تلگرام"
+
 msgid "Automatic updates"
 msgstr "بروزرسانی خودکار"
 
@@ -97,8 +100,14 @@ msgstr "کلیک، نمایش، جایگاه و روند هر صفحه، در و
 msgid "Competing pages"
 msgstr "صفحه‌های رقیب"
 
+msgid "Connect the Search Console Yar sheet to see the open tasks of every page here."
+msgstr "شیت سرچ کنسول‌یار را وصل کنید تا کارهای باز هر صفحه اینجا دیده شود."
+
 msgid "Connect the sheet"
 msgstr "اتصال شیت"
+
+msgid "Connected"
+msgstr "متصل"
 
 msgid "Connection"
 msgstr "اتصال"
@@ -163,11 +172,17 @@ msgstr "آدرس این سایت و کلید پایین را وارد کنید."
 msgid "Figures cover the last %s days of Search Console."
 msgstr "عددها مربوط به %s روز اخیر سرچ کنسول است."
 
+msgid "File upload"
+msgstr "آپلود فایل"
+
 msgid "Filled in. Save the post to keep it."
 msgstr "وارد شد. برای ماندن، نوشته را ذخیره کنید."
 
 msgid "Focus keyword"
 msgstr "کلمه‌ی کلیدی"
+
+msgid "Frequently asked questions"
+msgstr "سؤالات رایج"
 
 msgid "Full guide"
 msgstr "راهنمای کامل"
@@ -190,8 +205,14 @@ msgstr "کار باز دارد"
 msgid "Hello %s,"
 msgstr "سلام %s،"
 
+msgid "Help"
+msgstr "راهنما"
+
 msgid "How it works"
 msgstr "چطور کار می‌کند"
+
+msgid "How to connect the sheet"
+msgstr "اتصال شیت چطور است؟"
 
 msgid "Ideas are built from the queries; edit them before you use them. \"Use\" fills the field of Yoast SEO or Rank Math when one of them is active, otherwise it copies the text. Save the post afterwards."
 msgstr "پیشنهادها از روی کوئری‌ها ساخته شده‌اند؛ قبل از استفاده ویرایششان کنید. «استفاده» اگر Yoast SEO یا Rank Math فعال باشد فیلد آن را پر می‌کند، وگرنه متن را کپی می‌کند. بعد نوشته را ذخیره کنید."
@@ -310,6 +331,9 @@ msgstr "فیلد افزونه‌ی سئو پیدا نشد، پس متن کپی �
 msgid "None of your posts has open SEO tasks or a drop in Google this week."
 msgstr "این هفته هیچ‌کدام از نوشته‌های شما کار سئوی باز یا افت در گوگل ندارد."
 
+msgid "Not connected"
+msgstr "وصل نیست"
+
 msgid "Once a week, each author gets a short email with only their own posts that have open SEO tasks or are losing clicks, with links to edit them. Authors with nothing to do get no email."
 msgstr "هر هفته هر نویسنده یک ایمیل کوتاه می‌گیرد، فقط با نوشته‌های خودش که کار سئوی باز دارند یا کلیک از دست می‌دهند، با لینک ویرایش. نویسنده‌ای که کاری ندارد ایمیل نمی‌گیرد."
 
@@ -376,14 +400,14 @@ msgstr "ذخیره"
 msgid "Search Console Yar"
 msgstr "سرچ کنسول‌یار"
 
-msgid "Search Console Yar: connection"
-msgstr "سرچ کنسول‌یار: اتصال"
-
 msgid "Search Console: all"
 msgstr "سرچ کنسول: همه"
 
 msgid "Search clicks"
 msgstr "کلیک جستجو"
+
+msgid "Sections"
+msgstr "بخش‌ها"
 
 msgid "Send me a sample"
 msgstr "یک نمونه برای من بفرست"
@@ -429,6 +453,9 @@ msgstr "ایمیل فرستاده نشد. بررسی کنید سایت بتوا�
 
 msgid "The sheet analyses Search Console"
 msgstr "شیت، سرچ کنسول را تحلیل می‌کند"
+
+msgid "The sheet sends the data to this site; the site never calls Google."
+msgstr "شیت داده را به این سایت می‌فرستد؛ سایت هیچ‌وقت به گوگل وصل نمی‌شود."
 
 msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
 msgstr "بروزرسانی از گیت‌هاب دانلود نشد: اتصال سرور شما به گیت‌هاب کند است یا بسته شده. چند دقیقه‌ی دیگر دوباره امتحان کنید."
@@ -483,6 +510,9 @@ msgstr "استفاده به‌عنوان عنوان سئو"
 
 msgid "Use as meta description"
 msgstr "استفاده به‌عنوان توضیحات متا"
+
+msgid "Weekly email"
+msgstr "ایمیل هفتگی"
 
 msgid "Weekly email to authors"
 msgstr "ایمیل هفتگی به نویسنده‌ها"
