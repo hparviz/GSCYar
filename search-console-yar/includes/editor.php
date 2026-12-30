@@ -96,7 +96,7 @@ function scyar_render_panel( $post ) {
 			if ( ! empty( $c['lv'] ) ) {
 				echo '<span class="scyar-muted">' . esc_html( $c['lv'] ) . '</span> ';
 			}
-			echo ( is_rtl() ? '← ' : '→ ' ) . implode( '، ', array_map( 'scyar_path_link', $others ) ) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo wp_kses_post( ( is_rtl() ? '← ' : '→ ' ) . implode( '، ', array_map( 'scyar_path_link', $others ) ) . '</li>' );
 		}
 		echo '</ul></div>';
 	}
@@ -116,7 +116,7 @@ function scyar_render_panel( $post ) {
 				continue;
 			}
 			$badge = 2 === $in ? '<span class="scyar-ok">✓ ' . esc_html__( 'exact', 'search-console-yar' ) . '</span>' : ( 1 === $in ? '<span class="scyar-mid">◐ ' . esc_html__( 'words only', 'search-console-yar' ) . '</span>' : '<span class="scyar-no">✗ ' . esc_html__( 'missing', 'search-console-yar' ) . '</span>' );
-			echo '<tr><td>' . esc_html( $text ) . '</td><td>' . esc_html( number_format_i18n( isset( $q[1] ) ? $q[1] : 0 ) ) . '</td><td>' . esc_html( number_format_i18n( isset( $q[2] ) ? $q[2] : 0 ) ) . '</td><td>' . esc_html( isset( $q[3] ) && '' !== $q[3] ? number_format_i18n( (float) $q[3], 1 ) : '–' ) . '</td><td>' . $badge . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo wp_kses_post( '<tr><td>' . esc_html( $text ) . '</td><td>' . esc_html( number_format_i18n( isset( $q[1] ) ? $q[1] : 0 ) ) . '</td><td>' . esc_html( number_format_i18n( isset( $q[2] ) ? $q[2] : 0 ) ) . '</td><td>' . esc_html( isset( $q[3] ) && '' !== $q[3] ? number_format_i18n( (float) $q[3], 1 ) : '–' ) . '</td><td>' . $badge . '</td></tr>' );
 		}
 		echo '</tbody></table>';
 		if ( $missing ) {
@@ -143,7 +143,7 @@ function scyar_render_panel( $post ) {
 		echo '<h3>' . esc_html__( 'Internal links to add in this page', 'search-console-yar' ) . '</h3><ul class="scyar-links">';
 		foreach ( $p['lo'] as $l ) {
 			$html = isset( $l['h'] ) ? (string) $l['h'] : '';
-			echo '<li><div><strong>' . esc_html( isset( $l['a'] ) ? $l['a'] : '' ) . '</strong> ' . ( is_rtl() ? '←' : '→' ) . ' ' . scyar_path_link( isset( $l['to'] ) ? $l['to'] : '' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo wp_kses_post( '<li><div><strong>' . esc_html( isset( $l['a'] ) ? $l['a'] : '' ) . '</strong> ' . ( is_rtl() ? '←' : '→' ) . ' ' . scyar_path_link( isset( $l['to'] ) ? $l['to'] : '' ) . '</div>' );
 			$present = '' !== $html && false !== strpos( rawurldecode( $post->post_content ), rawurldecode( scyar_href_of( $html ) ) );
 			if ( $present ) {
 				echo '<div class="scyar-ok">✓ ' . esc_html__( 'Already linked in the text', 'search-console-yar' ) . '</div>';
@@ -163,7 +163,7 @@ function scyar_render_panel( $post ) {
 	if ( ! empty( $p['li'] ) ) {
 		echo '<h3>' . esc_html__( 'Pages that should link here', 'search-console-yar' ) . '</h3><ul class="scyar-list">';
 		foreach ( $p['li'] as $l ) {
-			echo '<li>' . scyar_path_link( isset( $l['from'] ) ? $l['from'] : '' ) . ' — ' . esc_html__( 'anchor:', 'search-console-yar' ) . ' <strong>' . esc_html( isset( $l['a'] ) ? $l['a'] : '' ) . '</strong></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo wp_kses_post( '<li>' . scyar_path_link( isset( $l['from'] ) ? $l['from'] : '' ) . ' — ' . esc_html__( 'anchor:', 'search-console-yar' ) . ' <strong>' . esc_html( isset( $l['a'] ) ? $l['a'] : '' ) . '</strong></li>' );
 		}
 		echo '</ul>';
 	}

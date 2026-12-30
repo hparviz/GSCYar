@@ -53,10 +53,10 @@ function scyar_register_routes() {
  * @return true|WP_Error
  */
 function scyar_rest_auth( $req ) {
-	$given = (string) $req->get_header( 'x_scyar_key' );
+	$given = sanitize_text_field( (string) $req->get_header( 'x_scyar_key' ) );
 	if ( '' === $given ) {
 		$json  = $req->get_json_params();
-		$given = is_array( $json ) && isset( $json['key'] ) ? (string) $json['key'] : '';
+		$given = is_array( $json ) && isset( $json['key'] ) && is_string( $json['key'] ) ? sanitize_text_field( $json['key'] ) : '';
 	}
 	$key = (string) get_option( 'scyar_key' );
 	if ( '' === $key || '' === $given || ! hash_equals( $key, $given ) ) {
@@ -111,6 +111,7 @@ function scyar_rest_pending() {
  */
 function scyar_rest_push( $req ) {
 	$b     = $req->get_json_params();
+	$b     = is_array( $b ) ? $b : array();
 	$batch = isset( $b['batch'] ) ? preg_replace( '/[^A-Za-z0-9\-]/', '', (string) $b['batch'] ) : '';
 	$part  = isset( $b['part'] ) ? (int) $b['part'] : -1;
 	$parts = isset( $b['parts'] ) ? (int) $b['parts'] : 0;
@@ -118,11 +119,13 @@ function scyar_rest_push( $req ) {
 		return new WP_Error( 'scyar_bad_body', 'Bad request body.', array( 'status' => 400 ) );
 	}
 	if ( 0 === $part ) {
-		set_transient( 'scyar_push_site', isset( $b['site'] ) && is_array( $b['site'] ) ? $b['site'] : array(), HOUR_IN_SECONDS );
+		set_transient( 'scyar_push_site', isset( $b['site'] ) && is_array( $b['site'] ) ? scyar_clean( $b['site'] ) : array(), HOUR_IN_SECONDS );
 		if ( ! empty( $b['ack'] ) && is_array( $b['ack'] ) ) {
 			$marks = scyar_done_marks();
 			foreach ( $b['ack'] as $k ) {
-				unset( $marks[ (string) $k ] );
+				if ( is_string( $k ) ) {
+					unset( $marks[ scyar_clean_ref( $k ) ] );
+				}
 			}
 			update_option( 'scyar_done', $marks, false );
 		}

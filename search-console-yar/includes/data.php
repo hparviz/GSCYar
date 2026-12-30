@@ -144,6 +144,70 @@ function scyar_is_closed( $status ) {
 }
 
 /**
+ * Sanitizes data decoded from the sheet's JSON (push body or uploaded file), recursively.
+ * Keys keep only [a-z0-9_]; numbers and booleans keep their type; text goes through
+ * sanitize_text_field, except "h" (a ready HTML link) which allows only <a href title rel target>.
+ *
+ * @param mixed  $value Decoded value.
+ * @param string $key   Key of the value in its parent.
+ * @param int    $depth Nesting depth.
+ * @return mixed
+ */
+function scyar_clean( $value, $key = '', $depth = 0 ) {
+	if ( is_array( $value ) ) {
+		if ( $depth > 6 ) {
+			return array();
+		}
+		$out = array();
+		foreach ( $value as $k => $v ) {
+			$k         = is_int( $k ) ? $k : preg_replace( '/[^a-z0-9_]/', '', strtolower( (string) $k ) );
+			$out[ $k ] = scyar_clean( $v, is_int( $k ) ? $key : $k, $depth + 1 );
+		}
+		return $out;
+	}
+	if ( is_int( $value ) || is_float( $value ) || is_bool( $value ) || null === $value ) {
+		return $value;
+	}
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+	if ( 'h' === $key ) {
+		return wp_kses(
+			$value,
+			array(
+				'a' => array(
+					'href'   => true,
+					'title'  => true,
+					'rel'    => true,
+					'target' => true,
+				),
+			)
+		);
+	}
+	if ( 'u' === $key || 'sheet' === $key ) {
+		return esc_url_raw( $value );
+	}
+	if ( in_array( $key, array( 'k', 'p', 'to', 'from' ), true ) ) {
+		return scyar_clean_ref( $value );
+	}
+	return sanitize_text_field( $value );
+}
+
+/**
+ * Sanitizes a task key or page path. Like sanitize_text_field (valid UTF-8, no tags, no line
+ * breaks), but keeps percent signs, which sanitize_text_field would strip from paths and keys.
+ *
+ * @param string $value Raw value.
+ * @return string
+ */
+function scyar_clean_ref( $value ) {
+	$value = wp_check_invalid_utf8( (string) $value );
+	$value = wp_strip_all_tags( $value, true );
+	$value = preg_replace( '/[\x00-\x1F\x7F]+/', '', $value );
+	return trim( mb_substr( $value, 0, 2000 ) );
+}
+
+/**
  * Writes one part of a sync. Rows become visible only after the last part.
  *
  * @param string $batch Batch id.
@@ -155,7 +219,11 @@ function scyar_import_pages( $batch, $pages ) {
 	$table = esc_sql( scyar_table() );
 	$n     = 0;
 	foreach ( (array) $pages as $p ) {
-		if ( ! is_array( $p ) || empty( $p['p'] ) ) {
+		if ( ! is_array( $p ) ) {
+			continue;
+		}
+		$p = scyar_clean( $p );
+		if ( empty( $p['p'] ) ) {
 			continue;
 		}
 		$path  = scyar_norm_path( $p['p'] );
@@ -209,7 +277,7 @@ function scyar_finish_batch( $batch, $site, $via ) {
 	$table = esc_sql( scyar_table() );
 	$count = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE batch = %s", $batch ) ); // phpcs:ignore WordPress.DB
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE batch <> %s", $batch ) ); // phpcs:ignore WordPress.DB
-	$site = is_array( $site ) ? $site : array();
+	$site = is_array( $site ) ? scyar_clean( $site ) : array();
 	update_option(
 		'scyar_meta',
 		array(
@@ -249,6 +317,40 @@ function scyar_row_for_post( $post_id ) {
 		}
 	}
 	return $row ? $row : null;
+}
+
+/**
+ * Finds a task of the live data by page and key.
+ *
+ * @param string $path    Normalized page path.
+ * @param int    $post_id Post id (used when the path does not match).
+ * @param string $given   Task key as posted (sanitized).
+ * @return array|null Array with k (stored key) and path, or null.
+ */
+function scyar_find_task( $path, $post_id, $given ) {
+	global $wpdb;
+	$meta = scyar_meta();
+	if ( empty( $meta['batch'] ) ) {
+		return null;
+	}
+	$table = esc_sql( scyar_table() );
+	$row   = $wpdb->get_row( $wpdb->prepare( "SELECT path, data FROM {$table} WHERE batch = %s AND path_hash = %s LIMIT 1", $meta['batch'], md5( $path ) ) ); // phpcs:ignore WordPress.DB
+	if ( ! $row && $post_id ) {
+		$row = scyar_row_for_post( $post_id );
+	}
+	$data = $row ? json_decode( $row->data, true ) : null;
+	if ( ! is_array( $data ) || empty( $data['t'] ) || ! is_array( $data['t'] ) ) {
+		return null;
+	}
+	foreach ( $data['t'] as $t ) {
+		if ( isset( $t['k'] ) && '' !== $t['k'] && sanitize_text_field( $t['k'] ) === $given ) {
+			return array(
+				'k'    => (string) $t['k'],
+				'path' => $row->path,
+			);
+		}
+	}
+	return null;
 }
 
 /**

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds search-console-yar/languages/*.po/.mo from the strings in the PHP files.
+"""Builds languages/*.po/.mo (Persian language pack, kept outside the plugin folder) from the PHP strings.
 
 Persian translations live in bin/fa_IR.json (msgid -> msgstr). Run with --check in CI to fail
 when a string in the code has no translation.
@@ -35,7 +35,7 @@ def main():
     hdr = ('Project-Id-Version: Search Console Yar\nLanguage: fa_IR\nMIME-Version: 1.0\n'
            'Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n')
     esc = lambda s: s.replace('\\', '\\\\').replace('"', '\\"')
-    base = os.path.join(PLUGIN, 'languages', DOMAIN + '-fa_IR')
+    base = os.path.join(ROOT, 'languages', DOMAIN + '-fa_IR')
     with open(base + '.po', 'w', encoding='utf-8') as f:
         f.write('msgid ""\nmsgstr ""\n' + ''.join('"%s\\n"\n' % esc(l) for l in hdr.strip().split('\n')) + '\n')
         for k in sorted(T):

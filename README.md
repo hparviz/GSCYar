@@ -53,7 +53,9 @@ Site Kit گوگل و افزونه‌های سئو هم رتبه و کلیک را
 2. در پیشخوان وردپرس به **افزونه‌ها ← افزودن ← بارگذاری افزونه** بروید.
 3. فایل را انتخاب کنید و «هم‌اکنون نصب کن» و بعد «فعال‌سازی افزونه» را بزنید.
 
-منوی «سرچ کنسول‌یار» به پیشخوان اضافه می‌شود. اگر وردپرس فارسی باشد، متن‌های افزونه هم فارسی است.
+منوی «سرچ کنسول‌یار» به پیشخوان اضافه می‌شود.
+
+**ترجمه‌ی فارسی:** طبق قوانین مخزن وردپرس، فایل ترجمه داخل خود افزونه نیست. تا وقتی افزونه در مخزن وردپرس منتشر شود و ترجمه‌اش از translate.wordpress.org برسد، فایل **search-console-yar-fa_IR.zip** را هم از همان Release بگیرید، از حالت فشرده خارج کنید و دو فایل `.po` و `.mo` را در پوشه‌ی `wp-content/languages/plugins/` سایت بگذارید. بعد از آن، اگر زبان وردپرس فارسی باشد، متن‌های افزونه فارسی است.
 
 > این افزونه به **شیت سرچ کنسول‌یار** نیاز دارد؛ خودش سرچ کنسول را نمی‌خواند. برای تهیه‌ی شیت به [hparviz.ir](https://hparviz.ir) سر بزنید.
 
@@ -211,8 +213,8 @@ search-console-yar/    the plugin (what the zip contains)
   includes/            data.php (table, import, matching), rest.php, admin.php (pages, AJAX),
                        editor.php (panel), columns.php (list columns and filters)
   assets/              admin.css, admin.js
-  languages/           Persian .po/.mo (built by bin/i18n.py)
-bin/build.sh           builds search-console-yar.zip
+languages/             Persian language pack .po/.mo (outside the plugin; built by bin/i18n.py)
+bin/build.sh           builds search-console-yar.zip and search-console-yar-fa_IR.zip
 bin/i18n.py            builds the .po/.mo from bin/fa_IR.json; --check fails on untranslated strings
 tests/php/run.php      unit tests for path matching and the "in the text" check
 docs/images/           screenshots
@@ -234,7 +236,7 @@ composer install && vendor/bin/phpcs
 </div>
 
 - با هر push و PR، GitHub Actions بررسی سینتکس PHP (۷.۴ تا ۸.۴)، تست‌های واحد، کامل بودن ترجمه، استاندارد کدنویسی وردپرس و Plugin Check وردپرس‌دات‌اورگ را اجرا می‌کند.
-- انتشار: با push یک تگ مثل `v1.0.0`، نسخه‌ی افزونه با تگ چک می‌شود و `search-console-yar.zip` در Release همان تگ منتشر می‌شود. ساخت محلی: `bash bin/build.sh`
+- انتشار: کافی است نسخه را در هدر افزونه، `SCYAR_VERSION` و `Stable tag` بالا ببرید و در main push کنید؛ گردش‌کار Release تگ `v<نسخه>` را می‌سازد و `search-console-yar.zip` و بسته‌ی زبان `search-console-yar-fa_IR.zip` را منتشر می‌کند. ساخت محلی: `bash bin/build.sh`
 - ترجمه: متن‌های کد انگلیسی‌اند (برای وردپرس‌دات‌اورگ). بعد از تغییر هر متن، ترجمه‌اش را در `bin/fa_IR.json` بنویسید و `python3 bin/i18n.py` را اجرا کنید.
 
 ---

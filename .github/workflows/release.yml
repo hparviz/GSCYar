@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes a GitHub release with search-console-yar.zip whenever the plugin version on main has no
+# Publishes a GitHub release with search-console-yar.zip and the Persian language pack whenever the plugin version on main has no
 # release yet (the tag v<version> is created by the release). Pushing a tag v* works too.
 on:
   push:
@@ -69,7 +69,7 @@ jobs:
           TAG: ${{ steps.v.outputs.tag }}
         run: |
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$TAG" search-console-yar.zip --clobber -R "$GITHUB_REPOSITORY"
+            gh release upload "$TAG" search-console-yar.zip search-console-yar-fa_IR.zip --clobber -R "$GITHUB_REPOSITORY"
           else
-            gh release create "$TAG" search-console-yar.zip --target "$GITHUB_SHA" --title "Search Console Yar ${TAG#v}" --notes-file notes.md -R "$GITHUB_REPOSITORY"
+            gh release create "$TAG" search-console-yar.zip search-console-yar-fa_IR.zip --target "$GITHUB_SHA" --title "Search Console Yar ${TAG#v}" --notes-file notes.md -R "$GITHUB_REPOSITORY"
           fi

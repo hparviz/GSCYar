@@ -4,7 +4,7 @@ Tags: search console, seo, internal links, cannibalization, keywords
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,11 @@ All public post types, including WooCommerce products. Developers can change the
 Its table and settings are removed.
 
 == Changelog ==
+
+= 1.0.1 =
+* All data received from the sheet (push or file) is sanitized before it is stored.
+* Done buttons accept only tasks the sheet sent for that page.
+* Translation files are no longer bundled; translations come from translate.wordpress.org.
 
 = 1.0.0 =
 * First release: editor panel, open tasks with Done sync, list columns and filters, open tasks page, manual file upload.

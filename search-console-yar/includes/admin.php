@@ -65,14 +65,21 @@ add_action( 'wp_ajax_scyar_done', 'scyar_ajax_done' );
  */
 function scyar_ajax_done() {
 	check_ajax_referer( 'scyar_done', 'nonce' );
-	$key     = isset( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
+	$given   = isset( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
 	$path    = isset( $_POST['path'] ) ? scyar_norm_path( sanitize_text_field( wp_unslash( $_POST['path'] ) ) ) : '';
 	$post_id = isset( $_POST['post'] ) ? absint( $_POST['post'] ) : 0;
 	$undo    = ! empty( $_POST['undo'] );
 	$ok      = $post_id ? current_user_can( 'edit_post', $post_id ) : current_user_can( 'edit_others_posts' );
-	if ( ! $ok || '' === $key ) {
+	if ( ! $ok || '' === $given ) {
 		wp_send_json_error( null, 403 );
 	}
+	// Only keys of tasks the sheet sent for this page are accepted; the stored key is used as is.
+	$task = scyar_find_task( $path, $post_id, $given );
+	if ( ! $task ) {
+		wp_send_json_error( null, 404 );
+	}
+	$key  = $task['k'];
+	$path = $task['path'];
 	scyar_set_done( $key, $path, $undo );
 	wp_send_json_success();
 }
@@ -202,11 +209,18 @@ function scyar_page_settings() {
  * @return string Notice.
  */
 function scyar_handle_import() {
-	// Nonce is checked by the caller.
-	if ( empty( $_FILES['scyar_file']['tmp_name'] ) || ! is_uploaded_file( $_FILES['scyar_file']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security
+	// Nonce and capability are checked by the caller. tmp_name is a path PHP created for the upload,
+	// checked with is_uploaded_file(); it is not unslashed because that would break Windows paths.
+	$tmp  = isset( $_FILES['scyar_file']['tmp_name'] ) ? (string) $_FILES['scyar_file']['tmp_name'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput, WordPress.Security.NonceVerification
+	$name = isset( $_FILES['scyar_file']['name'] ) ? sanitize_file_name( wp_unslash( $_FILES['scyar_file']['name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$size = isset( $_FILES['scyar_file']['size'] ) ? absint( $_FILES['scyar_file']['size'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( '' === $tmp || ! is_uploaded_file( $tmp ) ) {
 		return __( 'No file was uploaded.', 'search-console-yar' );
 	}
-	$raw  = file_get_contents( $_FILES['scyar_file']['tmp_name'] ); // phpcs:ignore WordPress.Security, WordPress.WP.AlternativeFunctions
+	if ( 'json' !== strtolower( pathinfo( $name, PATHINFO_EXTENSION ) ) || $size > 50 * MB_IN_BYTES ) {
+		return __( 'This is not a Search Console Yar data file.', 'search-console-yar' );
+	}
+	$raw  = file_get_contents( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local uploaded file, not a remote URL.
 	$json = json_decode( (string) $raw, true );
 	if ( ! is_array( $json ) || ! isset( $json['format'] ) || 'scyar-1' !== $json['format'] || empty( $json['pages'] ) || ! is_array( $json['pages'] ) ) {
 		return __( 'This is not a Search Console Yar data file.', 'search-console-yar' );
@@ -215,7 +229,7 @@ function scyar_handle_import() {
 	foreach ( array_chunk( $json['pages'], 200 ) as $chunk ) {
 		scyar_import_pages( $batch, $chunk );
 	}
-	scyar_finish_batch( $batch, isset( $json['site'] ) ? $json['site'] : array(), 'file' );
+	scyar_finish_batch( $batch, isset( $json['site'] ) && is_array( $json['site'] ) ? scyar_clean( $json['site'] ) : array(), 'file' );
 	/* translators: %s: number of pages */
 	return sprintf( __( 'Data for %s pages was imported.', 'search-console-yar' ), number_format_i18n( count( $json['pages'] ) ) );
 }
@@ -265,7 +279,7 @@ function scyar_page_tasks() {
 	}
 	foreach ( (array) $rows as $row ) {
 		$p = json_decode( $row->data, true );
-		echo '<div class="scyar-taskpage"><div class="scyar-taskpage-head">' . scyar_page_link( $row ) . ' <span class="scyar-muted">' . // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<div class="scyar-taskpage"><div class="scyar-taskpage-head">' . wp_kses_post( scyar_page_link( $row ) ) . ' <span class="scyar-muted">' .
 			esc_html(
 				/* translators: %s: number of clicks */
 				sprintf( __( '+%s clicks/month possible', 'search-console-yar' ), number_format_i18n( $row->task_gain ) )
@@ -281,7 +295,7 @@ function scyar_page_tasks() {
 	} else {
 		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Page', 'search-console-yar' ) . '</th><th>' . esc_html__( 'Clicks', 'search-console-yar' ) . '</th><th>' . esc_html__( 'Change per month', 'search-console-yar' ) . '</th><th>' . esc_html__( 'Position', 'search-console-yar' ) . '</th></tr></thead><tbody>';
 		foreach ( $drops as $row ) {
-			echo '<tr><td>' . scyar_page_link( $row ) . '</td><td>' . esc_html( number_format_i18n( $row->clicks ) ) . '</td><td>' . scyar_delta( $row->d_clicks, false ) . '</td><td>' . esc_html( number_format_i18n( $row->position, 1 ) ) . ' ' . scyar_delta( $row->d_pos, true ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo wp_kses_post( '<tr><td>' . scyar_page_link( $row ) . '</td><td>' . esc_html( number_format_i18n( $row->clicks ) ) . '</td><td>' . scyar_delta( $row->d_clicks, false ) . '</td><td>' . esc_html( number_format_i18n( $row->position, 1 ) ) . ' ' . scyar_delta( $row->d_pos, true ) . '</td></tr>' );
 		}
 		echo '</tbody></table>';
 	}
