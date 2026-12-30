@@ -36,7 +36,7 @@ add_action( 'admin_enqueue_scripts', 'scyar_admin_assets' );
  * @param string $hook Current admin page.
  */
 function scyar_admin_assets( $hook ) {
-	$ours = in_array( $hook, array( 'post.php', 'post-new.php', 'edit.php' ), true ) || false !== strpos( $hook, 'scyar' );
+	$ours = in_array( $hook, array( 'post.php', 'post-new.php', 'edit.php', 'index.php', 'edit-tags.php', 'term.php' ), true ) || false !== strpos( $hook, 'scyar' );
 	if ( ! $ours ) {
 		return;
 	}
@@ -46,14 +46,22 @@ function scyar_admin_assets( $hook ) {
 		'scyar-admin',
 		'scyarL10n',
 		array(
-			'ajax'    => admin_url( 'admin-ajax.php' ),
-			'nonce'   => wp_create_nonce( 'scyar_done' ),
-			'done'    => __( 'Done', 'search-console-yar' ),
-			'undo'    => __( 'Undo', 'search-console-yar' ),
-			'marked'  => __( 'Marked done. It will be recorded in the sheet on the next sync.', 'search-console-yar' ),
-			'copied'  => __( 'Copied', 'search-console-yar' ),
-			'error'   => __( 'Could not save. Please reload the page and try again.', 'search-console-yar' ),
-			'confirm' => __( 'Create a new key? The sheet will stop connecting until you enter the new key there.', 'search-console-yar' ),
+			'ajax'      => admin_url( 'admin-ajax.php' ),
+			'nonce'     => wp_create_nonce( 'scyar_done' ),
+			'done'      => __( 'Done', 'search-console-yar' ),
+			'undo'      => __( 'Undo', 'search-console-yar' ),
+			'marked'    => __( 'Marked done. It will be recorded in the sheet on the next sync.', 'search-console-yar' ),
+			'copied'    => __( 'Copied', 'search-console-yar' ),
+			'error'     => __( 'Could not save. Please reload the page and try again.', 'search-console-yar' ),
+			'confirm'   => __( 'Create a new key? The sheet will stop connecting until you enter the new key there.', 'search-console-yar' ),
+			'noKw'      => __( 'No page of the site gets impressions for this keyword yet. Good to go.', 'search-console-yar' ),
+			'kwHead'    => __( 'These pages already get impressions for it:', 'search-console-yar' ),
+			/* translators: 1: page, 2: query, 3: impressions, 4: clicks, 5: position */
+			'kwRow'     => __( '%1$s for "%2$s": %3$s impressions, %4$s clicks, position %5$s', 'search-console-yar' ),
+			'inserted'  => __( 'Link added. Save the post to keep it.', 'search-console-yar' ),
+			'notFound'  => __( 'The anchor text was not found in the text (outside existing links). Copy the HTML and add it by hand.', 'search-console-yar' ),
+			'applied'   => __( 'Filled in. Save the post to keep it.', 'search-console-yar' ),
+			'copiedSeo' => __( 'No supported SEO plugin field was found, so the text was copied. Paste it in your SEO plugin.', 'search-console-yar' ),
 		)
 	);
 }
@@ -122,6 +130,13 @@ function scyar_page_settings() {
 		} elseif ( 'checkupdate' === $action && function_exists( 'scyar_updater_refresh' ) ) {
 			$rel    = scyar_updater_refresh();
 			$notice = ! $rel ? __( 'GitHub could not be reached. Please try again later.', 'search-console-yar' ) : ( version_compare( $rel['version'], SCYAR_VERSION, '>' ) ? __( 'A new version is available. Update it on the Plugins page.', 'search-console-yar' ) : __( 'You have the latest version.', 'search-console-yar' ) );
+		} elseif ( 'digest' === $action ) {
+			$on = ! empty( $_POST['scyar_digest'] );
+			update_option( 'scyar_digest', $on ? 1 : 0, false );
+			scyar_digest_schedule();
+			$notice = $on ? __( 'The weekly email to authors is on.', 'search-console-yar' ) : __( 'The weekly email to authors is off.', 'search-console-yar' );
+		} elseif ( 'digesttest' === $action ) {
+			$notice = scyar_send_digest( get_current_user_id() ) ? __( 'A sample email was sent to you.', 'search-console-yar' ) : __( 'The email could not be sent. Check that this site can send email.', 'search-console-yar' );
 		} elseif ( 'clear' === $action ) {
 			global $wpdb;
 			$table = esc_sql( scyar_table() );
@@ -193,6 +208,31 @@ function scyar_page_settings() {
 				<input type="file" name="scyar_file" accept=".json,application/json" required>
 				<button type="submit" class="button button-primary"><?php esc_html_e( 'Upload', 'search-console-yar' ); ?></button>
 			</form>
+		</div>
+
+		<div class="scyar-card">
+			<h2><?php esc_html_e( 'Weekly email to authors', 'search-console-yar' ); ?></h2>
+			<p><?php esc_html_e( 'Once a week, each author gets a short email with only their own posts that have open SEO tasks or are losing clicks, with links to edit them. Authors with nothing to do get no email.', 'search-console-yar' ); ?></p>
+			<form method="post" class="scyar-inline">
+				<?php wp_nonce_field( 'scyar_settings' ); ?>
+				<input type="hidden" name="scyar_action" value="digest">
+				<label><input type="checkbox" name="scyar_digest" value="1" <?php checked( (bool) get_option( 'scyar_digest' ) ); ?>> <?php esc_html_e( 'Send the weekly email', 'search-console-yar' ); ?></label>
+				<button type="submit" class="button"><?php esc_html_e( 'Save', 'search-console-yar' ); ?></button>
+			</form>
+			<form method="post" class="scyar-inline">
+				<?php wp_nonce_field( 'scyar_settings' ); ?>
+				<input type="hidden" name="scyar_action" value="digesttest">
+				<button type="submit" class="button"><?php esc_html_e( 'Send me a sample', 'search-console-yar' ); ?></button>
+			</form>
+			<?php $scyar_next = wp_next_scheduled( 'scyar_weekly_digest' ); ?>
+			<?php if ( $scyar_next ) : ?>
+				<p class="description">
+				<?php
+				/* translators: %s: date and time */
+				echo esc_html( sprintf( __( 'Next email: %s', 'search-console-yar' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $scyar_next ) ) );
+				?>
+				</p>
+			<?php endif; ?>
 		</div>
 
 		<div class="scyar-card">
@@ -294,6 +334,12 @@ function scyar_page_link( $row ) {
 	if ( $row->post_id && current_user_can( 'edit_post', $row->post_id ) ) {
 		$title = get_the_title( $row->post_id );
 		return '<a href="' . esc_url( get_edit_post_link( $row->post_id ) ) . '"><strong>' . esc_html( $title ? $title : $label ) . '</strong></a><br><span class="scyar-path">' . esc_html( $label ) . '</span>';
+	}
+	if ( ! empty( $row->term_id ) && current_user_can( 'edit_term', (int) $row->term_id ) ) {
+		$term = get_term( (int) $row->term_id );
+		if ( $term && ! is_wp_error( $term ) ) {
+			return '<a href="' . esc_url( get_edit_term_link( $term ) ) . '"><strong>' . esc_html( $term->name ) . '</strong></a><br><span class="scyar-path">' . esc_html( $label ) . '</span>';
+		}
 	}
 	return '<a href="' . esc_url( $row->url ? $row->url : home_url( $row->path ) ) . '" target="_blank" rel="noopener"><span class="scyar-path">' . esc_html( $label ) . '</span></a>';
 }

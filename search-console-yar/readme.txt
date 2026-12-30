@@ -4,7 +4,7 @@ Tags: search console, seo, internal links, cannibalization, keywords
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,19 @@ Search Console Yar is a Google Sheets tool that analyzes Search Console data: ra
 * Search clicks, position and open tasks columns, sortable.
 * Filters for dropping pages, pages with open tasks, pages with the most clicks and pages with no search data.
 
-**A site-wide "Open tasks" page** sorted by the estimated extra clicks.
+**A site-wide "Open tasks" page** sorted by the estimated extra clicks, and a **dashboard widget** with dropping pages.
+
+**In the block editor sidebar** a short summary, and **before publishing** a check whether other pages already rank for the focus keyword.
+
+**One-click internal links**: the suggested link is added on the anchor text in the content.
+
+**Title and meta description ideas** for page-one pages with a low CTR. With Yoast SEO or Rank Math, one click fills their field.
+
+**Categories, tags and product categories** get the same panel and a clicks column.
+
+**Content edits are measured**: when a page with data is edited, the sheet records it as an event and shows its effect.
+
+**Optional weekly email** to each author with only their own posts that need work.
 
 = How the data gets here =
 
@@ -63,6 +75,16 @@ All public post types, including WooCommerce products. Developers can change the
 Its table and settings are removed.
 
 == Changelog ==
+
+= 1.3.0 =
+* Block editor sidebar: clicks, position, CTR, open tasks and what to fix, without scrolling to the panel.
+* "Insert in the text": adds a suggested internal link on the anchor text in one click (block and classic editor).
+* Before you publish: checks whether other pages of the site already get impressions for the focus keyword.
+* Content edits of pages with data are sent to the sheet, which records them as events to measure their effect.
+* Title and meta description ideas for page-one pages with a low CTR, with a button that fills Yoast SEO or Rank Math.
+* Dashboard widget with dropping pages and the most valuable open tasks.
+* The panel and a clicks column for categories, tags and other taxonomy archives.
+* Optional weekly email to each author with their own posts that need work.
 
 = 1.2.0 =
 * Updates card on the Connection page with the installed version.

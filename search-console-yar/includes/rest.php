@@ -78,6 +78,7 @@ function scyar_rest_ping() {
 		'home'    => home_url( '/' ),
 		'synced'  => isset( $meta['synced'] ) ? (int) $meta['synced'] : 0,
 		'pending' => count( scyar_done_marks() ),
+		'edits'   => count( scyar_edits() ),
 	);
 }
 
@@ -97,9 +98,22 @@ function scyar_rest_pending() {
 			'by' => $user ? $user->display_name : '',
 		);
 	}
+	$edits = array();
+	foreach ( scyar_edits() as $key => $e ) {
+		$user    = ! empty( $e['u'] ) ? get_userdata( (int) $e['u'] ) : null;
+		$edits[] = array(
+			'k'  => (string) $key,
+			'd'  => isset( $e['d'] ) ? $e['d'] : '',
+			'p'  => isset( $e['p'] ) ? $e['p'] : '',
+			't'  => isset( $e['t'] ) ? $e['t'] : '',
+			'n'  => isset( $e['n'] ) ? (int) $e['n'] : 1,
+			'by' => $user ? $user->display_name : '',
+		);
+	}
 	return array(
-		'ok'   => true,
-		'done' => $out,
+		'ok'    => true,
+		'done'  => $out,
+		'edits' => $edits,
 	);
 }
 
@@ -122,12 +136,14 @@ function scyar_rest_push( $req ) {
 		set_transient( 'scyar_push_site', isset( $b['site'] ) && is_array( $b['site'] ) ? scyar_clean( $b['site'] ) : array(), HOUR_IN_SECONDS );
 		if ( ! empty( $b['ack'] ) && is_array( $b['ack'] ) ) {
 			$marks = scyar_done_marks();
+			$edits = scyar_edits();
 			foreach ( $b['ack'] as $k ) {
 				if ( is_string( $k ) ) {
-					unset( $marks[ scyar_clean_ref( $k ) ] );
+					unset( $marks[ scyar_clean_ref( $k ) ], $edits[ scyar_clean_ref( $k ) ] );
 				}
 			}
 			update_option( 'scyar_done', $marks, false );
+			update_option( 'scyar_edits', $edits, false );
 		}
 	}
 	$n    = scyar_import_pages( $batch, $b['pages'] );

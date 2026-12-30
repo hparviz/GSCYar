@@ -24,6 +24,7 @@
 - [۵. ستون‌ها و فیلترهای فهرست نوشته‌ها](#columns)
 - [۶. وقتی هاست درخواست گوگل را می‌بندد](#manual)
 - [۷. حریم خصوصی و امنیت](#privacy)
+- [۸. ابزارهای ویرایشگر، پیشخوان و ایمیل](#more)
 - [سؤالات رایج](#faq)
 - [برای توسعه‌دهندگان](#developers)
 - [سازنده](#author)
@@ -167,6 +168,21 @@ Site Kit گوگل و افزونه‌های سئو هم رتبه و کلیک را
 
 ---
 
+<a id="more"></a>
+
+## ۸. ابزارهای ویرایشگر، پیشخوان و ایمیل (نسخه‌ی 1.3)
+
+- **ستون کناری ویرایشگر بلوکی:** در تب «نوشته» یک بخش «سرچ کنسول‌یار» هست: کلیک، جایگاه و CTR با تغییر ماهانه، کارهای باز همین صفحه، تعداد کوئری‌هایی که در متن نیامده‌اند، صفحه‌های رقیب و لینک‌های پیشنهادی. دکمه‌ی «نمایش پنل کامل» تا پنل پایین صفحه می‌رود و آن را باز می‌کند.
+- **درج لینک داخلی با یک کلیک:** کنار هر لینک پیشنهادی دکمه‌ی «درج در متن» هست. افزونه اولین جای متن انکر را که هنوز لینک نیست پیدا می‌کند و لینک را رویش می‌گذارد. «ي/ی»، «ك/ک» و نیم‌فاصله یکسان حساب می‌شوند. این دکمه در ویرایشگر بلوکی (پاراگراف، تیتر، فهرست، نقل‌قول و بلوک کلاسیک) و ویرایشگر کلاسیک کار می‌کند. بعد از آن نوشته را ذخیره کنید.
+- **بررسی قبل از انتشار:** برای نوشته‌ای که هنوز داده ندارد (پیش‌نویس یا تازه)، پنل کلمه‌ی کلیدی Yoast یا Rank Math، یا اگر نباشد عنوان نوشته، را می‌گیرد و نشان می‌دهد کدام صفحه‌های سایت همین حالا برای آن نمایش دارند. این کار جلوی ساختن کنیبالیزیشن را از اول می‌گیرد.
+- **ثبت خودکار ویرایش‌ها:** وقتی نوشته‌ی منتشرشده‌ای که داده‌ی سرچ کنسول دارد ویرایش شود (متن یا عنوان)، تاریخش نگه داشته می‌شود. اجرای بعدی شیت (نسخه‌ی ۱.۷۷.۱ به بعد) آن را با نوع «به‌روزرسانی محتوا» در تب «📌 رویدادها» ثبت می‌کند تا اثر ویرایش قبل و بعد سنجیده شود. هر صفحه در هر روز یک بار ثبت می‌شود.
+- **پیشنهاد عنوان و توضیحات متا:** برای صفحه‌های صفحه‌ی اول گوگل که CTR آن‌ها کمتر از انتظار است، پنل CTR فعلی، CTR مورد انتظار، کلیک از دست رفته و چند عنوان و یک توضیحات پیشنهادی را نشان می‌دهد. دکمه‌ی «استفاده» فیلد Yoast SEO یا Rank Math را پر می‌کند. اگر هیچ‌کدام نصب نباشد، متن را کپی می‌کند.
+- **ابزارک پیشخوان:** کلیک کل، کارهای باز، صفحه‌های رو به افت، ۵ صفحه با بیشترین کلیک اضافه از کارهای باز و وضعیت آخرین ارسال.
+- **دسته، برچسب و دسته‌ی محصول:** صفحه‌های آرشیو هم مثل نوشته‌ها به داده وصل می‌شوند. همان پنل زیر فرم ویرایش دسته می‌آید و در فهرست دسته‌ها ستون «کلیک جستجو» اضافه می‌شود.
+- **ایمیل هفتگی به نویسنده‌ها (پیش‌فرض خاموش):** در **سرچ کنسول‌یار ← اتصال** روشن می‌شود. هر نویسنده فقط نوشته‌های خودش را که کار باز دارند یا افت کرده‌اند، با لینک ویرایش، دریافت می‌کند. دکمه‌ی «یک نمونه برای من بفرست» هم هست.
+
+---
+
 <a id="faq"></a>
 
 ## سؤالات رایج
@@ -209,7 +225,7 @@ REST API (همه با هدر `X-SCYAR-Key`):
 
 ```text
 GET  ?rest_route=/scyar/v1/ping      plugin version, home URL, last sync, pending done marks
-GET  ?rest_route=/scyar/v1/pending   tasks marked done in WordPress: [{k, d, p, by}]
+GET  ?rest_route=/scyar/v1/pending   done marks [{k, d, p, by}] and content edits [{k, d, p, t, n, by}]
 POST ?rest_route=/scyar/v1/push      {batch, part, parts, site, pages[], ack[]}; rows go live on the last part
 ```
 
@@ -224,9 +240,11 @@ search-console-yar/    the plugin = GitHub edition
   search-console-yar.php  header, constants, "other edition is active" guard
   readme.txt           WordPress.org readme
   includes/            plugin.php (loader), data.php (table, import, sanitizing, matching), rest.php,
-                       admin.php (pages, AJAX), editor.php (panel), columns.php (list columns, filters),
+                       admin.php (pages, AJAX), editor.php (panel, sidebar data, keyword check),
+                       columns.php (list columns, filters), terms.php (taxonomy panel and column),
+                       dashboard.php (widget), edits.php (edits log for the sheet), digest.php (weekly email),
                        other-edition.php, i18n.php + updater.php (GitHub edition only)
-  assets/              admin.css, admin.js
+  assets/              admin.css, admin.js (done, copy, insert link, SEO fields), sidebar.js (block editor)
   languages/           .pot, Persian .po/.mo (built by bin/i18n.py)
 bin/build.sh           builds dist/search-console-yar.zip (GitHub) and
                        dist/search-console-yar-wordpress-org.zip (no updater, no .po/.mo) + the Persian .po

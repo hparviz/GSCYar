@@ -6,6 +6,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: search-console-yar\n"
 
+msgid "%1$s for \"%2$s\": %3$s impressions, %4$s clicks, position %5$s"
+msgstr ""
+
 msgid "%1$s, position %2$s, about +%3$s clicks/month if it moves up"
 msgstr ""
 
@@ -21,10 +24,16 @@ msgstr ""
 msgid "A new version is available. Update it on the Plugins page."
 msgstr ""
 
+msgid "A sample email was sent to you."
+msgstr ""
+
 msgid "After that, every full run of the sheet sends fresh data here and picks up the tasks you marked done."
 msgstr ""
 
 msgid "All data was removed from this site."
+msgstr ""
+
+msgid "All open tasks"
 msgstr ""
 
 msgid "Already linked in the text"
@@ -39,6 +48,9 @@ msgstr ""
 msgid "Avg. position"
 msgstr ""
 
+msgid "Before you publish: is this keyword already taken?"
+msgstr ""
+
 msgid "CTR"
 msgstr ""
 
@@ -51,10 +63,19 @@ msgstr ""
 msgid "Changelog"
 msgstr ""
 
+msgid "Check"
+msgstr ""
+
 msgid "Check now"
 msgstr ""
 
+msgid "Check the focus keyword in the full panel before you publish."
+msgstr ""
+
 msgid "Clicks"
+msgstr ""
+
+msgid "Competing pages"
 msgstr ""
 
 msgid "Connect the sheet"
@@ -90,10 +111,16 @@ msgstr ""
 msgid "Create a new key? The sheet will stop connecting until you enter the new key there."
 msgstr ""
 
+msgid "Current title:"
+msgstr ""
+
 msgid "Data for %s pages was imported."
 msgstr ""
 
 msgid "Deleting the plugin also removes its table and settings."
+msgstr ""
+
+msgid "Description:"
 msgstr ""
 
 msgid "Done"
@@ -111,6 +138,12 @@ msgstr ""
 msgid "Figures cover the last %s days of Search Console."
 msgstr ""
 
+msgid "Filled in. Save the post to keep it."
+msgstr ""
+
+msgid "Focus keyword"
+msgstr ""
+
 msgid "GitHub could not be reached. Please try again later."
 msgstr ""
 
@@ -118,6 +151,12 @@ msgid "Google shows this page for these searches, but the words are not in the t
 msgstr ""
 
 msgid "Has open tasks"
+msgstr ""
+
+msgid "Hello %s,"
+msgstr ""
+
+msgid "Ideas are built from the queries; edit them before you use them. \"Use\" fills the field of Yoast SEO or Rank Math when one of them is active, otherwise it copies the text. Save the post afterwards."
 msgstr ""
 
 msgid "If the sheet says the site cannot be reached, your host or firewall may block requests from Google servers. Allow requests to /wp-json/scyar/ or use the file upload below."
@@ -135,7 +174,13 @@ msgstr ""
 msgid "In the text"
 msgstr ""
 
+msgid "Insert in the text"
+msgstr ""
+
 msgid "Installed version:"
+msgstr ""
+
+msgid "Internal links to add"
 msgstr ""
 
 msgid "Internal links to add in this page"
@@ -162,16 +207,31 @@ msgstr ""
 msgid "Latest version on GitHub:"
 msgstr ""
 
+msgid "Link added. Save the post to keep it."
+msgstr ""
+
+msgid "Low CTR: title and description ideas"
+msgstr ""
+
+msgid "Low CTR: title ideas below"
+msgstr ""
+
 msgid "Marked done. It will be recorded in the sheet on the next sync."
 msgstr ""
 
 msgid "Most clicks"
 msgstr ""
 
+msgid "Most extra clicks from open tasks"
+msgstr ""
+
 msgid "New key created. Enter it in the sheet again."
 msgstr ""
 
 msgid "New versions come from the official GitHub repository and appear on the Plugins page like any other plugin."
+msgstr ""
+
+msgid "Next email: %s"
 msgstr ""
 
 msgid "No data received yet."
@@ -192,7 +252,19 @@ msgstr ""
 msgid "No page is dropping right now."
 msgstr ""
 
+msgid "No page of the site gets impressions for this keyword yet. Good to go."
+msgstr ""
+
 msgid "No search data"
+msgstr ""
+
+msgid "No supported SEO plugin field was found, so the text was copied. Paste it in your SEO plugin."
+msgstr ""
+
+msgid "None of your posts has open SEO tasks or a drop in Google this week."
+msgstr ""
+
+msgid "Once a week, each author gets a short email with only their own posts that have open SEO tasks or are losing clicks, with links to edit them. Authors with nothing to do get no email."
 msgstr ""
 
 msgid "Open SEO tasks"
@@ -214,6 +286,12 @@ msgid "Pages with open tasks"
 msgstr ""
 
 msgid "Position"
+msgstr ""
+
+msgid "Post"
+msgstr ""
+
+msgid "Queries not in the text"
 msgstr ""
 
 msgid "Queries that bring visitors"
@@ -240,6 +318,9 @@ msgstr ""
 msgid "SEO tasks"
 msgstr ""
 
+msgid "Save"
+msgstr ""
+
 msgid "Search Console Yar"
 msgstr ""
 
@@ -252,7 +333,22 @@ msgstr ""
 msgid "Search clicks"
 msgstr ""
 
+msgid "Send me a sample"
+msgstr ""
+
+msgid "Send the weekly email"
+msgstr ""
+
+msgid "Sent by the Search Console Yar plugin. An administrator can turn this email off in Search Console Yar > Connection."
+msgstr ""
+
+msgid "Show the full panel"
+msgstr ""
+
 msgid "Shows Search Console data and SEO tasks from the Search Console Yar sheet next to each post, page and product: clicks, rankings, queries missing from the content, cannibalization, internal link ideas and open tasks with a \"done\" button that syncs back to the sheet."
+msgstr ""
+
+msgid "Shows pages of your site that Google already shows for this keyword. Writing a new page for it can split the clicks (cannibalization); updating the existing page is often better."
 msgstr ""
 
 msgid "Site address"
@@ -264,13 +360,37 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
+msgid "The anchor text was not found in the text (outside existing links). Copy the HTML and add it by hand."
+msgstr ""
+
+msgid "The email could not be sent. Check that this site can send email."
+msgstr ""
+
 msgid "The update could not be downloaded from GitHub: the connection from your server to GitHub is slow or blocked. Please try again in a few minutes."
+msgstr ""
+
+msgid "The weekly email to authors is off."
+msgstr ""
+
+msgid "The weekly email to authors is on."
+msgstr ""
+
+msgid "These pages already get impressions for it:"
+msgstr ""
+
+msgid "These posts of yours have open SEO tasks or are losing clicks from Google. Open a post to see the tasks and the details below the editor."
 msgstr ""
 
 msgid "This is not a Search Console Yar data file."
 msgstr ""
 
+msgid "This page has no Search Console data yet."
+msgstr ""
+
 msgid "This page has no Search Console data yet. New or unindexed pages show up here after Google starts showing them."
+msgstr ""
+
+msgid "This page is on page one, but its CTR is %1$s%% while about %2$s%% is expected for its position: about %3$s clicks/month are lost. A clearer title and description usually help."
 msgstr ""
 
 msgid "Undo"
@@ -291,10 +411,22 @@ msgstr ""
 msgid "Upload a data file instead"
 msgstr ""
 
+msgid "Use as SEO title"
+msgstr ""
+
+msgid "Use as meta description"
+msgstr ""
+
+msgid "Weekly email to authors"
+msgstr ""
+
 msgid "You are up to date"
 msgstr ""
 
 msgid "You have the latest version."
+msgstr ""
+
+msgid "[%s] Your posts in Google this week"
 msgstr ""
 
 msgid "anchor:"

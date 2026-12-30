@@ -12,6 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once SCYAR_DIR . 'includes/data.php';
 require_once SCYAR_DIR . 'includes/rest.php';
+require_once SCYAR_DIR . 'includes/edits.php';
+require_once SCYAR_DIR . 'includes/digest.php';
 
 // GitHub edition only. The WordPress.org edition is built without these files: it gets its
 // translations from translate.wordpress.org and its updates from WordPress.org.
@@ -26,6 +28,8 @@ if ( is_admin() ) {
 	require_once SCYAR_DIR . 'includes/admin.php';
 	require_once SCYAR_DIR . 'includes/editor.php';
 	require_once SCYAR_DIR . 'includes/columns.php';
+	require_once SCYAR_DIR . 'includes/terms.php';
+	require_once SCYAR_DIR . 'includes/dashboard.php';
 }
 
 register_activation_hook( SCYAR_FILE, 'scyar_activate' );
@@ -38,6 +42,15 @@ function scyar_activate() {
 	if ( ! get_option( 'scyar_key' ) ) {
 		add_option( 'scyar_key', scyar_new_key(), '', 'no' );
 	}
+}
+
+register_deactivation_hook( SCYAR_FILE, 'scyar_deactivate' );
+
+/**
+ * Stops the weekly email event.
+ */
+function scyar_deactivate() {
+	wp_clear_scheduled_hook( 'scyar_weekly_digest' );
 }
 
 add_action( 'plugins_loaded', 'scyar_maybe_upgrade' );

@@ -34,6 +34,7 @@ function scyar_install_table() {
 		path text NOT NULL,
 		url text NOT NULL,
 		post_id bigint(20) unsigned NOT NULL DEFAULT 0,
+		term_id bigint(20) unsigned NOT NULL DEFAULT 0,
 		clicks int(11) NOT NULL DEFAULT 0,
 		impressions int(11) NOT NULL DEFAULT 0,
 		position float NOT NULL DEFAULT 0,
@@ -46,6 +47,7 @@ function scyar_install_table() {
 		data longtext NOT NULL,
 		PRIMARY KEY  (id),
 		KEY batch_post (batch,post_id),
+		KEY batch_term (batch,term_id),
 		KEY batch_hash (batch,path_hash)
 	) {$charset};";
 	dbDelta( $sql );
@@ -130,6 +132,147 @@ function scyar_resolve_post( $url, $path ) {
 		}
 	}
 	return 0;
+}
+
+/**
+ * Finds the category, tag or other public taxonomy term whose archive is at this path.
+ *
+ * @param string $path Normalized path.
+ * @return int Term id or 0.
+ */
+function scyar_resolve_term( $path ) {
+	$parts = array_values( array_filter( explode( '/', $path ), 'strlen' ) );
+	if ( ! $parts ) {
+		return 0;
+	}
+	$slug = end( $parts );
+	if ( preg_match( '/^\d+$/', $slug ) && count( $parts ) > 2 && 'page' === $parts[ count( $parts ) - 2 ] ) {
+		return 0; // Paged archive.
+	}
+	$terms = get_terms(
+		array(
+			'taxonomy'   => get_taxonomies( array( 'public' => true ) ),
+			'slug'       => array( $slug, sanitize_title( $slug ) ),
+			'hide_empty' => false,
+			'number'     => 10,
+		)
+	);
+	if ( is_wp_error( $terms ) ) {
+		return 0;
+	}
+	foreach ( $terms as $t ) {
+		$link = get_term_link( $t );
+		if ( ! is_wp_error( $link ) && scyar_norm_path( $link ) === $path ) {
+			return (int) $t->term_id;
+		}
+	}
+	return 0;
+}
+
+/**
+ * Row of the live batch for a taxonomy term.
+ *
+ * @param int $term_id Term id.
+ * @return object|null
+ */
+function scyar_row_for_term( $term_id ) {
+	global $wpdb;
+	$meta = scyar_meta();
+	if ( empty( $meta['batch'] ) || ! $term_id ) {
+		return null;
+	}
+	$table = esc_sql( scyar_table() );
+	$row   = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE batch = %s AND term_id = %d ORDER BY impressions DESC LIMIT 1", $meta['batch'], $term_id ) ); // phpcs:ignore WordPress.DB
+	if ( ! $row ) {
+		$link = get_term_link( (int) $term_id );
+		if ( ! is_wp_error( $link ) ) {
+			$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE batch = %s AND path_hash = %s LIMIT 1", $meta['batch'], md5( scyar_norm_path( $link ) ) ) ); // phpcs:ignore WordPress.DB
+		}
+	}
+	return $row ? $row : null;
+}
+
+/**
+ * Rows of the live batch for many terms, keyed by term id.
+ *
+ * @param int[] $ids Term ids.
+ * @return array
+ */
+function scyar_rows_for_terms( $ids ) {
+	global $wpdb;
+	$meta = scyar_meta();
+	$ids  = array_filter( array_map( 'intval', (array) $ids ) );
+	if ( empty( $meta['batch'] ) || ! $ids ) {
+		return array();
+	}
+	$table = esc_sql( scyar_table() );
+	$in    = implode( ',', $ids );
+	$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT id, term_id, path, clicks, impressions, position, d_clicks, d_pos, trend, is_drop, open_tasks FROM {$table} WHERE batch = %s AND term_id IN ({$in}) ORDER BY impressions ASC", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
+	$out   = array();
+	foreach ( (array) $rows as $r ) {
+		$out[ (int) $r->term_id ] = $r;
+	}
+	return $out;
+}
+
+/**
+ * Pages of the site that already get impressions for a keyword (cannibalization check before
+ * publishing). A page matches when one of its queries contains all words of the keyword, or the
+ * keyword contains all words of the query.
+ *
+ * @param string $keyword Keyword or title.
+ * @param int    $exclude Post id to leave out.
+ * @return array[] Up to 6 items: path, post_id, query, clicks, impressions, position.
+ */
+function scyar_keyword_owners( $keyword, $exclude = 0 ) {
+	global $wpdb;
+	$meta = scyar_meta();
+	$kw   = trim( scyar_norm_text( $keyword ) );
+	if ( empty( $meta['batch'] ) || mb_strlen( $kw ) < 3 ) {
+		return array();
+	}
+	$kw_words = array_values( array_filter( explode( ' ', $kw ), 'strlen' ) );
+	$table    = esc_sql( scyar_table() );
+	$rows     = $wpdb->get_results( $wpdb->prepare( "SELECT path, post_id, data FROM {$table} WHERE batch = %s AND impressions > 0", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
+	$out      = array();
+	foreach ( (array) $rows as $r ) {
+		if ( $exclude && (int) $r->post_id === (int) $exclude ) {
+			continue;
+		}
+		$d = json_decode( $r->data, true );
+		if ( empty( $d['q'] ) || ! is_array( $d['q'] ) ) {
+			continue;
+		}
+		$best = null;
+		foreach ( $d['q'] as $q ) {
+			$qt = isset( $q[0] ) ? trim( scyar_norm_text( (string) $q[0] ) ) : '';
+			if ( '' === $qt ) {
+				continue;
+			}
+			$q_words = array_values( array_filter( explode( ' ', $qt ), 'strlen' ) );
+			$hit     = ! array_diff( $kw_words, $q_words ) || ( count( $q_words ) >= 2 && ! array_diff( $q_words, $kw_words ) );
+			if ( $hit && ( ! $best || (float) $q[2] > (float) $best[2] ) ) {
+				$best = $q;
+			}
+		}
+		if ( $best ) {
+			$out[] = array(
+				'path'        => $r->path,
+				'post_id'     => (int) $r->post_id,
+				'query'       => (string) $best[0],
+				'clicks'      => (int) $best[1],
+				'impressions' => (int) $best[2],
+				'position'    => isset( $best[3] ) ? (float) $best[3] : 0,
+			);
+		}
+	}
+	usort(
+		$out,
+		static function ( $a, $b ) {
+			return $b['impressions'] - $a['impressions'];
+		}
+	);
+	return array_slice( $out, 0, 6 );
 }
 
 /**
@@ -237,8 +380,9 @@ function scyar_import_pages( $batch, $pages ) {
 				$gain += isset( $t['g'] ) ? max( 0, (float) $t['g'] ) : 0;
 			}
 		}
-		$trend = isset( $p['tr']['l'] ) ? sanitize_text_field( $p['tr']['l'] ) : '';
-		$drop  = ( 0 === strpos( $trend, '📉' ) || 0 === strpos( $trend, '💀' ) ) ? 1 : 0;
+		$post_id = scyar_resolve_post( $url, $path );
+		$trend   = isset( $p['tr']['l'] ) ? sanitize_text_field( $p['tr']['l'] ) : '';
+		$drop    = ( 0 === strpos( $trend, '📉' ) || 0 === strpos( $trend, '💀' ) ) ? 1 : 0;
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
 			$table,
 			array(
@@ -246,7 +390,8 @@ function scyar_import_pages( $batch, $pages ) {
 				'path_hash'   => md5( $path ),
 				'path'        => $path,
 				'url'         => $url,
-				'post_id'     => scyar_resolve_post( $url, $path ),
+				'post_id'     => $post_id,
+				'term_id'     => $post_id ? 0 : scyar_resolve_term( $path ),
 				'clicks'      => isset( $p['cl'] ) ? (int) round( (float) $p['cl'] ) : 0,
 				'impressions' => isset( $p['im'] ) ? (int) round( (float) $p['im'] ) : 0,
 				'position'    => isset( $p['pos'] ) ? (float) $p['pos'] : 0,
@@ -258,7 +403,7 @@ function scyar_import_pages( $batch, $pages ) {
 				'task_gain'   => $gain,
 				'data'        => wp_json_encode( $p ),
 			),
-			array( '%s', '%s', '%s', '%s', '%d', '%d', '%d', '%f', '%f', '%f', '%s', '%d', '%d', '%f', '%s' )
+			array( '%s', '%s', '%s', '%s', '%d', '%d', '%d', '%d', '%f', '%f', '%f', '%s', '%d', '%d', '%f', '%s' )
 		);
 		++$n;
 	}
