@@ -4,7 +4,7 @@ Tags: search console, seo, internal links, cannibalization, keywords
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.2
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,8 @@ GSCYar is the WordPress plugin of Search Console Yar, a Google Sheets tool that 
 **On the site itself**, logged-in editors see the clicks, position and open tasks of the page they are viewing in the toolbar.
 
 **Effect of an edit**: the panel shows the weekly clicks of the page and compares the weeks after its last content edit with the weeks before.
+
+**Content check** in the panel: query coverage, simple on-page checks and question queries to answer in an FAQ.
 
 **Old and dropping**: the posts list flags pages that lose clicks and have not been updated for six months, with a filter to list them.
 
@@ -86,6 +88,10 @@ All public post types, including WooCommerce products. Developers can change the
 Its table and settings are removed.
 
 == Changelog ==
+
+= 1.8.0 =
+* Dashboard: most growing and most dropping pages, quick wins across the site, low CTR pages on page one with the clicks they lose, work done in the last 30 days per person, and the old and dropping pages.
+* Panel: content check (title length, words, H2 headings, internal links, image alt text, meta description), query coverage score, question queries to answer in an FAQ, and a link that opens the page in Search Console.
 
 = 1.7.2 =
 * Database queries rewritten so Plugin Check reports no warnings.

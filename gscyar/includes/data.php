@@ -570,6 +570,73 @@ function scyar_set_done( $key, $path, $undo ) {
 		);
 	}
 	update_option( 'scyar_done', $marks, false );
+	scyar_log_activity( 'done', $key, $path, $undo );
+}
+
+/**
+ * Keeps a short history of work done in WordPress (tasks marked done, content edits) for the
+ * Dashboard's "Work done" card. The pending marks and edits are cleared once the sheet has them,
+ * so they cannot be used for this. At most 600 entries from the last 90 days.
+ *
+ * @param string $type "done" or "edit".
+ * @param string $key  Task key or edit key.
+ * @param string $path Page path.
+ * @param bool   $undo Remove the entry instead.
+ */
+function scyar_log_activity( $type, $key, $path, $undo = false ) {
+	$log = get_option( 'scyar_activity' );
+	$log = is_array( $log ) ? $log : array();
+	$id  = $type . '|' . $key;
+	if ( $undo ) {
+		unset( $log[ $id ] );
+	} else {
+		$log[ $id ] = array(
+			't'  => $type,
+			'u'  => get_current_user_id(),
+			'p'  => (string) $path,
+			'ts' => time(),
+		);
+	}
+	$cut = time() - 90 * DAY_IN_SECONDS;
+	$log = array_filter(
+		$log,
+		function ( $e ) use ( $cut ) {
+			return isset( $e['ts'] ) && $e['ts'] >= $cut;
+		}
+	);
+	if ( count( $log ) > 600 ) {
+		$log = array_slice( $log, -600, null, true );
+	}
+	update_option( 'scyar_activity', $log, false );
+}
+
+/**
+ * Work done per user in the last N days.
+ *
+ * @param int $days Days.
+ * @return array user id => array( done, edits ).
+ */
+function scyar_activity_by_user( $days = 30 ) {
+	$log = get_option( 'scyar_activity' );
+	$out = array();
+	$cut = time() - $days * DAY_IN_SECONDS;
+	foreach ( is_array( $log ) ? $log : array() as $e ) {
+		if ( empty( $e['ts'] ) || $e['ts'] < $cut || empty( $e['u'] ) ) {
+			continue;
+		}
+		$u = (int) $e['u'];
+		if ( ! isset( $out[ $u ] ) ) {
+			$out[ $u ] = array( 0, 0 );
+		}
+		++$out[ $u ][ 'edit' === $e['t'] ? 1 : 0 ];
+	}
+	uasort(
+		$out,
+		function ( $a, $b ) {
+			return ( $b[0] + $b[1] ) - ( $a[0] + $a[1] );
+		}
+	);
+	return $out;
 }
 
 /**

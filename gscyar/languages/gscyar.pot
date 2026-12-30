@@ -27,6 +27,9 @@ msgstr ""
 msgid "%s clicks"
 msgstr ""
 
+msgid "%s impressions"
+msgstr ""
+
 msgid "%s tasks marked done here are waiting for the next sync to reach the sheet."
 msgstr ""
 
@@ -129,6 +132,9 @@ msgstr ""
 msgid "CTR %s%%"
 msgstr ""
 
+msgid "CTR / expected"
+msgstr ""
+
 msgid "Cannibalization check before publishing a new post"
 msgstr ""
 
@@ -171,6 +177,9 @@ msgstr ""
 msgid "Clicks by content type"
 msgstr ""
 
+msgid "Clicks lost per month"
+msgstr ""
+
 msgid "Clicks per day"
 msgstr ""
 
@@ -205,6 +214,12 @@ msgid "Connection key"
 msgstr ""
 
 msgid "Connection settings"
+msgstr ""
+
+msgid "Content check"
+msgstr ""
+
+msgid "Content edits"
 msgstr ""
 
 msgid "Copied"
@@ -267,6 +282,9 @@ msgstr ""
 msgid "Enter this site address and the key below."
 msgstr ""
 
+msgid "Extra clicks"
+msgstr ""
+
 msgid "Extra clicks per month"
 msgstr ""
 
@@ -306,7 +324,13 @@ msgstr ""
 msgid "Growing"
 msgstr ""
 
+msgid "Growing and dropping"
+msgstr ""
+
 msgid "Growing and dropping pages"
+msgstr ""
+
+msgid "H2 headings: %s (use them to cover the main questions of the topic)."
 msgstr ""
 
 msgid "Hamid Parviz"
@@ -345,6 +369,9 @@ msgstr ""
 msgid "If the sheet says the site cannot be reached, your host or firewall may block requests from Google servers. Allow requests to /wp-json/scyar/ or use the file upload below."
 msgstr ""
 
+msgid "Images without alt text: %1$s of %2$s."
+msgstr ""
+
 msgid "Impressions"
 msgstr ""
 
@@ -370,6 +397,9 @@ msgid "Installed version:"
 msgstr ""
 
 msgid "Internal link suggestions with one-click insert"
+msgstr ""
+
+msgid "Internal links in the text: %s (at least 2 to related pages)."
 msgstr ""
 
 msgid "Internal links to add"
@@ -414,6 +444,9 @@ msgstr ""
 msgid "Latest version on GitHub:"
 msgstr ""
 
+msgid "Length: %s words (600 or more is safer for competitive queries)."
+msgstr ""
+
 msgid "Link added. Save the post to keep it."
 msgstr ""
 
@@ -421,6 +454,9 @@ msgid "Losing clicks and not updated for %s. A content refresh is the usual fix.
 msgstr ""
 
 msgid "Low"
+msgstr ""
+
+msgid "Low CTR on page one"
 msgstr ""
 
 msgid "Low CTR: title and description ideas"
@@ -435,10 +471,19 @@ msgstr ""
 msgid "Medium"
 msgstr ""
 
+msgid "Meta description is set."
+msgstr ""
+
 msgid "Most clicks"
 msgstr ""
 
+msgid "Most dropping pages"
+msgstr ""
+
 msgid "Most extra clicks from open tasks"
+msgstr ""
+
+msgid "Most growing pages"
 msgstr ""
 
 msgid "Neither the title nor any H2 heading has the words of this query. Putting it in a heading helps Google match the page to it."
@@ -468,6 +513,9 @@ msgstr ""
 msgid "No file was uploaded."
 msgstr ""
 
+msgid "No meta description: Google writes its own, often a weaker one."
+msgstr ""
+
 msgid "No open task matches these filters."
 msgstr ""
 
@@ -477,10 +525,19 @@ msgstr ""
 msgid "No open tasks."
 msgstr ""
 
+msgid "No page has a low CTR."
+msgstr ""
+
 msgid "No page is dropping right now."
 msgstr ""
 
+msgid "No page is growing right now."
+msgstr ""
+
 msgid "No page of the site gets impressions for this keyword yet. Good to go."
+msgstr ""
+
+msgid "No quick wins in the data."
 msgstr ""
 
 msgid "No search data"
@@ -499,6 +556,9 @@ msgid "Not connected"
 msgstr ""
 
 msgid "Not in the headings"
+msgstr ""
+
+msgid "Nothing recorded yet. Marking tasks done and editing pages with data shows up here."
 msgstr ""
 
 msgid "Old and dropping"
@@ -531,6 +591,12 @@ msgstr ""
 msgid "Open the panel"
 msgstr ""
 
+msgid "Open this page in Search Console"
+msgstr ""
+
+msgid "Opportunities"
+msgstr ""
+
 msgid "Other pages"
 msgstr ""
 
@@ -540,10 +606,25 @@ msgstr ""
 msgid "Pages by position"
 msgstr ""
 
+msgid "Pages seen often but clicked less than expected for their position. A better title and meta description win these clicks back; the panel of each page has ready ideas."
+msgstr ""
+
+msgid "Pages that gained the most clicks per month compared with the period before. See what worked and do the same elsewhere."
+msgstr ""
+
+msgid "Pages that lose clicks and were not updated for six months. A content refresh is the usual fix."
+msgstr ""
+
+msgid "Pages that lost the most clicks. Open each one: its panel shows the open tasks and which queries it lost."
+msgstr ""
+
 msgid "Pages that should link here"
 msgstr ""
 
 msgid "Pages with open tasks"
+msgstr ""
+
+msgid "Person"
 msgstr ""
 
 msgid "Position"
@@ -556,6 +637,9 @@ msgid "Post"
 msgstr ""
 
 msgid "Priority"
+msgstr ""
+
+msgid "Queries just below or at the bottom of page one. A small push (better heading, more detail, an internal link) can bring these extra clicks per month."
 msgstr ""
 
 msgid "Queries not in the text"
@@ -571,6 +655,18 @@ msgid "Queries with impressions that are not in the text"
 msgstr ""
 
 msgid "Query"
+msgstr ""
+
+msgid "Query and page"
+msgstr ""
+
+msgid "Query coverage"
+msgstr ""
+
+msgid "Questions people search: answer them in an FAQ"
+msgstr ""
+
+msgid "Quick wins across the site"
 msgstr ""
 
 msgid "Quick wins: close to page one"
@@ -615,6 +711,9 @@ msgstr ""
 msgid "Sections"
 msgstr ""
 
+msgid "See them all"
+msgstr ""
+
 msgid "See them, highest first"
 msgstr ""
 
@@ -628,6 +727,9 @@ msgid "Sent by the Search Console Yar plugin. An administrator can turn this ema
 msgstr ""
 
 msgid "Setup guide"
+msgstr ""
+
+msgid "Share of this page's impressions that come from queries whose words are in the title or text. The higher, the better the page answers what people search."
 msgstr ""
 
 msgid "Show the full panel"
@@ -655,6 +757,12 @@ msgid "Still early: Google often needs three to four weeks to settle after an ed
 msgstr ""
 
 msgid "Summary"
+msgstr ""
+
+msgid "Tasks done"
+msgstr ""
+
+msgid "Tasks marked done and content edits of pages with search data, per person. Counted from version 1.8 on."
 msgstr ""
 
 msgid "Telegram channel"
@@ -702,6 +810,9 @@ msgstr ""
 msgid "These posts of yours have open SEO tasks or are losing clicks from Google. Open a post to see the tasks and the details below the editor."
 msgstr ""
 
+msgid "These question queries bring impressions but are not in a heading. Add each as a heading (H3) with a short answer below it."
+msgstr ""
+
 msgid "This is not a Search Console Yar data file."
 msgstr ""
 
@@ -718,6 +829,9 @@ msgid "This week and this month"
 msgstr ""
 
 msgid "Title and meta description ideas for low-CTR pages"
+msgstr ""
+
+msgid "Title length: %s characters (30 to 65 shows in full in Google)."
 msgstr ""
 
 msgid "Top 10 pages by clicks"
@@ -780,6 +894,12 @@ msgstr ""
 msgid "Whole site, from the sheet. Point at the chart to see each day."
 msgstr ""
 
+msgid "Work done"
+msgstr ""
+
+msgid "Work done in the last 30 days"
+msgstr ""
+
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -829,6 +949,9 @@ msgid "pages"
 msgstr ""
 
 msgid "pos."
+msgstr ""
+
+msgid "updated %s ago"
 msgstr ""
 
 msgid "words only"

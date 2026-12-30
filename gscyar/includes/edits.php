@@ -63,6 +63,7 @@ function scyar_log_edit( $post_id, $after, $before ) {
 		$edits = array_slice( $edits, -300, null, true );
 	}
 	update_option( 'scyar_edits', $edits, false );
+	scyar_log_activity( 'edit', $key, $row->path );
 }
 
 /**

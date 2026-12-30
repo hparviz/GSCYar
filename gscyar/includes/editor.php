@@ -48,6 +48,7 @@ function scyar_render_panel( $post ) {
 			'text'    => $post->post_title . ' ' . $post->post_content . ' ' . $post->post_excerpt,
 			'content' => $post->post_content,
 			'heads'   => scyar_heads_text( $post->post_title, $post->post_content ),
+			'title'   => $post->post_title,
 			'edited'  => scyar_last_edit_day( $post ),
 		)
 	);
@@ -217,12 +218,17 @@ function scyar_render_row_panel( $row, $ctx ) {
 		/* translators: %s: number of days */
 		echo '<span>' . esc_html( sprintf( __( 'Last %s days. Changes are per month compared with the period before.', 'gscyar' ), number_format_i18n( $days ) ) ) . '</span>';
 	}
-	echo '<span>' . esc_html( scyar_sync_text() ) . '</span></p>';
+	echo '<span>' . esc_html( scyar_sync_text() ) . '</span>';
+	$page_url = $row->url ? $row->url : home_url( $row->path );
+	echo ' <a class="scyar-gsc-link" href="' . esc_url( 'https://search.google.com/search-console/performance/search-analytics?page=' . rawurlencode( '!' . $page_url ) ) . '" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-external" aria-hidden="true"></span> ' . esc_html__( 'Open this page in Search Console', 'gscyar' ) . '</a></p>';
 
 	// Weekly clicks and the effect of the last edit.
 	if ( ! empty( $ctx['post_id'] ) ) {
 		scyar_render_edit_effect( $p, $meta, isset( $ctx['edited'] ) ? (array) $ctx['edited'] : array() );
 	}
+
+	// Content checks, query coverage, FAQ ideas.
+	scyar_render_content_box( $p, $ctx, $norm, $heads );
 
 	// Open tasks.
 	if ( ! empty( $p['t'] ) ) {
@@ -521,4 +527,141 @@ function scyar_sidebar_data( $post ) {
 		'links'    => isset( $p['lo'] ) ? count( (array) $p['lo'] ) : 0,
 		'titles'   => ! empty( $p['ti'] ),
 	);
+}
+
+/**
+ * Content check of the page: simple on-page checks, how much of its search demand the text covers,
+ * and question queries to answer in an FAQ.
+ *
+ * @param array    $p     Page data.
+ * @param array    $ctx   Context (post_id, title, content).
+ * @param string   $norm  Normalized title and text.
+ * @param string[] $heads Normalized title and H2 headings.
+ */
+function scyar_render_content_box( $p, $ctx, $norm, $heads ) {
+	$queries = isset( $p['q'] ) && is_array( $p['q'] ) ? $p['q'] : array();
+	$post_id = isset( $ctx['post_id'] ) ? (int) $ctx['post_id'] : 0;
+	$content = isset( $ctx['content'] ) ? (string) $ctx['content'] : '';
+
+	// Query coverage: share of impressions whose query words are in the title or text.
+	$tot = 0;
+	$cov = 0;
+	foreach ( $queries as $q ) {
+		$im   = isset( $q[2] ) ? (float) $q[2] : 0;
+		$tot += $im;
+		if ( isset( $q[0] ) && scyar_query_in( (string) $q[0], $norm ) ) {
+			$cov += $im;
+		}
+	}
+	$checks = $post_id ? scyar_content_checks( $post_id, isset( $ctx['title'] ) ? (string) $ctx['title'] : '', $content ) : array();
+	$faq    = scyar_faq_ideas( $queries, $heads );
+	if ( ! $tot && ! $checks && ! $faq ) {
+		return;
+	}
+	echo '<div class="scyar-box scyar-content-box"><h3>' . esc_html__( 'Content check', 'gscyar' ) . '</h3>';
+	if ( $tot ) {
+		$pct = round( 100 * $cov / $tot );
+		$cls = $pct >= 70 ? 'is-good' : ( $pct >= 40 ? 'is-mid' : 'is-bad' );
+		echo '<div class="scyar-cover ' . esc_attr( $cls ) . '"><div class="scyar-cover-top"><strong>' . esc_html__( 'Query coverage', 'gscyar' ) . '</strong> <b>' . esc_html( number_format_i18n( $pct ) ) . '%</b></div>';
+		echo '<span class="scyar-cover-bar"><i style="width:' . esc_attr( (string) $pct ) . '%"></i></span>';
+		echo '<p class="scyar-muted">' . esc_html__( 'Share of this page\'s impressions that come from queries whose words are in the title or text. The higher, the better the page answers what people search.', 'gscyar' ) . '</p></div>';
+	}
+	if ( $checks ) {
+		echo '<ul class="scyar-checks">';
+		foreach ( $checks as $c ) {
+			echo '<li class="' . ( $c[0] ? 'is-ok' : 'is-no' ) . '"><span aria-hidden="true">' . ( $c[0] ? '✓' : '!' ) . '</span> ' . esc_html( $c[1] ) . '</li>';
+		}
+		echo '</ul>';
+	}
+	if ( $faq ) {
+		echo '<h4>' . esc_html__( 'Questions people search: answer them in an FAQ', 'gscyar' ) . '</h4><p class="scyar-muted">' . esc_html__( 'These question queries bring impressions but are not in a heading. Add each as a heading (H3) with a short answer below it.', 'gscyar' ) . '</p><ul class="scyar-faq">';
+		foreach ( $faq as $f ) {
+			/* translators: %s: impressions */
+			echo '<li><code class="scyar-copy-src">' . esc_html( $f[0] ) . '</code> <button type="button" class="button button-small scyar-copy">' . esc_html__( 'Copy', 'gscyar' ) . '</button> <span class="scyar-muted">' . esc_html( sprintf( __( '%s impressions', 'gscyar' ), number_format_i18n( $f[1] ) ) ) . '</span></li>';
+		}
+		echo '</ul>';
+	}
+	echo '</div>';
+}
+
+/**
+ * Simple on-page checks.
+ *
+ * @param int    $post_id Post id.
+ * @param string $title   Title.
+ * @param string $content Content (HTML).
+ * @return array List of array( passed, text ).
+ */
+function scyar_content_checks( $post_id, $title, $content ) {
+	$out   = array();
+	$len   = mb_strlen( trim( wp_strip_all_tags( $title ) ) );
+	$text  = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( strip_shortcodes( $content ) ) ) );
+	$words = '' === $text ? 0 : count( preg_split( '/\s+/u', $text ) );
+	$h2    = preg_match_all( '#<h2[\s>]#i', $content );
+	$host  = wp_parse_url( home_url(), PHP_URL_HOST );
+	$links = 0;
+	if ( preg_match_all( '#<a\s[^>]*href=["\']([^"\']+)["\']#i', $content, $m ) ) {
+		foreach ( $m[1] as $href ) {
+			$h = wp_parse_url( $href, PHP_URL_HOST );
+			if ( ( ! $h && 0 === strpos( $href, '/' ) ) || ( $h && $h === $host ) ) {
+				++$links;
+			}
+		}
+	}
+	$imgs   = preg_match_all( '#<img\s[^>]*>#i', $content, $im );
+	$no_alt = 0;
+	foreach ( $imgs ? $im[0] : array() as $tag ) {
+		if ( ! preg_match( '#\salt=["\'][^"\']+["\']#i', $tag ) ) {
+			++$no_alt;
+		}
+	}
+	/* translators: %s: number of characters */
+	$out[] = array( $len >= 30 && $len <= 65, sprintf( __( 'Title length: %s characters (30 to 65 shows in full in Google).', 'gscyar' ), number_format_i18n( $len ) ) );
+	/* translators: %s: number of words */
+	$out[] = array( $words >= 600, sprintf( __( 'Length: %s words (600 or more is safer for competitive queries).', 'gscyar' ), number_format_i18n( $words ) ) );
+	/* translators: %s: number of H2 headings */
+	$out[] = array( $h2 >= 2 || $words < 400, sprintf( __( 'H2 headings: %s (use them to cover the main questions of the topic).', 'gscyar' ), number_format_i18n( $h2 ) ) );
+	/* translators: %s: number of links */
+	$out[] = array( $links >= 2, sprintf( __( 'Internal links in the text: %s (at least 2 to related pages).', 'gscyar' ), number_format_i18n( $links ) ) );
+	if ( $imgs ) {
+		/* translators: 1: images without alt text, 2: all images */
+		$out[] = array( 0 === $no_alt, sprintf( __( 'Images without alt text: %1$s of %2$s.', 'gscyar' ), number_format_i18n( $no_alt ), number_format_i18n( $imgs ) ) );
+	}
+	$desc = (string) get_post_meta( $post_id, '_yoast_wpseo_metadesc', true );
+	if ( '' === $desc ) {
+		$desc = (string) get_post_meta( $post_id, 'rank_math_description', true );
+	}
+	if ( defined( 'WPSEO_VERSION' ) || class_exists( 'RankMath' ) ) {
+		$out[] = array( '' !== trim( $desc ), '' !== trim( $desc ) ? __( 'Meta description is set.', 'gscyar' ) : __( 'No meta description: Google writes its own, often a weaker one.', 'gscyar' ) );
+	}
+	return $out;
+}
+
+/**
+ * Question queries of the page that no heading covers yet.
+ *
+ * @param array    $queries Queries [query, clicks, impressions, position].
+ * @param string[] $heads   Normalized title and H2 headings.
+ * @return array List of array( question, impressions ), at most 6.
+ */
+function scyar_faq_ideas( $queries, $heads ) {
+	$rx  = '/(^|\s)(چیست|چیه|چگونه|چطور|چطوری|چرا|کدام|کدوم|چه|چی|آیا|چند|چقدر|کجا|کی|what|how|why|when|which|where|who|can|is|does)(\s|$|\?|؟)/iu';
+	$out = array();
+	foreach ( $queries as $q ) {
+		$text = isset( $q[0] ) ? trim( (string) $q[0] ) : '';
+		if ( '' === $text || ! preg_match( $rx, $text ) ) {
+			continue;
+		}
+		if ( $heads && scyar_in_any( $text, $heads ) ) {
+			continue;
+		}
+		$out[] = array( $text, isset( $q[2] ) ? (int) $q[2] : 0 );
+	}
+	usort(
+		$out,
+		function ( $a, $b ) {
+			return $b[1] - $a[1];
+		}
+	);
+	return array_slice( $out, 0, 6 );
 }

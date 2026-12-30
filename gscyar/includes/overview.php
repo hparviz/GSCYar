@@ -21,7 +21,7 @@ function scyar_overview_stats() {
 		return null;
 	}
 	$cached = get_transient( 'scyar_overview' );
-	if ( is_array( $cached ) && isset( $cached['batch'] ) && $cached['batch'] === $meta['batch'] ) {
+	if ( is_array( $cached ) && isset( $cached['batch'], $cached['v'] ) && $cached['batch'] === $meta['batch'] && 2 === $cached['v'] ) {
 		return $cached;
 	}
 	$table = esc_sql( scyar_table() );
@@ -29,6 +29,10 @@ function scyar_overview_stats() {
 
 	$s     = array(
 		'batch' => $meta['batch'],
+		'v'     => 2,
+		'moves' => array(),
+		'quick' => array(),
+		'ctr'   => array(),
 		'cl'    => 0,
 		'im'    => 0,
 		'pw'    => 0,
@@ -82,8 +86,20 @@ function scyar_overview_stats() {
 			$kind = 'other';
 		}
 		$s['kinds'][ $kind ] = ( isset( $s['kinds'][ $kind ] ) ? $s['kinds'][ $kind ] : 0 ) + $cl;
+		$p                   = json_decode( $r->data, true );
+		$ref                 = array( $r->path, $r->url, (int) $r->post_id, (int) $r->term_id );
+		if ( abs( (float) $r->d_clicks ) >= 1 ) {
+			$s['moves'][] = array( (float) $r->d_clicks, $ref, $cl );
+		}
+		foreach ( isset( $p['qk'] ) && is_array( $p['qk'] ) ? $p['qk'] : array() as $q ) {
+			if ( isset( $q[0], $q[2] ) ) {
+				$s['quick'][] = array( (float) $q[2], (string) $q[0], (float) ( isset( $q[1] ) ? $q[1] : 0 ), $ref );
+			}
+		}
+		if ( ! empty( $p['ti']['lost'] ) ) {
+			$s['ctr'][] = array( (float) $p['ti']['lost'], $ref, isset( $p['ti']['ctr'] ) ? (float) $p['ti']['ctr'] : 0, isset( $p['ti']['exp'] ) ? (float) $p['ti']['exp'] : 0 );
+		}
 		if ( $r->open_tasks ) {
-			$p = json_decode( $r->data, true );
 			foreach ( isset( $p['t'] ) && is_array( $p['t'] ) ? $p['t'] : array() as $t ) {
 				$ty                = isset( $t['ty'] ) && '' !== $t['ty'] ? (string) $t['ty'] : '—';
 				$s['types'][ $ty ] = ( isset( $s['types'][ $ty ] ) ? $s['types'][ $ty ] : 0 ) + 1;
@@ -94,12 +110,64 @@ function scyar_overview_stats() {
 		}
 		$s['top'][] = array( $cl, $r->path, $r->url, (int) $r->post_id, (int) $r->term_id );
 	}
+	usort(
+		$s['moves'],
+		function ( $a, $b ) {
+			return $b[0] <=> $a[0];
+		}
+	);
+	$n          = count( $s['moves'] );
+	$s['moves'] = array(
+		'up'   => array_values( array_filter( array_slice( $s['moves'], 0, 10 ), 'scyar_move_up' ) ),
+		'down' => array_values( array_filter( array_reverse( array_slice( $s['moves'], max( 0, $n - 10 ) ) ), 'scyar_move_down' ) ),
+	);
+	rsort( $s['quick'] );
+	$s['quick'] = array_slice( $s['quick'], 0, 15 );
+	rsort( $s['ctr'] );
+	$s['ctr'] = array_slice( $s['ctr'], 0, 10 );
 	rsort( $s['top'] );
 	$s['top'] = array_slice( $s['top'], 0, 10 );
 	arsort( $s['types'] );
 	arsort( $s['kinds'] );
 	set_transient( 'scyar_overview', $s, DAY_IN_SECONDS );
 	return $s;
+}
+
+/**
+ * True for a growing page in the movers list.
+ *
+ * @param array $m Mover.
+ * @return bool
+ */
+function scyar_move_up( $m ) {
+	return $m[0] > 0;
+}
+
+/**
+ * True for a dropping page in the movers list.
+ *
+ * @param array $m Mover.
+ * @return bool
+ */
+function scyar_move_down( $m ) {
+	return $m[0] < 0;
+}
+
+/**
+ * Link to a page of the stats (edit screen when allowed, else the page itself).
+ *
+ * @param array $ref array( path, url, post id, term id ).
+ * @return string HTML.
+ */
+function scyar_ref_link( $ref ) {
+	return scyar_page_link(
+		(object) array(
+			'path'    => $ref[0],
+			'url'     => $ref[1],
+			'post_id' => $ref[2],
+			'term_id' => $ref[3],
+		)
+	);
 }
 
 /**
@@ -214,9 +282,12 @@ function scyar_page_overview() {
 			$secs['scyar-trend'] = __( 'Daily trend', 'gscyar' );
 		}
 		$secs += array(
-			'scyar-dist' => __( 'Rankings', 'gscyar' ),
-			'scyar-work' => __( 'Open tasks', 'gscyar' ),
-			'scyar-top'  => __( 'Top pages', 'gscyar' ),
+			'scyar-moves' => __( 'Growing and dropping', 'gscyar' ),
+			'scyar-opps'  => __( 'Opportunities', 'gscyar' ),
+			'scyar-dist'  => __( 'Rankings', 'gscyar' ),
+			'scyar-work'  => __( 'Open tasks', 'gscyar' ),
+			'scyar-team'  => __( 'Work done', 'gscyar' ),
+			'scyar-top'   => __( 'Top pages', 'gscyar' ),
 		);
 	}
 	scyar_shell_open( 'scyar', $secs );
@@ -295,6 +366,8 @@ function scyar_page_overview() {
 		</div>
 	<?php endif; ?>
 
+	<?php scyar_render_movers_opps( $s ); ?>
+
 	<div class="scyar-grid2" id="scyar-dist">
 		<div class="scyar-card">
 			<?php scyar_card_head( 'dashicons-sort', __( 'Pages by position', 'gscyar' ), __( 'How many pages are in each range, and their clicks.', 'gscyar' ) ); ?>
@@ -354,6 +427,8 @@ function scyar_page_overview() {
 			<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=scyar-tasks' ) ); ?>"><?php esc_html_e( 'See them, highest first', 'gscyar' ); ?></a></p>
 		</div>
 	</div>
+
+	<?php scyar_render_team(); ?>
 
 	<div class="scyar-grid2" id="scyar-top">
 		<div class="scyar-card">
@@ -442,6 +517,122 @@ function scyar_render_compare( $daily ) {
 			echo '<span class="scyar-muted">' . esc_html( sprintf( __( 'before: %s', 'gscyar' ), number_format_i18n( $b ) ) ) . '</span>';
 			echo '</div>';
 		}
+	}
+	echo '</div></div>';
+}
+
+/**
+ * Small table: page and a value.
+ *
+ * @param array    $rows  Rows: array( ref, value HTML, note ).
+ * @param string   $none  Text when there are no rows.
+ * @param string[] $head  Column titles.
+ */
+function scyar_mini_table( $rows, $none, $head ) {
+	if ( ! $rows ) {
+		echo '<p class="scyar-muted">' . esc_html( $none ) . '</p>';
+		return;
+	}
+	echo '<table class="widefat striped scyar-mini"><thead><tr>';
+	foreach ( $head as $h ) {
+		echo '<th>' . esc_html( $h ) . '</th>';
+	}
+	echo '</tr></thead><tbody>';
+	foreach ( $rows as $r ) {
+		echo '<tr>';
+		foreach ( $r as $cell ) {
+			echo '<td>' . wp_kses_post( $cell ) . '</td>';
+		}
+		echo '</tr>';
+	}
+	echo '</tbody></table>';
+}
+
+/**
+ * Growing and dropping pages, quick wins and low CTR pages of the whole site.
+ *
+ * @param array $s Stats.
+ */
+function scyar_render_movers_opps( $s ) {
+	$up   = array();
+	$down = array();
+	foreach ( $s['moves']['up'] as $m ) {
+		$up[] = array( scyar_ref_link( $m[1] ), scyar_delta( $m[0], false ), esc_html( number_format_i18n( $m[2] ) ) );
+	}
+	foreach ( $s['moves']['down'] as $m ) {
+		$down[] = array( scyar_ref_link( $m[1] ), scyar_delta( $m[0], false ), esc_html( number_format_i18n( $m[2] ) ) );
+	}
+	$head = array( __( 'Page', 'gscyar' ), __( 'Change per month', 'gscyar' ), __( 'Clicks', 'gscyar' ) );
+	echo '<div class="scyar-grid2" id="scyar-moves"><div class="scyar-card">';
+	scyar_card_head( 'dashicons-arrow-up-alt', __( 'Most growing pages', 'gscyar' ), __( 'Pages that gained the most clicks per month compared with the period before. See what worked and do the same elsewhere.', 'gscyar' ) );
+	scyar_mini_table( $up, __( 'No page is growing right now.', 'gscyar' ), $head );
+	echo '</div><div class="scyar-card">';
+	scyar_card_head( 'dashicons-arrow-down-alt', __( 'Most dropping pages', 'gscyar' ), __( 'Pages that lost the most clicks. Open each one: its panel shows the open tasks and which queries it lost.', 'gscyar' ) );
+	scyar_mini_table( $down, __( 'No page is dropping right now.', 'gscyar' ), $head );
+	echo '</div></div>';
+
+	$quick = array();
+	foreach ( $s['quick'] as $q ) {
+		$quick[] = array( '<strong>' . esc_html( $q[1] ) . '</strong><br>' . scyar_ref_link( $q[3] ), esc_html( number_format_i18n( $q[2], 1 ) ), '<span class="scyar-up">+' . esc_html( number_format_i18n( $q[0] ) ) . '</span>' );
+	}
+	$ctr = array();
+	foreach ( $s['ctr'] as $c ) {
+		$ctr[] = array( scyar_ref_link( $c[1] ), esc_html( number_format_i18n( $c[2], 1 ) . '% / ' . number_format_i18n( $c[3], 1 ) . '%' ), '<span class="scyar-down">' . esc_html( number_format_i18n( $c[0] ) ) . '</span>' );
+	}
+	echo '<div class="scyar-grid2" id="scyar-opps"><div class="scyar-card">';
+	scyar_card_head( 'dashicons-performance', __( 'Quick wins across the site', 'gscyar' ), __( 'Queries just below or at the bottom of page one. A small push (better heading, more detail, an internal link) can bring these extra clicks per month.', 'gscyar' ) );
+	scyar_mini_table( $quick, __( 'No quick wins in the data.', 'gscyar' ), array( __( 'Query and page', 'gscyar' ), __( 'Position', 'gscyar' ), __( 'Extra clicks', 'gscyar' ) ) );
+	echo '</div><div class="scyar-card">';
+	scyar_card_head( 'dashicons-visibility', __( 'Low CTR on page one', 'gscyar' ), __( 'Pages seen often but clicked less than expected for their position. A better title and meta description win these clicks back; the panel of each page has ready ideas.', 'gscyar' ) );
+	scyar_mini_table( $ctr, __( 'No page has a low CTR.', 'gscyar' ), array( __( 'Page', 'gscyar' ), __( 'CTR / expected', 'gscyar' ), __( 'Clicks lost per month', 'gscyar' ) ) );
+	echo '</div></div>';
+}
+
+/**
+ * Work done per author in WordPress, and old pages that are dropping.
+ */
+function scyar_render_team() {
+	global $wpdb;
+	$meta = scyar_meta();
+	$rows = array();
+	foreach ( scyar_activity_by_user( 30 ) as $uid => $n ) {
+		$u      = get_userdata( $uid );
+		$rows[] = array( esc_html( $u ? $u->display_name : '#' . $uid ), esc_html( number_format_i18n( $n[0] ) ), esc_html( number_format_i18n( $n[1] ) ) );
+	}
+	$table = esc_sql( scyar_table() );
+	$ids   = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$table} WHERE batch = %s AND post_id > 0 AND is_drop = 1", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
+	$stale = array();
+	if ( $ids ) {
+		$stale = get_posts(
+			array(
+				'post_type'      => scyar_post_types(),
+				'post__in'       => array_map( 'intval', $ids ),
+				'posts_per_page' => 100,
+				'fields'         => 'ids',
+				'orderby'        => 'modified',
+				'order'          => 'ASC',
+				'date_query'     => array(
+					array(
+						'column' => 'post_modified',
+						'before' => gmdate( 'Y-m-d H:i:s', scyar_stale_before() ),
+					),
+				),
+			)
+		);
+	}
+	echo '<div class="scyar-grid2" id="scyar-team"><div class="scyar-card">';
+	scyar_card_head( 'dashicons-groups', __( 'Work done in the last 30 days', 'gscyar' ), __( 'Tasks marked done and content edits of pages with search data, per person. Counted from version 1.8 on.', 'gscyar' ) );
+	scyar_mini_table( $rows, __( 'Nothing recorded yet. Marking tasks done and editing pages with data shows up here.', 'gscyar' ), array( __( 'Person', 'gscyar' ), __( 'Tasks done', 'gscyar' ), __( 'Content edits', 'gscyar' ) ) );
+	echo '</div><div class="scyar-card">';
+	scyar_card_head( 'dashicons-backup', __( 'Old and dropping', 'gscyar' ), __( 'Pages that lose clicks and were not updated for six months. A content refresh is the usual fix.', 'gscyar' ) );
+	echo '<div class="scyar-big-num"><b>' . esc_html( number_format_i18n( count( $stale ) ) ) . '</b><span>' . esc_html__( 'pages', 'gscyar' ) . '</span></div>';
+	if ( $stale ) {
+		echo '<ul class="scyar-dash-list">';
+		foreach ( array_slice( $stale, 0, 5 ) as $pid ) {
+			/* translators: %s: time since the last update, like "8 months" */
+			echo '<li><a href="' . esc_url( (string) get_edit_post_link( $pid ) ) . '">' . esc_html( get_the_title( $pid ) ) . '</a> <span class="scyar-muted">' . esc_html( sprintf( __( 'updated %s ago', 'gscyar' ), human_time_diff( (int) get_post_modified_time( 'U', true, $pid ) ) ) ) . '</span></li>';
+		}
+		echo '</ul><p><a class="button" href="' . esc_url( admin_url( 'edit.php?scyar_f=stale' ) ) . '">' . esc_html__( 'See them all', 'gscyar' ) . '</a></p>';
 	}
 	echo '</div></div>';
 }

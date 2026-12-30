@@ -28,6 +28,9 @@ msgstr "%1$s، جایگاه %2$s، با بالا رفتن حدود %3$s+ کلی�
 msgid "%s clicks"
 msgstr "%s کلیک"
 
+msgid "%s impressions"
+msgstr "%s نمایش"
+
 msgid "%s tasks marked done here are waiting for the next sync to reach the sheet."
 msgstr "%s کار که اینجا «انجام شد» خورده، در ارسال بعدی شیت در آن ثبت می‌شود."
 
@@ -130,6 +133,9 @@ msgstr "CTR"
 msgid "CTR %s%%"
 msgstr "CTR %s%%"
 
+msgid "CTR / expected"
+msgstr "CTR / مورد انتظار"
+
 msgid "Cannibalization check before publishing a new post"
 msgstr "بررسی کنیبالیزیشن پیش از انتشار نوشته‌ی جدید"
 
@@ -172,6 +178,9 @@ msgstr "کلیک %1$s · نمایش %2$s"
 msgid "Clicks by content type"
 msgstr "کلیک به تفکیک نوع محتوا"
 
+msgid "Clicks lost per month"
+msgstr "کلیک ازدست‌رفته در ماه"
+
 msgid "Clicks per day"
 msgstr "کلیک روزانه"
 
@@ -207,6 +216,12 @@ msgstr "کلید اتصال"
 
 msgid "Connection settings"
 msgstr "تنظیمات اتصال"
+
+msgid "Content check"
+msgstr "بررسی محتوا"
+
+msgid "Content edits"
+msgstr "ویرایش محتوا"
 
 msgid "Copied"
 msgstr "کپی شد"
@@ -268,6 +283,9 @@ msgstr "هر نوشته عددها و کارهای خودش را نشان می�
 msgid "Enter this site address and the key below."
 msgstr "آدرس این سایت و کلید پایین را وارد کنید."
 
+msgid "Extra clicks"
+msgstr "کلیک اضافه"
+
 msgid "Extra clicks per month"
 msgstr "کلیک اضافه در ماه"
 
@@ -307,8 +325,14 @@ msgstr "گوگل این صفحه را برای این جستجوها نشان م
 msgid "Growing"
 msgstr "رو به رشد"
 
+msgid "Growing and dropping"
+msgstr "رشد و افت"
+
 msgid "Growing and dropping pages"
 msgstr "صفحه‌های رو به رشد و افت"
+
+msgid "H2 headings: %s (use them to cover the main questions of the topic)."
+msgstr "تیترهای H2: %s (با آن‌ها پرسش‌های اصلی موضوع را پوشش دهید)."
 
 msgid "Hamid Parviz"
 msgstr "حمید پرویز"
@@ -346,6 +370,9 @@ msgstr "پیشنهادها از روی کوئری‌ها ساخته شده‌ا�
 msgid "If the sheet says the site cannot be reached, your host or firewall may block requests from Google servers. Allow requests to /wp-json/scyar/ or use the file upload below."
 msgstr "اگر شیت گفت سایت در دسترس نیست، احتمالاً هاست یا فایروال درخواست‌های سرورهای گوگل را می‌بندد. درخواست‌های /wp-json/scyar/ را مجاز کنید یا از آپلود فایل پایین استفاده کنید."
 
+msgid "Images without alt text: %1$s of %2$s."
+msgstr "تصویرهای بدون متن جایگزین (alt): %1$s از %2$s."
+
 msgid "Impressions"
 msgstr "نمایش"
 
@@ -372,6 +399,9 @@ msgstr "نسخه‌ی نصب‌شده:"
 
 msgid "Internal link suggestions with one-click insert"
 msgstr "پیشنهاد لینک داخلی با درج یک‌کلیکی"
+
+msgid "Internal links in the text: %s (at least 2 to related pages)."
+msgstr "لینک داخلی در متن: %s (دست‌کم ۲ لینک به صفحه‌های مرتبط)."
 
 msgid "Internal links to add"
 msgstr "لینک داخلی برای افزودن"
@@ -415,6 +445,9 @@ msgstr "آخرین به‌روزرسانی %1$s پیش، %2$s صفحه."
 msgid "Latest version on GitHub:"
 msgstr "آخرین نسخه در گیت‌هاب:"
 
+msgid "Length: %s words (600 or more is safer for competitive queries)."
+msgstr "طول متن: %s کلمه (برای کلمه‌های رقابتی ۶۰۰ کلمه یا بیشتر مطمئن‌تر است)."
+
 msgid "Link added. Save the post to keep it."
 msgstr "لینک اضافه شد. برای ماندن، نوشته را ذخیره کنید."
 
@@ -423,6 +456,9 @@ msgstr "کلیک از دست می‌دهد و %s است به‌روز نشده. 
 
 msgid "Low"
 msgstr "پایین"
+
+msgid "Low CTR on page one"
+msgstr "CTR پایین در صفحه‌ی اول"
 
 msgid "Low CTR: title and description ideas"
 msgstr "CTR پایین: پیشنهاد عنوان و توضیحات"
@@ -436,11 +472,20 @@ msgstr "انجام شد. در ارسال بعدی شیت در «برنامه ا�
 msgid "Medium"
 msgstr "متوسط"
 
+msgid "Meta description is set."
+msgstr "توضیحات متا نوشته شده است."
+
 msgid "Most clicks"
 msgstr "پرکلیک‌ترین‌ها"
 
+msgid "Most dropping pages"
+msgstr "بیشترین افت"
+
 msgid "Most extra clicks from open tasks"
 msgstr "بیشترین کلیک اضافه از کارهای باز"
+
+msgid "Most growing pages"
+msgstr "بیشترین رشد"
 
 msgid "Neither the title nor any H2 heading has the words of this query. Putting it in a heading helps Google match the page to it."
 msgstr "نه عنوان و نه هیچ تیتر H2 کلمه‌های این کوئری را ندارد. آوردنش در یک تیتر به گوگل کمک می‌کند صفحه را با آن جور کند."
@@ -469,6 +514,9 @@ msgstr "این صفحه از زمان انتشار ویرایش نشده. بعد
 msgid "No file was uploaded."
 msgstr "فایلی آپلود نشد."
 
+msgid "No meta description: Google writes its own, often a weaker one."
+msgstr "توضیحات متا ندارد: گوگل خودش یکی می‌سازد که اغلب ضعیف‌تر است."
+
 msgid "No open task matches these filters."
 msgstr "هیچ کار بازی با این فیلترها پیدا نشد."
 
@@ -478,11 +526,20 @@ msgstr "این صفحه کار بازی ندارد."
 msgid "No open tasks."
 msgstr "کار بازی نیست."
 
+msgid "No page has a low CTR."
+msgstr "هیچ صفحه‌ای CTR پایین ندارد."
+
 msgid "No page is dropping right now."
 msgstr "الان صفحه‌ای رو به افت نیست."
 
+msgid "No page is growing right now."
+msgstr "الان هیچ صفحه‌ای در حال رشد نیست."
+
 msgid "No page of the site gets impressions for this keyword yet. Good to go."
 msgstr "هنوز هیچ صفحه‌ای از سایت برای این کلمه نمایش ندارد. می‌توانید منتشر کنید."
+
+msgid "No quick wins in the data."
+msgstr "در داده فرصت سریعی نیست."
 
 msgid "No search data"
 msgstr "بدون داده‌ی جستجو"
@@ -501,6 +558,9 @@ msgstr "وصل نیست"
 
 msgid "Not in the headings"
 msgstr "در تیترها نیست"
+
+msgid "Nothing recorded yet. Marking tasks done and editing pages with data shows up here."
+msgstr "هنوز چیزی ثبت نشده. «انجام شد» زدن کارها و ویرایش صفحه‌های دارای داده اینجا دیده می‌شود."
 
 msgid "Old and dropping"
 msgstr "قدیمی و رو به افت"
@@ -532,6 +592,12 @@ msgstr "باز کردن پنل صفحه"
 msgid "Open the panel"
 msgstr "باز کردن پنل"
 
+msgid "Open this page in Search Console"
+msgstr "دیدن این صفحه در سرچ کنسول"
+
+msgid "Opportunities"
+msgstr "فرصت‌ها"
+
 msgid "Other pages"
 msgstr "صفحه‌های دیگر"
 
@@ -541,11 +607,26 @@ msgstr "صفحه"
 msgid "Pages by position"
 msgstr "صفحه‌ها به تفکیک جایگاه"
 
+msgid "Pages seen often but clicked less than expected for their position. A better title and meta description win these clicks back; the panel of each page has ready ideas."
+msgstr "صفحه‌هایی که زیاد دیده می‌شوند ولی کمتر از انتظارِ جایگاهشان کلیک می‌گیرند. عنوان و توضیحات متای بهتر این کلیک‌ها را برمی‌گرداند؛ پنل هر صفحه پیشنهاد آماده دارد."
+
+msgid "Pages that gained the most clicks per month compared with the period before. See what worked and do the same elsewhere."
+msgstr "صفحه‌هایی که نسبت به دوره‌ی قبل بیشترین کلیک ماهانه را به دست آورده‌اند. ببینید چه چیزی جواب داده و همان را جای دیگر تکرار کنید."
+
+msgid "Pages that lose clicks and were not updated for six months. A content refresh is the usual fix."
+msgstr "صفحه‌هایی که کلیک از دست می‌دهند و شش ماه است به‌روز نشده‌اند. معمولاً به‌روزرسانی محتوا چاره‌شان است."
+
+msgid "Pages that lost the most clicks. Open each one: its panel shows the open tasks and which queries it lost."
+msgstr "صفحه‌هایی که بیشترین کلیک را از دست داده‌اند. هر کدام را باز کنید: پنلش کارهای باز و کوئری‌های ازدست‌رفته را نشان می‌دهد."
+
 msgid "Pages that should link here"
 msgstr "صفحه‌هایی که باید به این صفحه لینک بدهند"
 
 msgid "Pages with open tasks"
 msgstr "صفحه‌های دارای کار باز"
+
+msgid "Person"
+msgstr "نفر"
 
 msgid "Position"
 msgstr "جایگاه"
@@ -558,6 +639,9 @@ msgstr "نوشته"
 
 msgid "Priority"
 msgstr "اولویت"
+
+msgid "Queries just below or at the bottom of page one. A small push (better heading, more detail, an internal link) can bring these extra clicks per month."
+msgstr "کوئری‌هایی که کمی پایین‌تر یا ته صفحه‌ی اول‌اند. یک هل کوچک (تیتر بهتر، توضیح بیشتر، یک لینک داخلی) می‌تواند این کلیک اضافه را در ماه بیاورد."
 
 msgid "Queries not in the text"
 msgstr "کوئری‌هایی که در متن نیستند"
@@ -573,6 +657,18 @@ msgstr "کوئری‌هایی که نمایش دارند ولی در متن نی
 
 msgid "Query"
 msgstr "کوئری"
+
+msgid "Query and page"
+msgstr "کوئری و صفحه"
+
+msgid "Query coverage"
+msgstr "پوشش کوئری‌ها"
+
+msgid "Questions people search: answer them in an FAQ"
+msgstr "سؤال‌هایی که جستجو می‌شوند: در پرسش‌های متداول جوابشان را بدهید"
+
+msgid "Quick wins across the site"
+msgstr "فرصت‌های سریع کل سایت"
 
 msgid "Quick wins: close to page one"
 msgstr "فرصت سریع: نزدیک صفحه‌ی اول"
@@ -616,6 +712,9 @@ msgstr "جستجوی صفحه، کوئری یا کار"
 msgid "Sections"
 msgstr "بخش‌ها"
 
+msgid "See them all"
+msgstr "دیدن همه"
+
 msgid "See them, highest first"
 msgstr "دیدن کارها، از مهم‌ترین"
 
@@ -630,6 +729,9 @@ msgstr "این ایمیل را افزونه‌ی سرچ کنسول‌یار فر
 
 msgid "Setup guide"
 msgstr "راهنمای راه‌اندازی"
+
+msgid "Share of this page's impressions that come from queries whose words are in the title or text. The higher, the better the page answers what people search."
+msgstr "سهمی از نمایش‌های این صفحه که از کوئری‌هایی می‌آید که کلماتشان در عنوان یا متن هست. هرچه بیشتر، صفحه بهتر به جستجوی کاربران جواب می‌دهد."
 
 msgid "Show the full panel"
 msgstr "نمایش پنل کامل"
@@ -657,6 +759,12 @@ msgstr "هنوز زود است: گوگل معمولاً سه تا چهار هف�
 
 msgid "Summary"
 msgstr "خلاصه"
+
+msgid "Tasks done"
+msgstr "کار انجام‌شده"
+
+msgid "Tasks marked done and content edits of pages with search data, per person. Counted from version 1.8 on."
+msgstr "کارهایی که «انجام شد» خورده‌اند و ویرایش صفحه‌های دارای داده، برای هر نفر. از نسخه‌ی ۱.۸ شمرده می‌شود."
 
 msgid "Telegram channel"
 msgstr "کانال تلگرام"
@@ -703,6 +811,9 @@ msgstr "این صفحه‌ها همین حالا برای آن نمایش دار
 msgid "These posts of yours have open SEO tasks or are losing clicks from Google. Open a post to see the tasks and the details below the editor."
 msgstr "این نوشته‌های شما کار سئوی باز دارند یا کلیک گوگل را از دست می‌دهند. نوشته را باز کنید تا کارها و جزئیات را زیر ویرایشگر ببینید."
 
+msgid "These question queries bring impressions but are not in a heading. Add each as a heading (H3) with a short answer below it."
+msgstr "این کوئری‌های سؤالی نمایش دارند ولی در هیچ تیتری نیامده‌اند. هر کدام را به‌صورت تیتر (H3) با یک جواب کوتاه زیرش اضافه کنید."
+
 msgid "This is not a Search Console Yar data file."
 msgstr "این فایل داده‌ی سرچ کنسول‌یار نیست."
 
@@ -720,6 +831,9 @@ msgstr "این هفته و این ماه"
 
 msgid "Title and meta description ideas for low-CTR pages"
 msgstr "پیشنهاد عنوان و توضیحات متا برای صفحه‌های CTR پایین"
+
+msgid "Title length: %s characters (30 to 65 shows in full in Google)."
+msgstr "طول عنوان: %s نویسه (۳۰ تا ۶۵ نویسه در گوگل کامل دیده می‌شود)."
 
 msgid "Top 10 pages by clicks"
 msgstr "۱۰ صفحه‌ی پرکلیک"
@@ -781,6 +895,12 @@ msgstr "کلیک‌ها سهم کدام نوع محتواست: نوشته، بر
 msgid "Whole site, from the sheet. Point at the chart to see each day."
 msgstr "کل سایت، از شیت. نشانگر را روی نمودار ببرید تا عدد هر روز را ببینید."
 
+msgid "Work done"
+msgstr "کارهای انجام‌شده"
+
+msgid "Work done in the last 30 days"
+msgstr "کارهای انجام‌شده در ۳۰ روز اخیر"
+
 msgid "You are not allowed to do this."
 msgstr "اجازه‌ی این کار را ندارید."
 
@@ -831,6 +951,9 @@ msgstr "صفحه"
 
 msgid "pos."
 msgstr "جایگاه"
+
+msgid "updated %s ago"
+msgstr "%s پیش به‌روز شده"
 
 msgid "words only"
 msgstr "فقط کلمات"
