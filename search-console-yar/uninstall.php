@@ -10,7 +10,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 global $wpdb;
-$scyar_table = $wpdb->prefix . 'scyar_pages';
+$scyar_table = esc_sql( $wpdb->prefix . 'scyar_pages' );
 $wpdb->query( "DROP TABLE IF EXISTS {$scyar_table}" ); // phpcs:ignore WordPress.DB
 foreach ( array( 'scyar_key', 'scyar_meta', 'scyar_done', 'scyar_db_version' ) as $scyar_opt ) {
 	delete_option( $scyar_opt );

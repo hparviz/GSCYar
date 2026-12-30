@@ -131,7 +131,7 @@ function scyar_filter_query( $q ) {
 		return;
 	}
 	$meta  = scyar_meta();
-	$table = scyar_table();
+	$table = esc_sql( scyar_table() );
 	if ( 'top' === $f ) {
 		$q->set( 'orderby', 'scyar_clicks' );
 		$q->set( 'order', 'DESC' );
@@ -161,7 +161,7 @@ function scyar_sort_clauses( $clauses, $q ) {
 		return $clauses;
 	}
 	$meta               = scyar_meta();
-	$table              = scyar_table();
+	$table              = esc_sql( scyar_table() );
 	$order              = 'ASC' === strtoupper( (string) $q->get( 'order' ) ) ? 'ASC' : 'DESC';
 	$col                = 'scyar_clicks' === $by ? 'clicks' : 'open_tasks';
 	$clauses['join']   .= $wpdb->prepare( " LEFT JOIN (SELECT post_id AS scyar_pid, MAX({$col}) AS scyar_v FROM {$table} WHERE batch = %s AND post_id > 0 GROUP BY post_id) scyar_s ON scyar_s.scyar_pid = {$wpdb->posts}.ID", $meta['batch'] ); // phpcs:ignore WordPress.DB

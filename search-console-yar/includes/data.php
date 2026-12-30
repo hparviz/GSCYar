@@ -25,7 +25,7 @@ function scyar_table() {
 function scyar_install_table() {
 	global $wpdb;
 	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-	$table   = scyar_table();
+	$table   = esc_sql( scyar_table() );
 	$charset = $wpdb->get_charset_collate();
 	$sql     = "CREATE TABLE {$table} (
 		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -152,7 +152,7 @@ function scyar_is_closed( $status ) {
  */
 function scyar_import_pages( $batch, $pages ) {
 	global $wpdb;
-	$table = scyar_table();
+	$table = esc_sql( scyar_table() );
 	$n     = 0;
 	foreach ( (array) $pages as $p ) {
 		if ( ! is_array( $p ) || empty( $p['p'] ) ) {
@@ -206,7 +206,7 @@ function scyar_import_pages( $batch, $pages ) {
  */
 function scyar_finish_batch( $batch, $site, $via ) {
 	global $wpdb;
-	$table = scyar_table();
+	$table = esc_sql( scyar_table() );
 	$count = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE batch = %s", $batch ) ); // phpcs:ignore WordPress.DB
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE batch <> %s", $batch ) ); // phpcs:ignore WordPress.DB
 	$site = is_array( $site ) ? $site : array();
@@ -240,7 +240,7 @@ function scyar_row_for_post( $post_id ) {
 	if ( empty( $meta['batch'] ) ) {
 		return null;
 	}
-	$table = scyar_table();
+	$table = esc_sql( scyar_table() );
 	$row   = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE batch = %s AND post_id = %d ORDER BY impressions DESC LIMIT 1", $meta['batch'], $post_id ) ); // phpcs:ignore WordPress.DB
 	if ( ! $row ) {
 		$link = get_permalink( $post_id );
@@ -264,7 +264,7 @@ function scyar_rows_for_posts( $ids ) {
 	if ( empty( $meta['batch'] ) || ! $ids ) {
 		return array();
 	}
-	$table = scyar_table();
+	$table = esc_sql( scyar_table() );
 	$in    = implode( ',', $ids );
 	$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT id, post_id, path, clicks, impressions, position, d_clicks, d_pos, trend, is_drop, open_tasks FROM {$table} WHERE batch = %s AND post_id IN ({$in}) ORDER BY impressions ASC", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
 	$out   = array();
@@ -333,7 +333,7 @@ function scyar_clean_done_marks() {
 		return;
 	}
 	$meta  = scyar_meta();
-	$table = scyar_table();
+	$table = esc_sql( scyar_table() );
 	$keep  = array();
 	foreach ( $marks as $key => $m ) {
 		if ( isset( $m['ts'] ) && $m['ts'] < time() - 120 * DAY_IN_SECONDS ) {

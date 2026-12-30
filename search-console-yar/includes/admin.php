@@ -114,7 +114,7 @@ function scyar_page_settings() {
 			$notice = scyar_handle_import();
 		} elseif ( 'clear' === $action ) {
 			global $wpdb;
-			$table = scyar_table();
+			$table = esc_sql( scyar_table() );
 			$wpdb->query( "TRUNCATE TABLE {$table}" ); // phpcs:ignore WordPress.DB
 			delete_option( 'scyar_meta' );
 			$notice = __( 'All data was removed from this site.', 'search-console-yar' );
@@ -244,7 +244,7 @@ function scyar_page_tasks() {
 		return;
 	}
 	$meta  = scyar_meta();
-	$table = scyar_table();
+	$table = esc_sql( scyar_table() );
 	echo '<div class="wrap scyar-wrap"><h1>' . esc_html__( 'Open SEO tasks', 'search-console-yar' ) . '</h1>';
 	echo '<p>' . esc_html( scyar_sync_text() ) . '</p>';
 	if ( empty( $meta['batch'] ) ) {

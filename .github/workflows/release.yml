@@ -1,8 +1,10 @@
 name: Release
 
-# Push a tag such as v1.0.0 to publish a GitHub release with search-console-yar.zip.
+# Publishes a GitHub release with search-console-yar.zip whenever the plugin version on main has no
+# release yet (the tag v<version> is created by the release). Pushing a tag v* works too.
 on:
   push:
+    branches: [ main ]
     tags: [ 'v*' ]
 
 permissions:
@@ -24,11 +26,24 @@ jobs:
           coverage: none
 
       - name: Unit tests
+        if: steps.v.outputs.skip != '1'
         run: php tests/php/run.php
 
-      - name: Check that the tag matches the plugin version
+      - name: Version and tag
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
+          VER=$(grep -m1 -E '^\s*\* Version:' search-console-yar/search-console-yar.php | awk '{print $NF}')
+          echo "tag=v$VER" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = branch ] && gh release view "v$VER" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "v$VER is already released"
+          fi
+
+      - name: Check that the tag matches the plugin version
+        if: steps.v.outputs.skip != '1'
+        run: |
+          TAG="${{ steps.v.outputs.tag }}"; TAG="${TAG#v}"
           HEADER=$(grep -m1 -E '^\s*\* Version:' search-console-yar/search-console-yar.php | awk '{print $NF}')
           CONST=$(grep -m1 "define( 'SCYAR_VERSION'" search-console-yar/search-console-yar.php | sed -E "s/.*'([0-9.]+)'.*/\1/")
           STABLE=$(grep -m1 '^Stable tag:' search-console-yar/readme.txt | awk '{print $NF}')
@@ -36,20 +51,25 @@ jobs:
           test "$TAG" = "$HEADER" && test "$TAG" = "$CONST" && test "$TAG" = "$STABLE"
 
       - name: Build the zip
+        if: steps.v.outputs.skip != '1'
         run: bash bin/build.sh
 
       - name: Release notes from readme.txt
+        if: steps.v.outputs.skip != '1'
         run: |
-          awk -v v="= ${GITHUB_REF_NAME#v} =" '$0==v{f=1;next} /^= /{f=0} f' search-console-yar/readme.txt > notes.md
-          test -s notes.md || echo "Search Console Yar ${GITHUB_REF_NAME}" > notes.md
+          TAG="${{ steps.v.outputs.tag }}"
+          awk -v v="= ${TAG#v} =" '$0==v{f=1;next} /^= /{f=0} f' search-console-yar/readme.txt > notes.md
+          test -s notes.md || echo "Search Console Yar ${TAG}" > notes.md
           cat notes.md
 
       - name: Publish release
+        if: steps.v.outputs.skip != '1'
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" search-console-yar.zip --clobber
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$TAG" search-console-yar.zip --clobber -R "$GITHUB_REPOSITORY"
           else
-            gh release create "$GITHUB_REF_NAME" search-console-yar.zip --title "Search Console Yar ${GITHUB_REF_NAME#v}" --notes-file notes.md
+            gh release create "$TAG" search-console-yar.zip --target "$GITHUB_SHA" --title "Search Console Yar ${TAG#v}" --notes-file notes.md -R "$GITHUB_REPOSITORY"
           fi
