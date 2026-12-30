@@ -33,7 +33,7 @@ function scyar_render_dashboard() {
 	}
 	$table = esc_sql( scyar_table() );
 	if ( ! current_user_can( 'edit_others_posts' ) ) {
-		scyar_render_dashboard_author( $meta, $table );
+		scyar_render_dashboard_author( $meta );
 		return;
 	}
 	$sum   = $wpdb->get_row( $wpdb->prepare( "SELECT SUM(clicks) AS cl, SUM(open_tasks) AS t, SUM(is_drop) AS dr, COUNT(*) AS n FROM {$table} WHERE batch = %s", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
@@ -144,11 +144,11 @@ function scyar_stack( $title, $parts ) {
 /**
  * Widget for authors: only their own posts.
  *
- * @param array  $meta  Sync meta.
- * @param string $table Table name (escaped).
+ * @param array $meta Sync meta.
  */
-function scyar_render_dashboard_author( $meta, $table ) {
+function scyar_render_dashboard_author( $meta ) {
 	global $wpdb;
+	$table = esc_sql( scyar_table() );
 	$uid   = get_current_user_id();
 	$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT t.* FROM {$table} t INNER JOIN {$wpdb->posts} p ON p.ID = t.post_id WHERE t.batch = %s AND p.post_author = %d ORDER BY t.task_gain DESC", $meta['batch'], $uid ) ); // phpcs:ignore WordPress.DB
 	$marks = scyar_done_marks();

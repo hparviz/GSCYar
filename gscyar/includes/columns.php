@@ -148,7 +148,6 @@ function scyar_filter_query( $q ) {
 		$q->set( 'post__not_in', array_map( 'intval', $ids ) );
 		return;
 	}
-	$where = in_array( $f, array( 'drop', 'stale' ), true ) ? 'is_drop = 1' : 'open_tasks > 0';
 	if ( 'stale' === $f ) {
 		$q->set(
 			'date_query',
@@ -162,7 +161,11 @@ function scyar_filter_query( $q ) {
 		$q->set( 'orderby', 'modified' );
 		$q->set( 'order', 'ASC' );
 	}
-	$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$table} WHERE batch = %s AND post_id > 0 AND {$where}", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
+	if ( 'tasks' === $f ) {
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$table} WHERE batch = %s AND post_id > 0 AND open_tasks > 0", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
+	} else {
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$table} WHERE batch = %s AND post_id > 0 AND is_drop = 1", $meta['batch'] ) ); // phpcs:ignore WordPress.DB
+	}
 	$q->set( 'post__in', $ids ? array_map( 'intval', $ids ) : array( 0 ) );
 }
 

@@ -63,8 +63,8 @@ function scyar_filtered_tasks( $f, $limit = 100 ) {
 	$ids    = array_filter( array_map( 'intval', wp_list_pluck( (array) $rows, 'post_id' ) ) );
 	$owners = array();
 	if ( $ids ) {
-		$in = implode( ',', array_unique( $ids ) );
-		foreach ( (array) $wpdb->get_results( "SELECT ID, post_author, post_title FROM {$wpdb->posts} WHERE ID IN ({$in})" ) as $p ) { // phpcs:ignore WordPress.DB
+		$ids = implode( ',', array_map( 'intval', array_unique( $ids ) ) );
+		foreach ( (array) $wpdb->get_results( "SELECT ID, post_author, post_title FROM {$wpdb->posts} WHERE ID IN ({$ids})" ) as $p ) { // phpcs:ignore WordPress.DB
 			$owners[ (int) $p->ID ] = array( (int) $p->post_author, (string) $p->post_title );
 		}
 	}
