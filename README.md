@@ -53,9 +53,22 @@ Site Kit گوگل و افزونه‌های سئو هم رتبه و کلیک را
 2. در پیشخوان وردپرس به **افزونه‌ها ← افزودن ← بارگذاری افزونه** بروید.
 3. فایل را انتخاب کنید و «هم‌اکنون نصب کن» و بعد «فعال‌سازی افزونه» را بزنید.
 
-منوی «سرچ کنسول‌یار» به پیشخوان اضافه می‌شود.
+منوی «سرچ کنسول‌یار» به پیشخوان اضافه می‌شود. اگر زبان وردپرس فارسی باشد، متن‌های افزونه فارسی است.
 
-**ترجمه‌ی فارسی:** طبق قوانین مخزن وردپرس، فایل ترجمه داخل خود افزونه نیست. تا وقتی افزونه در مخزن وردپرس منتشر شود و ترجمه‌اش از translate.wordpress.org برسد، فایل **search-console-yar-fa_IR.zip** را هم از همان Release بگیرید، از حالت فشرده خارج کنید و دو فایل `.po` و `.mo` را در پوشه‌ی `wp-content/languages/plugins/` سایت بگذارید. بعد از آن، اگر زبان وردپرس فارسی باشد، متن‌های افزونه فارسی است.
+<a id="editions"></a>
+
+### نسخه‌ی گیت‌هاب و نسخه‌ی وردپرس
+
+افزونه دو نسخه دارد که امکانات و تنظیماتشان یکی است:
+
+| | نسخه‌ی گیت‌هاب (`search-console-yar.zip`) | نسخه‌ی مخزن وردپرس |
+|---|---|---|
+| ترجمه‌ی فارسی | داخل خود افزونه است | از translate.wordpress.org می‌آید |
+| بروزرسانی | خودکار از [Releaseهای همین مخزن](https://github.com/hparviz/GSCYar/releases)، مثل هر افزونه‌ی دیگر در صفحه‌ی افزونه‌ها | از wordpress.org |
+
+- نسخه‌ی گیت‌هاب هر ۶ ساعت یک بار آخرین Release را از api.github.com می‌خواند. برای دیدن فوری نسخه‌ی جدید، در **پیشخوان ← بروزرسانی‌ها** «بررسی دوباره» را بزنید. با فیلتر `scyar_github_updates` می‌شود آن را خاموش کرد.
+- فقط یکی از دو نسخه می‌تواند فعال باشد. اگر دومی را فعال کنید، پیام می‌دهد که اول آن یکی را غیرفعال کنید. داده‌ها و تنظیمات بین دو نسخه مشترک است، پس جابه‌جایی چیزی را پاک نمی‌کند: نسخه‌ی فعلی را غیرفعال کنید، نسخه‌ی دیگر را فعال کنید، بعد نسخه‌ی قبلی را حذف کنید.
+- نسخه‌های 1.0.0 و 1.0.1 بروزرسانی خودکار ندارند. یک بار نسخه‌ی تازه را دستی نصب کنید؛ از آن به بعد خودکار است.
 
 > این افزونه به **شیت سرچ کنسول‌یار** نیاز دارد؛ خودش سرچ کنسول را نمی‌خواند. برای تهیه‌ی شیت به [hparviz.ir](https://hparviz.ir) سر بزنید.
 
@@ -146,7 +159,7 @@ Site Kit گوگل و افزونه‌های سئو هم رتبه و کلیک را
 
 ## ۷. حریم خصوصی و امنیت
 
-- **سایت به گوگل یا هیچ سرویس دیگری وصل نمی‌شود.** شیت داده را می‌فرستد و افزونه هیچ درخواست بیرونی‌ای نمی‌زند و چیزی به صفحه‌های سایت (فرانت) اضافه نمی‌کند.
+- **سایت به گوگل وصل نمی‌شود.** شیت داده را می‌فرستد و افزونه چیزی به صفحه‌های سایت (فرانت) اضافه نمی‌کند. تنها درخواست بیرونی، بررسی نسخه‌ی جدید از GitHub در نسخه‌ی گیت‌هاب است؛ نسخه‌ی مخزن وردپرس هیچ درخواست بیرونی‌ای ندارد.
 - داده در **دیتابیس خود سایت** (جدول `wp_scyar_pages`) ذخیره می‌شود؛ پیشخوان کند نمی‌شود و اگر ارتباط قطع شد، آخرین داده با تاریخش می‌ماند.
 - هر درخواست شیت با **کلید اتصال** بررسی می‌شود. کلید را می‌شود در صفحه‌ی اتصال عوض کرد. در شیت، کلید در تب تنظیمات نوشته نمی‌شود و با کپی گرفتن از فایل منتقل نمی‌شود.
 - داده‌ی تازه فقط وقتی جایگزین قبلی می‌شود که کامل رسیده باشد؛ ارسال نیمه‌کاره چیزی را خراب نمی‌کند.
@@ -207,15 +220,17 @@ POST ?rest_route=/scyar/v1/push      {batch, part, parts, site, pages[], ack[]};
 <div dir="ltr">
 
 ```text
-search-console-yar/    the plugin (what the zip contains)
-  search-console-yar.php
+search-console-yar/    the plugin = GitHub edition
+  search-console-yar.php  header, constants, "other edition is active" guard
   readme.txt           WordPress.org readme
-  includes/            data.php (table, import, matching), rest.php, admin.php (pages, AJAX),
-                       editor.php (panel), columns.php (list columns and filters)
+  includes/            plugin.php (loader), data.php (table, import, sanitizing, matching), rest.php,
+                       admin.php (pages, AJAX), editor.php (panel), columns.php (list columns, filters),
+                       other-edition.php, i18n.php + updater.php (GitHub edition only)
   assets/              admin.css, admin.js
-languages/             Persian language pack .po/.mo (outside the plugin; built by bin/i18n.py)
-bin/build.sh           builds search-console-yar.zip and search-console-yar-fa_IR.zip
-bin/i18n.py            builds the .po/.mo from bin/fa_IR.json; --check fails on untranslated strings
+  languages/           .pot, Persian .po/.mo (built by bin/i18n.py)
+bin/build.sh           builds dist/search-console-yar.zip (GitHub) and
+                       dist/search-console-yar-wordpress-org.zip (no updater, no .po/.mo) + the Persian .po
+bin/i18n.py            builds .po/.mo/.pot from bin/fa_IR.json; --check fails on untranslated strings
 tests/php/run.php      unit tests for path matching and the "in the text" check
 docs/images/           screenshots
 .github/workflows/     CI and release
@@ -235,8 +250,8 @@ composer install && vendor/bin/phpcs
 
 </div>
 
-- با هر push و PR، GitHub Actions بررسی سینتکس PHP (۷.۴ تا ۸.۴)، تست‌های واحد، کامل بودن ترجمه، استاندارد کدنویسی وردپرس و Plugin Check وردپرس‌دات‌اورگ را اجرا می‌کند.
-- انتشار: کافی است نسخه را در هدر افزونه، `SCYAR_VERSION` و `Stable tag` بالا ببرید و در main push کنید؛ گردش‌کار Release تگ `v<نسخه>` را می‌سازد و `search-console-yar.zip` و بسته‌ی زبان `search-console-yar-fa_IR.zip` را منتشر می‌کند. ساخت محلی: `bash bin/build.sh`
+- با هر push و PR، GitHub Actions بررسی سینتکس PHP (۷.۴ تا ۸.۴)، تست‌های واحد، کامل بودن ترجمه، استاندارد کدنویسی وردپرس و Plugin Check وردپرس‌دات‌اورگ (روی نسخه‌ی مخزن وردپرس) را اجرا می‌کند.
+- انتشار: کافی است نسخه را در هدر افزونه، `SCYAR_VERSION` و `Stable tag` بالا ببرید و در main push کنید؛ گردش‌کار Release تگ `v<نسخه>` را با `search-console-yar.zip` (نسخه‌ی گیت‌هاب) می‌سازد و یک پیش‌انتشار جدا به نام `wordpress-org-v<نسخه>` با `search-console-yar-wordpress-org.zip` و فایل `search-console-yar-fa_IR.po` (برای Import Translations در translate.wordpress.org). نسخه‌ی وردپرس عمداً در Release جداست تا بروزرسان نسخه‌ی گیت‌هاب هیچ‌وقت آن را برندارد. ساخت محلی: `bash bin/build.sh`
 - ترجمه: متن‌های کد انگلیسی‌اند (برای وردپرس‌دات‌اورگ). بعد از تغییر هر متن، ترجمه‌اش را در `bin/fa_IR.json` بنویسید و `python3 bin/i18n.py` را اجرا کنید.
 
 ---

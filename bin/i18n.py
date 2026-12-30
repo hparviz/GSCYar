@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds languages/*.po/.mo (Persian language pack, kept outside the plugin folder) from the PHP strings.
+"""Builds search-console-yar/languages/*.po/.mo/.pot (GitHub edition) from the strings in the PHP files.
 
 Persian translations live in bin/fa_IR.json (msgid -> msgstr). Run with --check in CI to fail
 when a string in the code has no translation.
@@ -35,7 +35,7 @@ def main():
     hdr = ('Project-Id-Version: Search Console Yar\nLanguage: fa_IR\nMIME-Version: 1.0\n'
            'Content-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n')
     esc = lambda s: s.replace('\\', '\\\\').replace('"', '\\"')
-    base = os.path.join(ROOT, 'languages', DOMAIN + '-fa_IR')
+    base = os.path.join(PLUGIN, 'languages', DOMAIN + '-fa_IR')
     with open(base + '.po', 'w', encoding='utf-8') as f:
         f.write('msgid ""\nmsgstr ""\n' + ''.join('"%s\\n"\n' % esc(l) for l in hdr.strip().split('\n')) + '\n')
         for k in sorted(T):
@@ -54,6 +54,15 @@ def main():
     for o in offs: out += struct.pack('ii', o[1], o[0] + ido)
     for o in offs: out += struct.pack('ii', o[3], o[2] + so)
     open(base + '.mo', 'wb').write(out + ids + strs)
-    print('built %s.po/.mo (%d strings)' % (base, n - 1))
+    # Template for other languages (also the only translation file of the WordPress.org edition).
+    pot = os.path.join(PLUGIN, 'languages', DOMAIN + '.pot')
+    ph = 'Project-Id-Version: Search Console Yar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: ' + DOMAIN + '\n'
+    with open(pot, 'w', encoding='utf-8') as f:
+        f.write('msgid ""\nmsgstr ""\n' + ''.join('"%s\\n"\n' % esc(l) for l in ph.strip().split('\n')) + '\n')
+        for k in sorted(T):
+            f.write('msgid "%s"\nmsgstr ""\n\n' % esc(k))
+        for (a, b), v in PLURALS.items():
+            f.write('msgid "%s"\nmsgid_plural "%s"\nmsgstr[0] ""\nmsgstr[1] ""\n\n' % (esc(a), esc(b)))
+    print('built %s.po/.mo/.pot (%d strings)' % (base, n - 1))
 
 main()

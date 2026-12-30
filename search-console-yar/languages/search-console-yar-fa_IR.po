@@ -28,6 +28,9 @@ msgstr "همه‌ی داده از این سایت پاک شد."
 msgid "Already linked in the text"
 msgstr "این لینک در متن هست"
 
+msgid "Another edition of this plugin is already active (%s). Both use the same settings, so only one can run. Deactivate that one first, then activate this one: your data and settings stay."
+msgstr "نسخه‌ی دیگری از همین افزونه فعال است (%s). هر دو از یک تنظیمات استفاده می‌کنند و فقط یکی می‌تواند فعال باشد. اول آن را غیرفعال کنید و بعد این یکی را فعال کنید؛ داده‌ها و تنظیمات سر جایشان می‌مانند."
+
 msgid "Avg. position"
 msgstr "میانگین جایگاه"
 

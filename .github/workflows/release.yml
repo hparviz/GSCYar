@@ -50,7 +50,7 @@ jobs:
           echo "tag=$TAG header=$HEADER constant=$CONST stable=$STABLE"
           test "$TAG" = "$HEADER" && test "$TAG" = "$CONST" && test "$TAG" = "$STABLE"
 
-      - name: Build the zip
+      - name: Build both editions
         if: steps.v.outputs.skip != '1'
         run: bash bin/build.sh
 
@@ -69,7 +69,18 @@ jobs:
           TAG: ${{ steps.v.outputs.tag }}
         run: |
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$TAG" search-console-yar.zip search-console-yar-fa_IR.zip --clobber -R "$GITHUB_REPOSITORY"
+            gh release upload "$TAG" dist/search-console-yar.zip --clobber -R "$GITHUB_REPOSITORY"
           else
-            gh release create "$TAG" search-console-yar.zip search-console-yar-fa_IR.zip --target "$GITHUB_SHA" --title "Search Console Yar ${TAG#v}" --notes-file notes.md -R "$GITHUB_REPOSITORY"
+            gh release create "$TAG" dist/search-console-yar.zip --target "$GITHUB_SHA" --title "Search Console Yar ${TAG#v}" --notes-file notes.md -R "$GITHUB_REPOSITORY"
+          fi
+          # The WordPress.org edition goes to its own pre-release, so the self-updater of the GitHub
+          # edition (which reads the latest release) never sees it.
+          WPORG="wordpress-org-$TAG"
+          if gh release view "$WPORG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$WPORG" dist/search-console-yar-wordpress-org.zip dist/search-console-yar-fa_IR.po --clobber -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$WPORG" dist/search-console-yar-wordpress-org.zip dist/search-console-yar-fa_IR.po --target "$GITHUB_SHA" --prerelease --latest=false \
+              --title "Search Console Yar ${TAG#v} (WordPress.org edition)" \
+              --notes "Same version as $TAG, built for the WordPress.org plugin directory: no GitHub self-updater and no bundled translation files. search-console-yar-fa_IR.po is for Import Translations on translate.wordpress.org." \
+              -R "$GITHUB_REPOSITORY"
           fi

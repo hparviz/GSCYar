@@ -1,0 +1,274 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Search Console Yar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: search-console-yar\n"
+
+msgid "%1$s, position %2$s, about +%3$s clicks/month if it moves up"
+msgstr ""
+
+msgid "%s tasks marked done here are waiting for the next sync to reach the sheet."
+msgstr ""
+
+msgid "+%s clicks/month"
+msgstr ""
+
+msgid "+%s clicks/month possible"
+msgstr ""
+
+msgid "After that, every full run of the sheet sends fresh data here and picks up the tasks you marked done."
+msgstr ""
+
+msgid "All data was removed from this site."
+msgstr ""
+
+msgid "Already linked in the text"
+msgstr ""
+
+msgid "Another edition of this plugin is already active (%s). Both use the same settings, so only one can run. Deactivate that one first, then activate this one: your data and settings stay."
+msgstr ""
+
+msgid "Avg. position"
+msgstr ""
+
+msgid "CTR"
+msgstr ""
+
+msgid "Cannibalization: other pages compete for these queries"
+msgstr ""
+
+msgid "Change per month"
+msgstr ""
+
+msgid "Clicks"
+msgstr ""
+
+msgid "Connect the sheet"
+msgstr ""
+
+msgid "Connection"
+msgstr ""
+
+msgid "Connection and settings"
+msgstr ""
+
+msgid "Connection key"
+msgstr ""
+
+msgid "Connection settings"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Copy HTML"
+msgstr ""
+
+msgid "Could not save. Please reload the page and try again."
+msgstr ""
+
+msgid "Create a new key"
+msgstr ""
+
+msgid "Create a new key? The sheet will stop connecting until you enter the new key there."
+msgstr ""
+
+msgid "Data for %s pages was imported."
+msgstr ""
+
+msgid "Deleting the plugin also removes its table and settings."
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Dropping"
+msgstr ""
+
+msgid "Dropping pages"
+msgstr ""
+
+msgid "Enter this site address and the key below."
+msgstr ""
+
+msgid "Figures cover the last %s days of Search Console."
+msgstr ""
+
+msgid "Google shows this page for these searches, but the words are not in the title or content. Use the relevant ones in a heading, paragraph or FAQ."
+msgstr ""
+
+msgid "Has open tasks"
+msgstr ""
+
+msgid "If the sheet says the site cannot be reached, your host or firewall may block requests from Google servers. Allow requests to /wp-json/scyar/ or use the file upload below."
+msgstr ""
+
+msgid "Impressions"
+msgstr ""
+
+msgid "In the Search Console Yar sheet, open the menu and choose \"WordPress plugin\", then \"Connect to WordPress\"."
+msgstr ""
+
+msgid "In the sheet choose \"WordPress plugin\", then \"File for manual upload\". Upload the JSON file it makes here. With file uploads, tasks marked done here do not go back to the sheet automatically."
+msgstr ""
+
+msgid "In the text"
+msgstr ""
+
+msgid "Internal links to add in this page"
+msgstr ""
+
+msgid "Keep this key private. Anyone with it can replace the data shown in this plugin."
+msgstr ""
+
+msgid "Last %s days. Changes are per month compared with the period before."
+msgstr ""
+
+msgid "Last data came from a file you uploaded."
+msgstr ""
+
+msgid "Last data was sent by the sheet."
+msgstr ""
+
+msgid "Last update %1$s ago, %2$s pages."
+msgstr ""
+
+msgid "Marked done. It will be recorded in the sheet on the next sync."
+msgstr ""
+
+msgid "Most clicks"
+msgstr ""
+
+msgid "New key created. Enter it in the sheet again."
+msgstr ""
+
+msgid "No data received yet."
+msgstr ""
+
+msgid "No data yet. Connect the Search Console Yar sheet to this site first."
+msgstr ""
+
+msgid "No file was uploaded."
+msgstr ""
+
+msgid "No open tasks for this page."
+msgstr ""
+
+msgid "No open tasks."
+msgstr ""
+
+msgid "No page is dropping right now."
+msgstr ""
+
+msgid "No search data"
+msgstr ""
+
+msgid "Open SEO tasks"
+msgstr ""
+
+msgid "Open tasks"
+msgstr ""
+
+msgid "Open tasks for this page"
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "Pages that should link here"
+msgstr ""
+
+msgid "Pages with open tasks"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Queries that bring visitors"
+msgstr ""
+
+msgid "Queries with impressions that are not in the text"
+msgstr ""
+
+msgid "Query"
+msgstr ""
+
+msgid "Quick wins: close to page one"
+msgstr ""
+
+msgid "Remove all Search Console Yar data from this site?"
+msgstr ""
+
+msgid "Remove all data from this site"
+msgstr ""
+
+msgid "Remove data"
+msgstr ""
+
+msgid "SEO tasks"
+msgstr ""
+
+msgid "Search Console Yar"
+msgstr ""
+
+msgid "Search Console Yar: connection"
+msgstr ""
+
+msgid "Search Console: all"
+msgstr ""
+
+msgid "Search clicks"
+msgstr ""
+
+msgid "Shows Search Console data and SEO tasks from the Search Console Yar sheet next to each post, page and product: clicks, rankings, queries missing from the content, cannibalization, internal link ideas and open tasks with a \"done\" button that syncs back to the sheet."
+msgstr ""
+
+msgid "Site address"
+msgstr ""
+
+msgid "Sorted by estimated extra clicks per month. Marking a task done here records it in the sheet on the next sync."
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "This is not a Search Console Yar data file."
+msgstr ""
+
+msgid "This page has no Search Console data yet. New or unindexed pages show up here after Google starts showing them."
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "Upload"
+msgstr ""
+
+msgid "Upload a data file instead"
+msgstr ""
+
+msgid "anchor:"
+msgstr ""
+
+msgid "exact"
+msgstr ""
+
+msgid "missing"
+msgstr ""
+
+msgid "pos."
+msgstr ""
+
+msgid "words only"
+msgstr ""
+
+msgid "%s open task"
+msgid_plural "%s open tasks"
+msgstr[0] ""
+msgstr[1] ""
+

@@ -48,10 +48,13 @@ jobs:
       - run: vendor/bin/phpcs
 
   plugin-check:
-    name: WordPress.org Plugin Check
+    name: WordPress.org Plugin Check (WordPress.org edition)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Build both editions
+        run: bash bin/build.sh
+      # The WordPress.org edition is the one submitted there (the GitHub edition has the self-updater).
       - uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: search-console-yar
+          build-dir: dist/wporg/search-console-yar
